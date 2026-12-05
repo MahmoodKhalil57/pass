@@ -22,7 +22,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.15.4",
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.15.5",
     "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.19.0",
     "zod": "4.6.7"
   },
