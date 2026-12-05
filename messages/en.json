@@ -76,5 +76,18 @@
   "dish_empty": "Nothing ordered yet",
   "dish_ordered": "Ordered",
   "dish_later": "Coming later",
-  "menu_trace_tag": "Possible traces"
+  "menu_trace_tag": "Possible traces",
+  "home_guest_subtitle": "This is your pass for tonight's dinner. It takes what you can't eat from your phone to the kitchen, and brings proof back with your plate.",
+  "evening_when": "Friday 20 November, 19:40",
+  "evening_heading": "Dinner at Sal",
+  "evening_text": "Table 7, seat 2. Seafood and grill from the open kitchen. Your waiter tonight is Lina.",
+  "evening_credits": "Photo credits",
+  "how_1": "Tell us once",
+  "how_1_text": "Write it in any language, or pick from the list.",
+  "how_2": "See what you can eat",
+  "how_2_text": "Every dish is marked for you before you order.",
+  "how_3": "Follow your plate",
+  "how_3_text": "See who cooked it, and who checked it for you.",
+  "photo_room": "Sal's dining room, tables set for dinner",
+  "photo_dish": "{dish}, as served at Sal"
 }

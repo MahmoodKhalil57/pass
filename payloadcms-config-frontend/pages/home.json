@@ -17,6 +17,44 @@
         },
         "widgets": [
           {
+            "$use": "#lib.ds.tiles",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_evening"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["guest"]
+                },
+                "format": {
+                  "$fn": "#transformers.views.guest.eveningTiles"
+                },
+                "rows": 8
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_how"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["guest"]
+                },
+                "format": {
+                  "$fn": "#transformers.views.guest.howList"
+                },
+                "rows": 6
+              }
+            ]
+          },
+          {
             "$use": "#lib.ds.entries",
             "with": [
               {

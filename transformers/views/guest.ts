@@ -104,6 +104,7 @@ const menuView = guestScreen.pipe(
       items: dishes.map((d, i) => ({
         overline: d.course === dishes[i - 1]?.course ? undefined : d.courseName,
         headline: d.name,
+        image: { src: `photos/${d.id}.webp`, alt: m.photo_dish({ dish: d.name }) },
         supporting: [
           ...d.swaps.map((s) => m.swap_text(s)),
           ...(d.blocked.length ? [m.menu_blocked({ list: d.blocked.join(", ") })] : []),
@@ -144,3 +145,27 @@ const dishesView = guestScreen.pipe(
   })),
 );
 export const dishEntries = view("guest dishes", dishesView);
+
+const CREDITS = "https://github.com/MahmoodKhalil57/pass/blob/main/public/photos/CREDITS.md";
+
+export const eveningTiles = (): KindData<"tiles"> => ({
+  look: "plain",
+  fit: "md",
+  items: [
+    {
+      image: { src: "photos/dining-room.webp", alt: m.photo_room() },
+      overline: m.evening_when(),
+      heading: m.evening_heading(),
+      text: m.evening_text(),
+      actions: [{ label: m.evening_credits(), href: CREDITS }],
+    },
+  ],
+});
+
+export const howList = (): KindData<"list"> => ({
+  items: [
+    { icon: "chat", headline: m.how_1(), supporting: m.how_1_text() },
+    { icon: "list", headline: m.how_2(), supporting: m.how_2_text() },
+    { icon: "shield", headline: m.how_3(), supporting: m.how_3_text() },
+  ],
+});

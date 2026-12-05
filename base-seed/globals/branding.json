@@ -3,8 +3,8 @@
   "description": "A restaurant where the guest's dietary pass follows the plate.",
   "icon": "shield",
   "loginIntro": {
-    "en": "Pass demo. A demo person is filled in; switch people any time.",
-    "ar": "عرض Pass التجريبي. بيانات شخص تجريبي معبأة؛ بدّل الأشخاص في أي وقت."
+    "en": "Pass demo: a restaurant where each guest's allergies follow their plate. You start as a dinner guest at Sal; switch to the waiter or the kitchen any time.",
+    "ar": "عرض Pass التجريبي: مطعم تتبع فيه حساسية كل ضيف طبقه. تبدأ كضيف على العشاء في سال، ويمكنك التبديل إلى النادل أو المطبخ في أي وقت."
   },
   "poweredBy": "SaastemlyCRM",
   "backgrounds": [

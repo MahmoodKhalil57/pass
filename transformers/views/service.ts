@@ -22,6 +22,7 @@ const HEADING: Record<string, () => string> = {
 export const homeHeader = (_: unknown, { user }: WidgetScope): ViewHeader => ({
   eyebrow: m.home_eyebrow(),
   heading: HEADING[user.role ?? ""]?.() ?? m.home_manager(),
+  ...(user.role === "guest" ? { subtitle: m.home_guest_subtitle() } : {}),
 });
 
 const TONES: Record<string, Tone> = { Fired: "info", Cooking: "warning", Ready: "success", Returned: "error" };
