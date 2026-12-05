@@ -1,0 +1,18 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "LOOKS": {
+    "dishes": {
+      "eyebrow": "course",
+      "figure": "price"
+    },
+    "order-lines": {
+      "status": "status",
+      "board": "status",
+      "cardFields": ["seat", "dish", "cookName"]
+    },
+    "passes": {
+      "status": "status",
+      "cardFields": ["allergens", "version"]
+    }
+  }
+}

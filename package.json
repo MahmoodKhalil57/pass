@@ -1,0 +1,56 @@
+{
+  "name": "pass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pass: a restaurant where the guest's dietary pass rewrites the menu, controls the kitchen and comes back as proof with the plate.",
+  "type": "module",
+  "scripts": {
+    "mock:dev": "vp dev --mode mock",
+    "mock:explode": "MOCK_EXPLODE_WATCH=1 vp dev --mode mock --port 5288 --strictPort",
+    "mock:live": "MOCK_EXPLODE_WATCH=1 MOCK_EXPLODE_VIEWER=1 vp dev --mode mock --port 5288 --strictPort",
+    "mock:build": "tsc -p tsconfig.json && vpx node_modules/saastemlycrm-design-system/vite/build-locales.ts",
+    "mock:preview": "vp preview --mode mock",
+    "mock:publish": "vpx ../../publish.ts mock",
+    "check": "vp check",
+    "test": "node node_modules/test-runner/src/impact/cli.ts --project checks --project features",
+    "test:checks": "vp test run --project checks",
+    "test:features": "vp test run --project features",
+    "test:ui": "vp test run --project ui",
+    "postinstall": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\" && vpx node_modules/saastemlycrm-design-system/vite/compile-i18n.ts .",
+    "i18n": "vpx node_modules/saastemlycrm-design-system/vite/compile-i18n.ts .",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.15.4",
+    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.19.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@inlang/plugin-icu1": "^1.3.8",
+    "@storybook/web-components-vite": "11.0.0-rc.0",
+    "@types/node": "^26.6.6",
+    "@vitest/browser-playwright": "5.1.0",
+    "@vitest/coverage-v8": "5.1.0",
+    "payload": "3.94.0",
+    "playwright": "^1.65.1",
+    "storybook": "11.0.0-rc.0",
+    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.14.23",
+    "typescript": "~7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
+    "vite-plus": "1.7.0"
+  },
+  "peerDependencies": {
+    "payload": "3.94.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.4.5",
+      "onFail": "download"
+    }
+  }
+}

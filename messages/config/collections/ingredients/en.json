@@ -1,0 +1,13 @@
+{
+  "collections_ingredients_singular": "Ingredient",
+  "collections_ingredients_plural": "Ingredients",
+  "collections_ingredients_name_description": "As the kitchen calls it.",
+  "collections_ingredients_name_placeholder": "e.g. Almond butter",
+  "collections_ingredients_name_label": "Name",
+  "collections_ingredients_allergens_description": "Allergens in this ingredient.",
+  "collections_ingredients_allergens_placeholder": "Choose allergens",
+  "collections_ingredients_allergens_label": "Contains",
+  "collections_ingredients_traces_description": "Shown as a warning, never as safe.",
+  "collections_ingredients_traces_placeholder": "Choose allergens",
+  "collections_ingredients_traces_label": "May contain traces"
+}

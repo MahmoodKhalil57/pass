@@ -1,0 +1,10 @@
+{
+  "collections_users_singular": "Person",
+  "collections_users_plural": "People",
+  "collections_users_name_description": "The name on tickets and checks.",
+  "collections_users_name_placeholder": "e.g. Lina Haddad",
+  "collections_users_name_label": "Name",
+  "collections_users_role_description": "What this person can do.",
+  "collections_users_role_placeholder": "Choose a role",
+  "collections_users_role_label": "Role"
+}

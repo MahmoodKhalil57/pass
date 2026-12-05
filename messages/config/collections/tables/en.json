@@ -1,0 +1,13 @@
+{
+  "collections_tables_singular": "Table",
+  "collections_tables_plural": "Tables",
+  "collections_tables_name_description": "What staff call this table.",
+  "collections_tables_name_placeholder": "e.g. Table 7",
+  "collections_tables_name_label": "Name",
+  "collections_tables_seats_description": "How many guests fit.",
+  "collections_tables_seats_placeholder": "e.g. 4",
+  "collections_tables_seats_label": "Seats",
+  "collections_tables_status_description": "Where the table is tonight.",
+  "collections_tables_status_placeholder": "Choose a status",
+  "collections_tables_status_label": "Status"
+}

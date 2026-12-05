@@ -1,0 +1,20 @@
+[
+  {
+    "id": "t4",
+    "name": "Table 4",
+    "seats": 4,
+    "status": "Seated"
+  },
+  {
+    "id": "t7",
+    "name": "Table 7",
+    "seats": 2,
+    "status": "Seated"
+  },
+  {
+    "id": "t9",
+    "name": "Table 9",
+    "seats": 2,
+    "status": "Free"
+  }
+]

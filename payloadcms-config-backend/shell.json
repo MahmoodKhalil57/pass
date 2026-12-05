@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/.cache/test-runner/config.schema.json",
+  "shellConfig": {
+    "$use": "#lib.ds.shell",
+    "with": [
+      {
+        "kinds": [
+          {
+            "value": "Alert",
+            "label": {
+              "$t": "shell_alert"
+            },
+            "tone": "error"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "../node_modules/.cache/test-runner/config.schema.json",
+  "default": {
+    "admin": {
+      "custom": {
+        "today": "2026-11-20T19:40:00.000Z",
+        "visitors": ["guest"],
+        "nav": {
+          "groups": [
+            {
+              "label": {
+                "$t": "config_group_service"
+              },
+              "icon": "clipboard",
+              "section": {
+                "$t": "config_section"
+              }
+            },
+            {
+              "label": {
+                "$t": "config_group_menu"
+              },
+              "icon": "list",
+              "section": {
+                "$t": "config_section"
+              }
+            },
+            {
+              "label": {
+                "$t": "config_group_team"
+              },
+              "icon": "user",
+              "section": {
+                "$t": "config_setup"
+              }
+            },
+            {
+              "label": {
+                "$t": "config_group_configuration"
+              },
+              "icon": "settings",
+              "section": {
+                "$t": "config_setup"
+              }
+            }
+          ]
+        },
+        "aside": []
+      },
+      "meta": {
+        "$use": "#lib.branding.meta"
+      },
+      "components": {
+        "views": {
+          "$use": "#lib.pages.withPages",
+          "with": [
+            {
+              "dashboard": {
+                "Component": {
+                  "$ref": "payloadcms-config-frontend/pages/home.json#/homePage"
+                },
+                "path": "/"
+              }
+            },
+            [
+              {
+                "$ref": "payloadcms-config-backend/config.json#/collections"
+              },
+              {
+                "$ref": "payloadcms-config-backend/shell.json#/shellConfig/collections"
+              }
+            ],
+            [
+              {
+                "$ref": "payloadcms-config-backend/globals/index.json#/globals"
+              },
+              {
+                "$ref": "payloadcms-config-backend/shell.json#/shellConfig/globals"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "endpoints": {
+      "$ref": "payloadcms-config-frontend/endpoints/index.json#/endpoints"
+    }
+  }
+}

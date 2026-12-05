@@ -1,0 +1,54 @@
+{
+  "$schema": "../node_modules/.cache/test-runner/config.schema.json",
+  "collections": {
+    "$use": "#lib.looks.withLooks",
+    "with": [
+      [
+        {
+          "$ref": "payloadcms-config-backend/collections/users.json#/Users"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/tables.json#/Tables"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/ingredients.json#/Ingredients"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/dishes.json#/Dishes"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/orders.json#/Orders"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/passes.json#/Passes"
+        },
+        {
+          "$ref": "payloadcms-config-backend/collections/lines.json#/OrderLines"
+        }
+      ],
+      {
+        "$ref": "payloadcms-config-backend/collections/looks.json#/LOOKS"
+      }
+    ]
+  },
+  "default": {
+    "localization": {
+      "$use": "#lib.l10n.locales"
+    },
+    "admin": {
+      "user": "users"
+    },
+    "collections": {
+      "$ref": "payloadcms-config-backend/config.json#/collections"
+    },
+    "globals": {
+      "$ref": "payloadcms-config-backend/globals/index.json#/globals"
+    },
+    "endpoints": {
+      "$ref": "payloadcms-config-backend/endpoints/index.json#/endpoints"
+    },
+    "builtIn": {
+      "$ref": "payloadcms-config-backend/shell.json#/shellConfig"
+    }
+  }
+}

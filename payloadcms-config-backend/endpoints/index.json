@@ -1,0 +1,40 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "endpoints": [
+    {
+      "path": "/pass/read",
+      "method": "post",
+      "handler": "#backend.endpoints.pass.readWords"
+    },
+    {
+      "path": "/pass/confirm",
+      "method": "post",
+      "handler": "#backend.endpoints.pass.confirmPass"
+    },
+    {
+      "path": "/pass/revise",
+      "method": "post",
+      "handler": "#backend.endpoints.pass.revisePass"
+    },
+    {
+      "path": "/lines/fire/:id",
+      "method": "post",
+      "handler": "#backend.endpoints.service.fireOrder"
+    },
+    {
+      "path": "/lines/add",
+      "method": "post",
+      "handler": "#backend.endpoints.service.addLine"
+    },
+    {
+      "path": "/lines/:id/check",
+      "method": "post",
+      "handler": "#backend.endpoints.service.checkLine"
+    },
+    {
+      "path": "/lines/:id/move",
+      "method": "post",
+      "handler": "#backend.endpoints.service.moveLine"
+    }
+  ]
+}

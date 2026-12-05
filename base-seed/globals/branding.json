@@ -1,0 +1,27 @@
+{
+  "name": "Pass",
+  "description": "A restaurant where the guest's dietary pass follows the plate.",
+  "icon": "shield",
+  "loginIntro": {
+    "en": "Pass demo. A demo person is filled in; switch people any time.",
+    "ar": "عرض Pass التجريبي. بيانات شخص تجريبي معبأة؛ بدّل الأشخاص في أي وقت."
+  },
+  "poweredBy": "SaastemlyCRM",
+  "backgrounds": [
+    {
+      "path": "backgrounds/waves",
+      "label": {
+        "en": "Ocean waves",
+        "ar": "أمواج المحيط"
+      }
+    },
+    {
+      "path": "backgrounds/fluid",
+      "label": {
+        "en": "Fluid",
+        "ar": "انسيابي"
+      }
+    }
+  ],
+  "backgroundCredit": "Photos: Pexels"
+}

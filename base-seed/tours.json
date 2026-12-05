@@ -1,0 +1,197 @@
+[
+  {
+    "id": "friday",
+    "title": {
+      "en": "Friday, 19:40",
+      "ar": "الجمعة، 19:40"
+    },
+    "summary": {
+      "en": "One sea bass and one nut allergy, from the guest's phone to the plate.",
+      "ar": "طبق قاروص واحد وحساسية مكسرات واحدة، من هاتف الضيف إلى الطبق."
+    },
+    "steps": [
+      {
+        "as": "guest7",
+        "go": "/",
+        "target": {
+          "text": {
+            "en": "My pass",
+            "ar": "بطاقتي"
+          }
+        },
+        "title": {
+          "en": "The guest is part of the system",
+          "ar": "الضيف جزء من النظام"
+        },
+        "body": {
+          "en": "This guest wrote, in Japanese, that they can't eat nuts. The reader suggests tree nuts, but it can't decide. This demo uses a word list, not live AI.",
+          "ar": "كتب هذا الضيف باليابانية أنه لا يأكل المكسرات. يقترح القارئ المكسرات لكنه لا يقرر. يستخدم هذا العرض قائمة كلمات، وليس ذكاءً اصطناعيًا مباشرًا."
+        }
+      },
+      {
+        "click": {
+          "en": "Yes, share it with the kitchen",
+          "ar": "نعم، شاركها مع المطبخ"
+        },
+        "target": {
+          "text": {
+            "en": "My menu",
+            "ar": "قائمتي"
+          }
+        },
+        "title": {
+          "en": "The menu rewrites itself",
+          "ar": "القائمة تعيد كتابة نفسها"
+        },
+        "body": {
+          "en": "Only the guest can confirm a pass. Now every dish says whether it conflicts, can be changed, or has no listed conflict.",
+          "ar": "الضيف وحده يؤكد بطاقته. الآن يوضح كل طبق إن كان متعارضًا أو قابلًا للتعديل أو بلا تعارض مُدرج."
+        }
+      },
+      {
+        "as": "lina",
+        "go": "/",
+        "target": {
+          "text": {
+            "en": "Table 7",
+            "ar": "Table 7"
+          }
+        },
+        "title": {
+          "en": "The pass travels with the dish",
+          "ar": "البطاقة تسافر مع الطبق"
+        },
+        "body": {
+          "en": "Lina doesn't retype the allergy. Seat 2's sea bass already swaps almond butter for lemon oil.",
+          "ar": "لا تعيد لينا كتابة الحساسية. طبق القاروص للمقعد 2 يستبدل زبدة اللوز بزيت الليمون."
+        }
+      },
+      {
+        "click": {
+          "en": "Fire starters and mains",
+          "ar": "إرسال المقبلات والأطباق الرئيسية"
+        },
+        "title": {
+          "en": "Sent to the kitchen",
+          "ar": "أُرسل إلى المطبخ"
+        },
+        "body": {
+          "en": "The server checked each dish against its guest's pass. Dessert stays held.",
+          "ar": "فحص الخادم كل طبق مقابل بطاقة ضيفه. تبقى الحلوى مؤجلة."
+        }
+      },
+      {
+        "as": "marco",
+        "go": "/",
+        "target": {
+          "text": {
+            "en": "Table 7",
+            "ar": "Table 7"
+          }
+        },
+        "title": {
+          "en": "Same order, a different screen",
+          "ar": "الطلب نفسه، شاشة مختلفة"
+        },
+        "body": {
+          "en": "The kitchen sees tickets, the swap and the allergy. No prices, and none of the guest's own words.",
+          "ar": "يرى المطبخ الطلبات والبديل والحساسية. بلا أسعار وبلا كلمات الضيف."
+        }
+      },
+      {
+        "click": {
+          "en": "Start sea bass",
+          "ar": "بدء قاروص"
+        },
+        "target": {
+          "text": {
+            "en": "Table 7",
+            "ar": "Table 7"
+          }
+        },
+        "title": {
+          "en": "Marco is the cook",
+          "ar": "ماركو هو الطاهي"
+        },
+        "body": {
+          "en": "The dish now carries Marco's name.",
+          "ar": "يحمل الطبق الآن اسم ماركو."
+        }
+      },
+      {
+        "click": {
+          "en": "Plate sea bass",
+          "ar": "تجهيز قاروص"
+        },
+        "target": {
+          "text": {
+            "en": "Table 7",
+            "ar": "Table 7"
+          }
+        },
+        "title": {
+          "en": "The kitchen can't skip the check",
+          "ar": "لا يمكن للمطبخ تخطي الفحص"
+        },
+        "body": {
+          "en": "Refused. Marco cooked it, so someone else has to check it. The dish stays on Cooking.",
+          "ar": "مرفوض. طهاه ماركو، فيجب أن يفحصه شخص آخر. يبقى الطبق قيد الطهي."
+        }
+      },
+      {
+        "as": "yuki",
+        "go": "/",
+        "click": {
+          "en": "I checked sea bass",
+          "ar": "فحصت قاروص"
+        },
+        "target": {
+          "text": {
+            "en": "Table 7",
+            "ar": "Table 7"
+          }
+        },
+        "title": {
+          "en": "A second person, on record",
+          "ar": "شخص ثانٍ، مسجّل"
+        },
+        "body": {
+          "en": "Yuki's name, the time and the version of the pass are saved on the dish.",
+          "ar": "يُحفظ اسم يوكي والوقت وإصدار البطاقة على الطبق."
+        }
+      },
+      {
+        "click": {
+          "en": "Plate sea bass",
+          "ar": "تجهيز قاروص"
+        },
+        "title": {
+          "en": "Plated",
+          "ar": "تم التجهيز"
+        },
+        "body": {
+          "en": "The same button that refused Marco now works, because the rule is met.",
+          "ar": "الزر نفسه الذي رفض ماركو يعمل الآن لأن القاعدة تحققت."
+        }
+      },
+      {
+        "as": "guest7",
+        "go": "/",
+        "target": {
+          "text": {
+            "en": "My dish",
+            "ar": "طبقي"
+          }
+        },
+        "title": {
+          "en": "The plate brings its proof",
+          "ar": "الطبق يحمل إثباته"
+        },
+        "body": {
+          "en": "In Japanese: what changed, who cooked it, who checked it and when.",
+          "ar": "باليابانية: ما تغيّر، ومن طهاه، ومن فحصه ومتى."
+        }
+      }
+    ]
+  }
+]

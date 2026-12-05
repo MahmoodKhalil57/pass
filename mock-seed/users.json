@@ -1,0 +1,44 @@
+[
+  {
+    "id": "guest7",
+    "name": "Guest at table 7",
+    "role": "guest",
+    "email": "guest7@pass.test",
+    "password": "demo1234"
+  },
+  {
+    "id": "guest4",
+    "name": "Guest at table 4",
+    "role": "guest",
+    "email": "guest4@pass.test",
+    "password": "demo1234"
+  },
+  {
+    "id": "lina",
+    "name": "Lina Haddad",
+    "role": "waiter",
+    "email": "lina@pass.test",
+    "password": "demo1234"
+  },
+  {
+    "id": "marco",
+    "name": "Marco Bellini",
+    "role": "kitchen",
+    "email": "marco@pass.test",
+    "password": "demo1234"
+  },
+  {
+    "id": "yuki",
+    "name": "Yuki Tanaka",
+    "role": "kitchen",
+    "email": "yuki@pass.test",
+    "password": "demo1234"
+  },
+  {
+    "id": "nadia",
+    "name": "Nadia Rahman",
+    "role": "manager",
+    "email": "nadia@pass.test",
+    "password": "demo1234"
+  }
+]

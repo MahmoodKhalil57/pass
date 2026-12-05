@@ -1,0 +1,10 @@
+{
+  "collections_users_singular": "شخص",
+  "collections_users_plural": "الأشخاص",
+  "collections_users_name_description": "الاسم الظاهر على الطلبات والفحوص.",
+  "collections_users_name_placeholder": "مثال: لينا حداد",
+  "collections_users_name_label": "الاسم",
+  "collections_users_role_description": "ما يمكن لهذا الشخص فعله.",
+  "collections_users_role_placeholder": "اختر دورًا",
+  "collections_users_role_label": "الدور"
+}

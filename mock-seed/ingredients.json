@@ -1,0 +1,137 @@
+[
+  {
+    "id": "bass",
+    "name": {
+      "en": "Sea bass fillet",
+      "ar": "فيليه قاروص"
+    },
+    "allergens": ["fish"],
+    "traces": []
+  },
+  {
+    "id": "almond-butter",
+    "name": {
+      "en": "Almond butter",
+      "ar": "زبدة اللوز"
+    },
+    "allergens": ["tree-nuts", "milk"],
+    "traces": []
+  },
+  {
+    "id": "lemon-oil",
+    "name": {
+      "en": "Lemon oil",
+      "ar": "زيت الليمون"
+    },
+    "allergens": [],
+    "traces": []
+  },
+  {
+    "id": "fennel",
+    "name": {
+      "en": "Fennel",
+      "ar": "شمر"
+    },
+    "allergens": [],
+    "traces": []
+  },
+  {
+    "id": "ribeye",
+    "name": {
+      "en": "Ribeye",
+      "ar": "ريب آي"
+    },
+    "allergens": [],
+    "traces": []
+  },
+  {
+    "id": "potato",
+    "name": {
+      "en": "Potatoes",
+      "ar": "بطاطس"
+    },
+    "allergens": [],
+    "traces": []
+  },
+  {
+    "id": "burrata",
+    "name": {
+      "en": "Burrata",
+      "ar": "بوراتا"
+    },
+    "allergens": ["milk"],
+    "traces": []
+  },
+  {
+    "id": "pistachio-pesto",
+    "name": {
+      "en": "Pistachio pesto",
+      "ar": "بيستو الفستق"
+    },
+    "allergens": ["tree-nuts", "milk"],
+    "traces": []
+  },
+  {
+    "id": "octopus",
+    "name": {
+      "en": "Octopus",
+      "ar": "أخطبوط"
+    },
+    "allergens": ["molluscs"],
+    "traces": []
+  },
+  {
+    "id": "prawns",
+    "name": {
+      "en": "Prawns",
+      "ar": "روبيان"
+    },
+    "allergens": ["crustaceans"],
+    "traces": []
+  },
+  {
+    "id": "romesco",
+    "name": {
+      "en": "Romesco",
+      "ar": "روميسكو"
+    },
+    "allergens": ["tree-nuts"],
+    "traces": []
+  },
+  {
+    "id": "salsa-verde",
+    "name": {
+      "en": "Salsa verde",
+      "ar": "صلصة خضراء"
+    },
+    "allergens": ["mustard"],
+    "traces": []
+  },
+  {
+    "id": "sourdough",
+    "name": {
+      "en": "Sourdough",
+      "ar": "خبز العجين المخمر"
+    },
+    "allergens": ["gluten"],
+    "traces": ["tree-nuts", "sesame"]
+  },
+  {
+    "id": "almond-sponge",
+    "name": {
+      "en": "Almond sponge",
+      "ar": "إسفنج اللوز"
+    },
+    "allergens": ["tree-nuts", "eggs"],
+    "traces": []
+  },
+  {
+    "id": "lemon-sorbet",
+    "name": {
+      "en": "Lemon sorbet",
+      "ar": "سوربيه الليمون"
+    },
+    "allergens": [],
+    "traces": []
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "Users": {
+    "slug": "users",
+    "labels": {
+      "singular": {
+        "$t": "collections_users_singular"
+      },
+      "plural": {
+        "$t": "collections_users_plural"
+      }
+    },
+    "auth": true,
+    "admin": {
+      "useAsTitle": "name",
+      "defaultColumns": ["name", "role"],
+      "group": {
+        "$t": "config_group_service"
+      },
+      "hidden": true
+    },
+    "access": {
+      "read": "#backend.access.usersRead",
+      "create": "#lib.collections.manager",
+      "update": "#backend.access.selfOrManager",
+      "delete": "#lib.collections.manager"
+    },
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_users_name_label"
+        },
+        "required": true,
+        "admin": {
+          "description": {
+            "$t": "collections_users_name_description"
+          },
+          "placeholder": {
+            "$t": "collections_users_name_placeholder"
+          }
+        }
+      },
+      {
+        "name": "role",
+        "type": "select",
+        "label": {
+          "$t": "collections_users_role_label"
+        },
+        "required": true,
+        "options": [
+          {
+            "value": "guest",
+            "label": {
+              "$t": "option_role_guest"
+            }
+          },
+          {
+            "value": "waiter",
+            "label": {
+              "$t": "option_role_waiter"
+            }
+          },
+          {
+            "value": "kitchen",
+            "label": {
+              "$t": "option_role_kitchen"
+            }
+          },
+          {
+            "value": "manager",
+            "label": {
+              "$t": "option_role_manager"
+            }
+          }
+        ],
+        "access": {
+          "update": "#backend.access.roleUpdate"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_users_role_description"
+          },
+          "placeholder": {
+            "$t": "collections_users_role_placeholder"
+          }
+        }
+      }
+    ]
+  }
+}

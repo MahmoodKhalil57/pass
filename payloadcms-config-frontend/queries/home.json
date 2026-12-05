@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "guest": {
+    "endpoint": "/guest"
+  },
+  "floor": {
+    "endpoint": "/floor"
+  },
+  "kitchen": {
+    "endpoint": "/kitchen"
+  }
+}

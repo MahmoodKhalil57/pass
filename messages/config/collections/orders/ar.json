@@ -1,0 +1,22 @@
+{
+  "collections_orders_singular": "طلب",
+  "collections_orders_plural": "الطلبات",
+  "collections_orders_number_description": "رقم الطلب.",
+  "collections_orders_number_placeholder": "مثال: 1042",
+  "collections_orders_number_label": "الرقم",
+  "collections_orders_table_description": "مكان جلوس الضيوف.",
+  "collections_orders_table_placeholder": "ابحث في الطاولات",
+  "collections_orders_table_label": "الطاولة",
+  "collections_orders_guests_description": "عدد الأشخاص.",
+  "collections_orders_guests_placeholder": "مثال: 2",
+  "collections_orders_guests_label": "الضيوف",
+  "collections_orders_total_description": "الفاتورة باليورو.",
+  "collections_orders_total_placeholder": "مثال: 80",
+  "collections_orders_total_label": "الإجمالي",
+  "collections_orders_paid_description": "المستلم حتى الآن.",
+  "collections_orders_paid_placeholder": "مثال: 80",
+  "collections_orders_paid_label": "المدفوع",
+  "collections_orders_status_description": "حالة الطلب.",
+  "collections_orders_status_placeholder": "اختر حالة",
+  "collections_orders_status_label": "الحالة"
+}

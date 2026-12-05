@@ -1,0 +1,116 @@
+[
+  {
+    "id": "sea-bass",
+    "name": {
+      "en": "Sea bass",
+      "ar": "قاروص"
+    },
+    "course": "Main",
+    "price": 28,
+    "minutes": 14,
+    "available": true,
+    "ingredients": ["bass", "almond-butter", "fennel"],
+    "swaps": [
+      {
+        "from": "almond-butter",
+        "to": "lemon-oil"
+      }
+    ]
+  },
+  {
+    "id": "ribeye-steak",
+    "name": {
+      "en": "Ribeye",
+      "ar": "ريب آي"
+    },
+    "course": "Main",
+    "price": 36,
+    "minutes": 16,
+    "available": true,
+    "ingredients": ["ribeye", "potato"],
+    "swaps": []
+  },
+  {
+    "id": "burrata-plate",
+    "name": {
+      "en": "Burrata",
+      "ar": "بوراتا"
+    },
+    "course": "Starter",
+    "price": 14,
+    "minutes": 6,
+    "available": true,
+    "ingredients": ["burrata", "pistachio-pesto"],
+    "swaps": []
+  },
+  {
+    "id": "octopus-plate",
+    "name": {
+      "en": "Octopus",
+      "ar": "أخطبوط"
+    },
+    "course": "Starter",
+    "price": 16,
+    "minutes": 8,
+    "available": true,
+    "ingredients": ["octopus", "potato"],
+    "swaps": []
+  },
+  {
+    "id": "prawns-plate",
+    "name": {
+      "en": "Prawns",
+      "ar": "روبيان"
+    },
+    "course": "Starter",
+    "price": 17,
+    "minutes": 8,
+    "available": true,
+    "ingredients": ["prawns", "romesco"],
+    "swaps": [
+      {
+        "from": "romesco",
+        "to": "salsa-verde"
+      }
+    ]
+  },
+  {
+    "id": "bread",
+    "name": {
+      "en": "Bread",
+      "ar": "خبز"
+    },
+    "course": "Starter",
+    "price": 6,
+    "minutes": 3,
+    "available": true,
+    "ingredients": ["sourdough"],
+    "swaps": []
+  },
+  {
+    "id": "almond-cake",
+    "name": {
+      "en": "Almond cake",
+      "ar": "كعكة اللوز"
+    },
+    "course": "Dessert",
+    "price": 11,
+    "minutes": 5,
+    "available": true,
+    "ingredients": ["almond-sponge"],
+    "swaps": []
+  },
+  {
+    "id": "sorbet",
+    "name": {
+      "en": "Sorbet",
+      "ar": "سوربيه"
+    },
+    "course": "Dessert",
+    "price": 8,
+    "minutes": 3,
+    "available": true,
+    "ingredients": ["lemon-sorbet"],
+    "swaps": []
+  }
+]

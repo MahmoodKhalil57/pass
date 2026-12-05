@@ -1,0 +1,71 @@
+[
+  {
+    "id": "l1",
+    "title": "Table 7, seat 1, Octopus",
+    "order": "o7",
+    "seat": 1,
+    "dish": "octopus-plate",
+    "status": "Draft",
+    "swaps": []
+  },
+  {
+    "id": "l2",
+    "title": "Table 7, seat 1, Ribeye",
+    "order": "o7",
+    "seat": 1,
+    "dish": "ribeye-steak",
+    "status": "Draft",
+    "swaps": []
+  },
+  {
+    "id": "l3",
+    "title": "Table 7, seat 2, Sea bass",
+    "order": "o7",
+    "seat": 2,
+    "dish": "sea-bass",
+    "status": "Draft",
+    "swaps": []
+  },
+  {
+    "id": "l4",
+    "title": "Table 7, seat 2, Sorbet",
+    "order": "o7",
+    "seat": 2,
+    "dish": "sorbet",
+    "status": "Held",
+    "swaps": []
+  },
+  {
+    "id": "l5",
+    "title": "Table 4, seat 1, Ribeye",
+    "order": "o4",
+    "seat": 1,
+    "dish": "ribeye-steak",
+    "status": "Cooking",
+    "swaps": [],
+    "dueAt": "2026-11-20T19:48:00.000Z",
+    "cook": "yuki",
+    "cookName": "Yuki Tanaka"
+  },
+  {
+    "id": "l6",
+    "title": "Table 4, seat 2, Prawns",
+    "order": "o4",
+    "seat": 2,
+    "dish": "prawns-plate",
+    "status": "Fired",
+    "swaps": [],
+    "dueAt": "2026-11-20T19:44:00.000Z"
+  },
+  {
+    "id": "l7",
+    "title": "Table 4, seat 3, Burrata",
+    "order": "o4",
+    "seat": 3,
+    "dish": "burrata-plate",
+    "status": "Served",
+    "swaps": [],
+    "cook": "marco",
+    "cookName": "Marco Bellini"
+  }
+]

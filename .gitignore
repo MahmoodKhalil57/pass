@@ -1,0 +1,15 @@
+node_modules
+dist
+mock
+*.log
+.DS_Store
+!.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.env.*
+.vitest/attachments/
+.test-impact.json
+dist-desktop
+
+.storybook/machines/
+storybook-static/

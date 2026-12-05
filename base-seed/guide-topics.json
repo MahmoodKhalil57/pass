@@ -1,0 +1,14 @@
+[
+  {
+    "id": "pass",
+    "topic": {
+      "en": "How a pass works",
+      "ar": "كيف تعمل البطاقة"
+    },
+    "keywords": "pass, allergy, guest",
+    "text": {
+      "en": "The guest confirms what they can't eat. The kitchen can't fire a dish that conflicts, or plate one until someone other than the cook has checked it.",
+      "ar": "يؤكد الضيف ما لا يمكنه أكله. لا يمكن للمطبخ إرسال طبق متعارض، ولا تجهيزه قبل أن يفحصه شخص غير الطاهي."
+    }
+  }
+]

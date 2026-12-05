@@ -1,0 +1,20 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "endpoints": [
+    {
+      "path": "/guest",
+      "method": "get",
+      "handler": "#frontend.endpoints.screens.guestView"
+    },
+    {
+      "path": "/floor",
+      "method": "get",
+      "handler": "#frontend.endpoints.screens.floorView"
+    },
+    {
+      "path": "/kitchen",
+      "method": "get",
+      "handler": "#frontend.endpoints.screens.kitchenView"
+    }
+  ]
+}

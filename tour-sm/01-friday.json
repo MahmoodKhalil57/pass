@@ -1,0 +1,433 @@
+{
+  "id": "01-friday",
+  "initial": "start",
+  "description": "Friday, 19:40",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Friday, 19:40",
+      "description": "One sea bass and one nut allergy, from the guest's phone to the plate.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"My pass\" and says \"The guest is part of the system\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"My pass\" and says \"The guest is part of the system\"",
+            "docString": {
+              "content": "This guest wrote, in Japanese, that they can't eat nuts. The reader suggests tree nuts, but it can't decide. This demo uses a word list, not live AI."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Yes, share it with the kitchen\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Yes, share it with the kitchen\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"My menu\" and says \"The menu rewrites itself\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"My menu\" and says \"The menu rewrites itself\"",
+            "docString": {
+              "content": "Only the guest can confirm a pass. Now every dish says whether it conflicts, can be changed, or has no listed conflict."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Lina Haddad\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Lina Haddad\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"The pass travels with the dish\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 7\" and says \"The pass travels with the dish\"",
+            "docString": {
+              "content": "Lina doesn't retype the allergy. Seat 2's sea bass already swaps almond butter for lemon oil."
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Fire starters and mains\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Fire starters and mains\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour says \"Sent to the kitchen\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour says \"Sent to the kitchen\"",
+            "docString": {
+              "content": "The server checked each dish against its guest's pass. Dessert stays held."
+            }
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Marco Bellini\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Marco Bellini\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"Same order, a different screen\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 7\" and says \"Same order, a different screen\"",
+            "docString": {
+              "content": "The kitchen sees tickets, the swap and the allergy. No prices, and none of the guest's own words."
+            }
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Start sea bass\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Start sea bass\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"Marco is the cook\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 7\" and says \"Marco is the cook\"",
+            "docString": {
+              "content": "The dish now carries Marco's name."
+            }
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Plate sea bass\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Plate sea bass\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"The kitchen can't skip the check\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 7\" and says \"The kitchen can't skip the check\"",
+            "docString": {
+              "content": "Refused. Marco cooked it, so someone else has to check it. The dish stays on Cooking."
+            }
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Yuki Tanaka\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Yuki Tanaka\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I click \"I checked sea bass\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "I click \"I checked sea bass\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"A second person, on record\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 7\" and says \"A second person, on record\"",
+            "docString": {
+              "content": "Yuki's name, the time and the version of the pass are saved on the dish."
+            }
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Plate sea bass\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Plate sea bass\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour says \"Plated\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour says \"Plated\"",
+            "docString": {
+              "content": "The same button that refused Marco now works, because the rule is met."
+            }
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Guest at table 7\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Guest at table 7\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"My dish\" and says \"The plate brings its proof\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"My dish\" and says \"The plate brings its proof\"",
+            "docString": {
+              "content": "In Japanese: what changed, who cooked it, who checked it and when."
+            }
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The pass and the plate": {
+          "target": "The pass and the plate",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Guest at table 7\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Guest at table 7\""
+          }
+        }
+      }
+    },
+    "The pass and the plate": {
+      "type": "final",
+      "meta": {
+        "label": "The pass and the plate",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The pass and the plate"
+        }
+      }
+    }
+  }
+}

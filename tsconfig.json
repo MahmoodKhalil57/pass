@@ -1,0 +1,20 @@
+{
+  "extends": "saastemlycrm-design-system/tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "#i18n/*": ["./node_modules/.cache/saastemly/paraglide/*"]
+    }
+  },
+  "include": [
+    "custom-ts-frontend",
+    "custom-ts-backend",
+    "payloadcms-config-frontend",
+    "payloadcms-config-backend",
+    "lib",
+    "validators",
+    "transformers",
+    "test-sm",
+    "vite.config.ts",
+    "node_modules/.cache/test-runner/config-types.ts"
+  ]
+}

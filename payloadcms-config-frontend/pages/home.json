@@ -1,0 +1,225 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "homePage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "$use": "#lib.ds.header",
+          "with": [
+            {
+              "rows": 2,
+              "format": {
+                "$fn": "#transformers.views.service.homeHeader"
+              }
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.entries",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_my_pass"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["guest"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
+                },
+                "format": {
+                  "$fn": "#transformers.views.guest.passEntry"
+                },
+                "rows": 6
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.entries",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_my_dish"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["guest"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
+                },
+                "format": {
+                  "$fn": "#transformers.views.guest.dishEntries"
+                },
+                "rows": 6
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_my_menu"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["guest"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
+                },
+                "format": {
+                  "$fn": "#transformers.views.guest.menuList"
+                },
+                "rows": 9
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.entries.each",
+            "with": [
+              {
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["waiter", "manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/floor"
+                },
+                "tiles": 2,
+                "items": {
+                  "$fn": "#transformers.views.service.floorOrders"
+                },
+                "key": {
+                  "$fn": "#transformers.views.service.orderKey"
+                },
+                "title": {
+                  "$fn": "#transformers.views.service.floorTitle"
+                },
+                "format": {
+                  "$fn": "#transformers.views.service.floorEntries"
+                },
+                "empty": {
+                  "heading": {
+                    "$t": "pages_home_floor_empty"
+                  }
+                },
+                "rows": 20
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_ready"
+                },
+                "size": "s",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["waiter", "manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/floor"
+                },
+                "format": {
+                  "$fn": "#transformers.views.service.readyList"
+                },
+                "empty": {
+                  "heading": {
+                    "$t": "pages_home_ready_empty"
+                  }
+                },
+                "rows": 4
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.entries.each",
+            "with": [
+              {
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["kitchen"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/kitchen"
+                },
+                "tiles": 2,
+                "items": {
+                  "$fn": "#transformers.views.service.kitchenTickets"
+                },
+                "key": {
+                  "$fn": "#transformers.views.service.orderKey"
+                },
+                "title": {
+                  "$fn": "#transformers.views.service.ticketTitle"
+                },
+                "format": {
+                  "$fn": "#transformers.views.service.ticketEntries"
+                },
+                "empty": {
+                  "heading": {
+                    "$t": "pages_home_tickets_empty"
+                  }
+                },
+                "rows": 18
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.countdown",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_due"
+                },
+                "size": "s",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["kitchen", "manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/kitchen"
+                },
+                "format": {
+                  "$fn": "#transformers.views.service.dueNext"
+                },
+                "rows": 4
+              }
+            ]
+          },
+          {
+            "title": {
+              "$t": "pages_home_menu_86"
+            },
+            "size": "full",
+            "rows": 6,
+            "visible": {
+              "$use": "#frontend.visibility.forRoles",
+              "with": ["kitchen", "manager"]
+            },
+            "collection": {
+              "collection": "dishes",
+              "key": "dishes",
+              "layout": "list",
+              "columns": ["name", "course", "available"],
+              "sort": "course",
+              "hide": ["export", "around", "select"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

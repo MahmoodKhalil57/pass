@@ -1,0 +1,13 @@
+{
+  "collections_ingredients_singular": "مكوّن",
+  "collections_ingredients_plural": "المكوّنات",
+  "collections_ingredients_name_description": "كما يسميه المطبخ.",
+  "collections_ingredients_name_placeholder": "مثال: زبدة اللوز",
+  "collections_ingredients_name_label": "الاسم",
+  "collections_ingredients_allergens_description": "مسببات الحساسية في هذا المكوّن.",
+  "collections_ingredients_allergens_placeholder": "اختر المواد",
+  "collections_ingredients_allergens_label": "يحتوي على",
+  "collections_ingredients_traces_description": "تظهر كتحذير، ولا تُعد آمنة أبدًا.",
+  "collections_ingredients_traces_placeholder": "اختر المواد",
+  "collections_ingredients_traces_label": "قد يحتوي على آثار"
+}
