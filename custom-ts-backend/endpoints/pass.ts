@@ -62,3 +62,80 @@ export const revisePass: Handler = async (req) => {
   await save(req, pass, { status: "Draft", suggested: pass.allergens });
   return reply({ message: m.pass_reopened({}, langOf(req)) });
 };
+
+const byAdmin = (req: PayloadRequest): Response | undefined => {
+  const l = langOf(req);
+  if (!req.user) return refuse(m.err_sign_in({}, l), 401);
+  return roleOf(req) === "manager" ? undefined : refuse(m.err_not_yours({}, l));
+};
+
+const one = async (req: PayloadRequest, collection: string, id: unknown): Promise<Row | undefined> =>
+  (await findAll(req, collection, { id: { equals: scalar(id) } }))[0];
+
+const active = (req: PayloadRequest, where: Record<string, unknown>) =>
+  findAll(req, "passes", { and: [where, { status: { not_equals: "Expired" } }] });
+
+const issue = async (req: PayloadRequest, from: { guest: unknown; order: Row; seat: number; language: unknown }) => {
+  const table = await one(req, "tables", from.order.table);
+  return req.payload.create({
+    collection: "passes",
+    data: {
+      title: `${scalar(table?.name)}, seat ${from.seat}`,
+      order: from.order.id,
+      seat: from.seat,
+      guest: from.guest,
+      language: scalar(from.language) || "en",
+      words: "",
+      suggested: [],
+      allergens: [],
+      version: 0,
+      status: "Draft",
+    },
+    req,
+  } as never);
+};
+
+export const expirePass: Handler = async (req) => {
+  const no = byAdmin(req);
+  if (no) return no;
+  const l = langOf(req);
+  const pass = await one(req, "passes", req.routeParams?.id);
+  if (!pass) return refuse(m.err_not_found({}, l), 404);
+  if (pass.status === "Expired") return refuse(m.err_expired({}, l), 400);
+  await save(req, pass, { status: "Expired" });
+  return reply({ message: m.done_pass_expired({ pass: scalar(pass.title) }, l) });
+};
+
+export const reissuePass: Handler = async (req) => {
+  const no = byAdmin(req);
+  if (no) return no;
+  const l = langOf(req);
+  const pass = await one(req, "passes", req.routeParams?.id);
+  if (!pass) return refuse(m.err_not_found({}, l), 404);
+  if (pass.status === "Expired") return refuse(m.err_expired({}, l), 400);
+  const order = await one(req, "orders", pass.order);
+  if (!order) return refuse(m.err_not_found({}, l), 404);
+  await save(req, pass, { status: "Expired" });
+  await issue(req, { guest: pass.guest, order, seat: Number(pass.seat), language: pass.language });
+  return reply({ message: m.done_pass_reissued({ pass: scalar(pass.title) }, l) });
+};
+
+export const issuePass: Handler = async (req) => {
+  const no = byAdmin(req);
+  if (no) return no;
+  const l = langOf(req);
+  const body = await bodyOf(req);
+  const guest = await one(req, "users", body.guest);
+  if (!guest || guest.role !== "guest") return refuse(m.err_not_guest({}, l), 400);
+  const [orderId, seatText] = scalar(body.seat).split(":");
+  const order = await one(req, "orders", orderId);
+  if (!order) return refuse(m.err_not_found({}, l), 404);
+  if (order.status !== "Open") return refuse(m.err_closed({}, l), 400);
+  const seat = Number(seatText);
+  if (!Number.isInteger(seat) || seat < 1 || seat > Number(order.guests)) return refuse(m.err_seat({}, l), 400);
+  if ((await active(req, { guest: { equals: guest.id } })).length) return refuse(m.err_has_pass({}, l), 400);
+  if ((await active(req, { and: [{ order: { equals: order.id } }, { seat: { equals: seat } }] })).length)
+    return refuse(m.err_seat_taken({}, l), 400);
+  await issue(req, { guest: guest.id, order, seat, language: body.language });
+  return reply({ message: m.done_pass_issued({ name: scalar(guest.name) }, l) });
+};

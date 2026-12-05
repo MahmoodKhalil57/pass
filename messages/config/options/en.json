@@ -16,7 +16,7 @@
   "option_role_guest": "Guest",
   "option_role_waiter": "Waiter",
   "option_role_kitchen": "Kitchen",
-  "option_role_manager": "Manager",
+  "option_role_manager": "Admin",
   "option_table_free": "Free",
   "option_table_reserved": "Reserved",
   "option_table_seated": "Seated",
@@ -41,5 +41,8 @@
   "option_line_ready": "Ready",
   "option_line_served": "Served",
   "option_line_returned": "Returned",
-  "option_line_void": "Void"
+  "option_line_void": "Void",
+  "option_unit_g": "g",
+  "option_unit_ml": "ml",
+  "option_unit_pcs": "pcs"
 }

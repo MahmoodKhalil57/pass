@@ -15,6 +15,21 @@
       "path": "/kitchen",
       "method": "get",
       "handler": "#frontend.endpoints.screens.kitchenView"
+    },
+    {
+      "path": "/kitchen/guests",
+      "method": "get",
+      "handler": "#frontend.endpoints.staff.kitchenGuests"
+    },
+    {
+      "path": "/kitchen/plan",
+      "method": "get",
+      "handler": "#frontend.endpoints.staff.kitchenPlan"
+    },
+    {
+      "path": "/admin/passes",
+      "method": "get",
+      "handler": "#frontend.endpoints.staff.adminPasses"
     }
   ]
 }

@@ -24,5 +24,31 @@
     "allergens": ["crustaceans"],
     "version": 1,
     "status": "Confirmed"
+  },
+  {
+    "id": "p4b",
+    "title": "Table 4, seat 2",
+    "order": "o4",
+    "seat": 2,
+    "guest": "sofia",
+    "language": "en",
+    "words": "Nothing for me, thanks",
+    "suggested": [],
+    "allergens": [],
+    "version": 1,
+    "status": "Confirmed"
+  },
+  {
+    "id": "p4c",
+    "title": "Table 4, seat 3",
+    "order": "o4",
+    "seat": 3,
+    "guest": "omar",
+    "language": "ar",
+    "words": "عندي حساسية من القمح",
+    "suggested": ["gluten"],
+    "allergens": ["gluten"],
+    "version": 1,
+    "status": "Confirmed"
   }
 ]

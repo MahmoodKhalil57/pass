@@ -16,5 +16,14 @@
     "status": "Open",
     "total": 67,
     "paid": 0
+  },
+  {
+    "id": "o3",
+    "number": "1040",
+    "table": "t9",
+    "guests": 4,
+    "status": "Paid",
+    "total": 171,
+    "paid": 171
   }
 ]

@@ -16,11 +16,11 @@
         "label": ""
       },
       "on": {
-        "And I open my home page": {
+        "And I open the \"My pass\" page": {
           "target": "2",
           "meta": {
             "keyword": "And ",
-            "text": "I open my home page"
+            "text": "I open the \"My pass\" page"
           }
         }
       }
@@ -61,8 +61,22 @@
         "label": ""
       },
       "on": {
-        "Then the tour points at \"My menu\" and says \"The menu rewrites itself\"": {
+        "And I open the \"Menu\" page": {
           "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Menu\" page"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"My menu\" and says \"The menu rewrites itself\"": {
+          "target": "6",
           "meta": {
             "keyword": "Then ",
             "text": "the tour points at \"My menu\" and says \"The menu rewrites itself\"",
@@ -73,30 +87,16 @@
         }
       }
     },
-    "5": {
-      "meta": {
-        "label": ""
-      },
-      "on": {
-        "When I sign in as \"Lina Haddad\"": {
-          "target": "6",
-          "meta": {
-            "keyword": "When ",
-            "text": "I sign in as \"Lina Haddad\""
-          }
-        }
-      }
-    },
     "6": {
       "meta": {
         "label": ""
       },
       "on": {
-        "And I open my home page": {
+        "When I sign in as \"Lina Haddad\"": {
           "target": "7",
           "meta": {
-            "keyword": "And ",
-            "text": "I open my home page"
+            "keyword": "When ",
+            "text": "I sign in as \"Lina Haddad\""
           }
         }
       }
@@ -106,8 +106,22 @@
         "label": ""
       },
       "on": {
-        "Then the tour points at \"Table 7\" and says \"The pass travels with the dish\"": {
+        "And I open my home page": {
           "target": "8",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"The pass travels with the dish\"": {
+          "target": "9",
           "meta": {
             "keyword": "Then ",
             "text": "the tour points at \"Table 7\" and says \"The pass travels with the dish\"",
@@ -118,13 +132,13 @@
         }
       }
     },
-    "8": {
+    "9": {
       "meta": {
         "label": ""
       },
       "on": {
         "When I click \"Fire starters and mains\"": {
-          "target": "9",
+          "target": "10",
           "meta": {
             "keyword": "When ",
             "text": "I click \"Fire starters and mains\""
@@ -132,13 +146,13 @@
         }
       }
     },
-    "9": {
+    "10": {
       "meta": {
         "label": ""
       },
       "on": {
         "Then the tour says \"Sent to the kitchen\"": {
-          "target": "10",
+          "target": "11",
           "meta": {
             "keyword": "Then ",
             "text": "the tour says \"Sent to the kitchen\"",
@@ -149,30 +163,16 @@
         }
       }
     },
-    "10": {
-      "meta": {
-        "label": ""
-      },
-      "on": {
-        "When I sign in as \"Marco Bellini\"": {
-          "target": "11",
-          "meta": {
-            "keyword": "When ",
-            "text": "I sign in as \"Marco Bellini\""
-          }
-        }
-      }
-    },
     "11": {
       "meta": {
         "label": ""
       },
       "on": {
-        "And I open my home page": {
+        "When I sign in as \"Marco Bellini\"": {
           "target": "12",
           "meta": {
-            "keyword": "And ",
-            "text": "I open my home page"
+            "keyword": "When ",
+            "text": "I sign in as \"Marco Bellini\""
           }
         }
       }
@@ -182,8 +182,22 @@
         "label": ""
       },
       "on": {
-        "Then the tour points at \"Table 7\" and says \"Same order, a different screen\"": {
+        "And I open my home page": {
           "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"Same order, a different screen\"": {
+          "target": "14",
           "meta": {
             "keyword": "Then ",
             "text": "the tour points at \"Table 7\" and says \"Same order, a different screen\"",
@@ -194,13 +208,13 @@
         }
       }
     },
-    "13": {
+    "14": {
       "meta": {
         "label": ""
       },
       "on": {
         "When I click \"Start sea bass\"": {
-          "target": "14",
+          "target": "15",
           "meta": {
             "keyword": "When ",
             "text": "I click \"Start sea bass\""
@@ -208,13 +222,13 @@
         }
       }
     },
-    "14": {
+    "15": {
       "meta": {
         "label": ""
       },
       "on": {
         "Then the tour points at \"Table 7\" and says \"Marco is the cook\"": {
-          "target": "15",
+          "target": "16",
           "meta": {
             "keyword": "Then ",
             "text": "the tour points at \"Table 7\" and says \"Marco is the cook\"",
@@ -225,13 +239,13 @@
         }
       }
     },
-    "15": {
+    "16": {
       "meta": {
         "label": ""
       },
       "on": {
         "When I click \"Plate sea bass\"": {
-          "target": "16",
+          "target": "17",
           "meta": {
             "keyword": "When ",
             "text": "I click \"Plate sea bass\""
@@ -239,13 +253,13 @@
         }
       }
     },
-    "16": {
+    "17": {
       "meta": {
         "label": ""
       },
       "on": {
         "Then the tour points at \"Table 7\" and says \"The kitchen can't skip the check\"": {
-          "target": "17",
+          "target": "18",
           "meta": {
             "keyword": "Then ",
             "text": "the tour points at \"Table 7\" and says \"The kitchen can't skip the check\"",
@@ -256,30 +270,16 @@
         }
       }
     },
-    "17": {
-      "meta": {
-        "label": ""
-      },
-      "on": {
-        "When I sign in as \"Yuki Tanaka\"": {
-          "target": "18",
-          "meta": {
-            "keyword": "When ",
-            "text": "I sign in as \"Yuki Tanaka\""
-          }
-        }
-      }
-    },
     "18": {
       "meta": {
         "label": ""
       },
       "on": {
-        "And I open my home page": {
+        "When I sign in as \"Yuki Tanaka\"": {
           "target": "19",
           "meta": {
-            "keyword": "And ",
-            "text": "I open my home page"
+            "keyword": "When ",
+            "text": "I sign in as \"Yuki Tanaka\""
           }
         }
       }
@@ -289,11 +289,11 @@
         "label": ""
       },
       "on": {
-        "And I click \"I checked sea bass\"": {
+        "And I open my home page": {
           "target": "20",
           "meta": {
             "keyword": "And ",
-            "text": "I click \"I checked sea bass\""
+            "text": "I open my home page"
           }
         }
       }
@@ -303,8 +303,22 @@
         "label": ""
       },
       "on": {
-        "Then the tour points at \"Table 7\" and says \"A second person, on record\"": {
+        "And I click \"I checked sea bass\"": {
           "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "I click \"I checked sea bass\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"A second person, on record\"": {
+          "target": "22",
           "meta": {
             "keyword": "Then ",
             "text": "the tour points at \"Table 7\" and says \"A second person, on record\"",
@@ -315,13 +329,13 @@
         }
       }
     },
-    "21": {
+    "22": {
       "meta": {
         "label": ""
       },
       "on": {
         "When I click \"Plate sea bass\"": {
-          "target": "22",
+          "target": "23",
           "meta": {
             "keyword": "When ",
             "text": "I click \"Plate sea bass\""
@@ -329,13 +343,13 @@
         }
       }
     },
-    "22": {
+    "23": {
       "meta": {
         "label": ""
       },
       "on": {
         "Then the tour says \"Plated\"": {
-          "target": "23",
+          "target": "24",
           "meta": {
             "keyword": "Then ",
             "text": "the tour says \"Plated\"",
@@ -346,30 +360,16 @@
         }
       }
     },
-    "23": {
-      "meta": {
-        "label": ""
-      },
-      "on": {
-        "When I sign in as \"Guest at table 7\"": {
-          "target": "24",
-          "meta": {
-            "keyword": "When ",
-            "text": "I sign in as \"Guest at table 7\""
-          }
-        }
-      }
-    },
     "24": {
       "meta": {
         "label": ""
       },
       "on": {
-        "And I open my home page": {
+        "When I sign in as \"Guest at table 7\"": {
           "target": "25",
           "meta": {
-            "keyword": "And ",
-            "text": "I open my home page"
+            "keyword": "When ",
+            "text": "I sign in as \"Guest at table 7\""
           }
         }
       }
@@ -379,8 +379,22 @@
         "label": ""
       },
       "on": {
-        "Then the tour points at \"My dish\" and says \"The plate brings its proof\"": {
+        "And I open the \"My pass\" page": {
           "target": "26",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"My pass\" page"
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"My dish\" and says \"The plate brings its proof\"": {
+          "target": "27",
           "meta": {
             "keyword": "Then ",
             "text": "the tour points at \"My dish\" and says \"The plate brings its proof\"",
@@ -391,7 +405,97 @@
         }
       }
     },
-    "26": {
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Marco Bellini\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Marco Bellini\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Prep & buy\" page": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Prep & buy\" page"
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"What to buy\" and says \"The kitchen plans the rest of the night\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"What to buy\" and says \"The kitchen plans the rest of the night\"",
+            "docString": {
+              "content": "Plates served, plates in play and plates still expected for the guests to come, turned into what to buy from what is on hand."
+            }
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Nadia Rahman\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Nadia Rahman\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Passes\" page": {
+          "target": "32",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Passes\" page"
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"All passes\" and says \"The admin runs the event\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"All passes\" and says \"The admin runs the event\"",
+            "docString": {
+              "content": "Nadia issues passes, starts them over or closes them, manages people, and writes the event details every guest sees on their pass."
+            }
+          }
+        }
+      }
+    },
+    "33": {
       "meta": {
         "label": ""
       },

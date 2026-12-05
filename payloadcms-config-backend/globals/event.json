@@ -1,0 +1,116 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "Event": {
+    "slug": "event",
+    "label": {
+      "$t": "globals_event_label"
+    },
+    "admin": {
+      "group": {
+        "$t": "config_group_event"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "update": "#lib.collections.manager"
+    },
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "globals_event_name_label"
+        },
+        "required": true,
+        "localized": true,
+        "admin": {
+          "description": {
+            "$t": "globals_event_name_description"
+          },
+          "placeholder": {
+            "$t": "globals_event_name_placeholder"
+          }
+        }
+      },
+      {
+        "name": "startsAt",
+        "type": "date",
+        "label": {
+          "$t": "globals_event_startsAt_label"
+        },
+        "required": true,
+        "admin": {
+          "description": {
+            "$t": "globals_event_startsAt_description"
+          }
+        }
+      },
+      {
+        "name": "venue",
+        "type": "text",
+        "label": {
+          "$t": "globals_event_venue_label"
+        },
+        "required": true,
+        "admin": {
+          "description": {
+            "$t": "globals_event_venue_description"
+          },
+          "placeholder": {
+            "$t": "globals_event_venue_placeholder"
+          }
+        }
+      },
+      {
+        "name": "welcome",
+        "type": "textarea",
+        "label": {
+          "$t": "globals_event_welcome_label"
+        },
+        "required": true,
+        "localized": true,
+        "admin": {
+          "description": {
+            "$t": "globals_event_welcome_description"
+          },
+          "placeholder": {
+            "$t": "globals_event_welcome_placeholder"
+          }
+        }
+      },
+      {
+        "name": "notice",
+        "type": "text",
+        "label": {
+          "$t": "globals_event_notice_label"
+        },
+        "localized": true,
+        "admin": {
+          "description": {
+            "$t": "globals_event_notice_description"
+          },
+          "placeholder": {
+            "$t": "globals_event_notice_placeholder"
+          }
+        }
+      },
+      {
+        "name": "covers",
+        "type": "number",
+        "label": {
+          "$t": "globals_event_covers_label"
+        },
+        "required": true,
+        "min": 1,
+        "admin": {
+          "description": {
+            "$t": "globals_event_covers_description"
+          },
+          "placeholder": {
+            "$t": "globals_event_covers_placeholder"
+          }
+        }
+      }
+    ]
+  }
+}

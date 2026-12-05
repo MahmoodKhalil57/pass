@@ -4,5 +4,19 @@
   "config_group_team": "الفريق",
   "config_group_configuration": "الإعدادات",
   "config_section": "المطعم",
-  "config_setup": "الإعداد"
+  "config_setup": "الإعداد",
+  "config_group_evening": "أمسيتك",
+  "config_group_kitchen": "المطبخ",
+  "config_group_event": "الفعالية",
+  "nav_my_pass": "بطاقتي",
+  "nav_menu": "القائمة",
+  "nav_guests": "الضيوف والحساسية",
+  "nav_prep": "التحضير والشراء",
+  "nav_passes": "البطاقات",
+  "nav_event": "تفاصيل الفعالية",
+  "nav_people": "الأشخاص",
+  "nav_tables": "الطاولات",
+  "nav_orders": "الطلبات",
+  "nav_dishes": "الأطباق",
+  "nav_ingredients": "المكونات والمخزون"
 }

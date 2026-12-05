@@ -17,6 +17,21 @@
       "handler": "#backend.endpoints.pass.revisePass"
     },
     {
+      "path": "/pass/issue",
+      "method": "post",
+      "handler": "#backend.endpoints.pass.issuePass"
+    },
+    {
+      "path": "/pass/:id/expire",
+      "method": "post",
+      "handler": "#backend.endpoints.pass.expirePass"
+    },
+    {
+      "path": "/pass/:id/reissue",
+      "method": "post",
+      "handler": "#backend.endpoints.pass.reissuePass"
+    },
+    {
       "path": "/lines/fire/:id",
       "method": "post",
       "handler": "#backend.endpoints.service.fireOrder"

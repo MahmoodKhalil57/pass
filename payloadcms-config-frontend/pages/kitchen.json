@@ -1,0 +1,169 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "guestsPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": {
+            "$t": "pages_guests_heading"
+          },
+          "subtitle": {
+            "$t": "pages_guests_subtitle"
+          }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_guests_table"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["kitchen", "manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/guests"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.guestsTable"
+                },
+                "rows": 10
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "prepPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": {
+            "$t": "pages_prep_heading"
+          },
+          "subtitle": {
+            "$t": "pages_prep_subtitle"
+          }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.stats",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_prep_numbers"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["kitchen", "manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.planSummary"
+                },
+                "rows": 4
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.chart",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_prep_dishes"
+                },
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["kitchen", "manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.dishesChart"
+                },
+                "rows": 7
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.chart",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_prep_allergens"
+                },
+                "size": "s",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["kitchen", "manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.allergenChart"
+                },
+                "rows": 7
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_prep_cook"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["kitchen", "manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.cookTable"
+                },
+                "rows": 10
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_prep_buy"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["kitchen", "manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.buyTable"
+                },
+                "rows": 10
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -14,6 +14,27 @@
     "password": "demo1234"
   },
   {
+    "id": "sofia",
+    "name": "Sofia Moreau",
+    "role": "guest",
+    "email": "sofia@pass.test",
+    "password": "demo1234"
+  },
+  {
+    "id": "omar",
+    "name": "Omar Aziz",
+    "role": "guest",
+    "email": "omar@pass.test",
+    "password": "demo1234"
+  },
+  {
+    "id": "kenji",
+    "name": "Kenji Sato",
+    "role": "guest",
+    "email": "kenji@pass.test",
+    "password": "demo1234"
+  },
+  {
     "id": "lina",
     "name": "Lina Haddad",
     "role": "waiter",

@@ -1,6 +1,7 @@
 import { view, type Action, type KindData, type Tag, type Tone } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
 import { m } from "#i18n/messages.js";
+import { getLocale } from "#i18n/runtime.js";
 import { guestScreen, type GuestScreen } from "../../validators/screens.ts";
 
 type Pass = NonNullable<GuestScreen["pass"]>;
@@ -71,8 +72,12 @@ const passView = guestScreen.pipe(
           notice: confirmed
             ? undefined
             : {
-                tone: p.suggested.length ? "info" : "warning",
-                text: p.suggested.length ? m.pass_suggests({ list: list(p.suggested) }) : m.pass_none_found(),
+                tone: p.suggested.length || !p.words ? "info" : "warning",
+                text: p.suggested.length
+                  ? m.pass_suggests({ list: list(p.suggested) })
+                  : p.words
+                    ? m.pass_none_found()
+                    : m.pass_start(),
               },
           notes: [m.pass_consent()],
           actions: passActions(p),
@@ -148,19 +153,35 @@ export const dishEntries = view("guest dishes", dishesView);
 
 const CREDITS = "https://github.com/MahmoodKhalil57/pass/blob/main/public/photos/CREDITS.md";
 
-export const eveningTiles = (): KindData<"tiles"> => ({
-  look: "plain",
-  fit: "md",
-  items: [
-    {
-      image: { src: "photos/dining-room.webp", alt: m.photo_room() },
-      overline: m.evening_when(),
-      heading: m.evening_heading(),
-      text: m.evening_text(),
-      actions: [{ label: m.evening_credits(), href: CREDITS }],
-    },
-  ],
-});
+const when = (iso: string) =>
+  iso
+    ? new Intl.DateTimeFormat(getLocale(), {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "UTC",
+      }).format(new Date(iso))
+    : "";
+
+const eveningView = guestScreen.pipe(
+  z.transform(({ event, pass }): KindData<"tiles"> => ({
+    look: "plain",
+    fit: "md",
+    alerts: event.notice ? [{ tone: "info", text: event.notice }] : [],
+    items: [
+      {
+        image: { src: "photos/dining-room.webp", alt: m.photo_room() },
+        overline: when(event.startsAt),
+        heading: event.name,
+        text: [pass ? m.evening_seat({ seat: pass.title, venue: event.venue }) : event.venue, event.welcome].join(". "),
+        actions: [{ label: m.evening_credits(), href: CREDITS }],
+      },
+    ],
+  })),
+);
+export const eveningTiles = view("evening", eveningView);
 
 export const howList = (): KindData<"list"> => ({
   items: [

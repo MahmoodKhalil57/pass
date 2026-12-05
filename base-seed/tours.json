@@ -12,7 +12,7 @@
     "steps": [
       {
         "as": "guest7",
-        "go": "/",
+        "go": "/pass",
         "target": {
           "text": {
             "en": "My pass",
@@ -29,6 +29,7 @@
         }
       },
       {
+        "go": "/menu",
         "click": {
           "en": "Yes, share it with the kitchen",
           "ar": "نعم، شاركها مع المطبخ"
@@ -176,7 +177,7 @@
       },
       {
         "as": "guest7",
-        "go": "/",
+        "go": "/pass",
         "target": {
           "text": {
             "en": "My dish",
@@ -190,6 +191,42 @@
         "body": {
           "en": "In Japanese: what changed, who cooked it, who checked it and when.",
           "ar": "باليابانية: ما تغيّر، ومن طهاه، ومن فحصه ومتى."
+        }
+      },
+      {
+        "as": "marco",
+        "go": "/kitchen/prep",
+        "target": {
+          "text": {
+            "en": "What to buy",
+            "ar": "ما يجب شراؤه"
+          }
+        },
+        "title": {
+          "en": "The kitchen plans the rest of the night",
+          "ar": "المطبخ يخطط لبقية الليلة"
+        },
+        "body": {
+          "en": "Plates served, plates in play and plates still expected for the guests to come, turned into what to buy from what is on hand.",
+          "ar": "الأطباق المقدَّمة، والأطباق قيد العمل، والأطباق المتوقعة للضيوف القادمين، تتحول إلى ما يجب شراؤه مقارنةً بالمتوفر."
+        }
+      },
+      {
+        "as": "nadia",
+        "go": "/passes",
+        "target": {
+          "text": {
+            "en": "All passes",
+            "ar": "كل البطاقات"
+          }
+        },
+        "title": {
+          "en": "The admin runs the event",
+          "ar": "المسؤول يدير الفعالية"
+        },
+        "body": {
+          "en": "Nadia issues passes, starts them over or closes them, manages people, and writes the event details every guest sees on their pass.",
+          "ar": "تصدر نادية البطاقات، وتعيدها من البداية أو تغلقها، وتدير الأشخاص، وتكتب تفاصيل الفعالية التي يراها كل ضيف على بطاقته."
         }
       }
     ]

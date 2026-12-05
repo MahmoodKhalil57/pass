@@ -16,7 +16,7 @@
   "option_role_guest": "ضيف",
   "option_role_waiter": "نادل",
   "option_role_kitchen": "المطبخ",
-  "option_role_manager": "المدير",
+  "option_role_manager": "المسؤول",
   "option_table_free": "متاحة",
   "option_table_reserved": "محجوزة",
   "option_table_seated": "مشغولة",
@@ -41,5 +41,8 @@
   "option_line_ready": "جاهز",
   "option_line_served": "قُدّم",
   "option_line_returned": "أُعيد",
-  "option_line_void": "ملغى"
+  "option_line_void": "ملغى",
+  "option_unit_g": "غ",
+  "option_unit_ml": "مل",
+  "option_unit_pcs": "قطعة"
 }

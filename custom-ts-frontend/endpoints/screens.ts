@@ -17,21 +17,21 @@ import {
   type Pantry,
   type Swap,
 } from "../../transformers/recipe.ts";
-import { guestScreen, serviceScreen, type Line } from "../../validators/screens.ts";
+import { guestScreen, serviceScreen, type EventInfo, type Line } from "../../validators/screens.ts";
 
 type Handler = At<ViewEndpoint, ["handler"]>;
 type Row = Record<string, unknown>;
 
-const statusName = (req: ViewRequest, s: string) => t(optionKey("line", s))[langOf(req).locale];
-const names = (req: ViewRequest, list: string[]) => list.map((a) => allergenName(a, langOf(req).locale));
+export const statusName = (req: ViewRequest, s: string) => t(optionKey("line", s))[langOf(req).locale];
+export const names = (req: ViewRequest, list: string[]) => list.map((a) => allergenName(a, langOf(req).locale));
 const namedSwaps = (swaps: Swap[], pantry: Pantry) =>
   swaps.map((s) => ({ from: pantry.get(s.from)?.name ?? s.from, to: pantry.get(s.to)?.name ?? s.to }));
-const COURSES = ["Starter", "Main", "Dessert"];
+export const COURSES = ["Starter", "Main", "Dessert"];
 const inOrder = (dishes: Map<string, Row>) => (a: Row, b: Row) => {
   const course = (x: Row) => COURSES.indexOf(scalar(dishes.get(idOf(x.dish) ?? "")?.course));
   return course(a) - course(b) || Number(a.seat) - Number(b.seat);
 };
-const byId = (rows: Row[]) => new Map(rows.map((r) => [scalar(r.id), r]));
+export const byId = (rows: Row[]) => new Map(rows.map((r) => [scalar(r.id), r]));
 
 const checkedNow = (line: Row, pass: Row | undefined) =>
   !!pass &&
@@ -40,15 +40,28 @@ const checkedNow = (line: Row, pass: Row | undefined) =>
   idOf(line.checkedBy) !== idOf(line.cook) &&
   line.checkedVersion === pass.version;
 
+export const eventOf = async (req: ViewRequest): Promise<EventInfo> => {
+  const e = (await req.payload.findGlobal({ slug: "event", depth: 0 } as never)) as unknown as Row;
+  return {
+    name: scalar(e.name),
+    startsAt: scalar(e.startsAt),
+    venue: scalar(e.venue),
+    welcome: scalar(e.welcome),
+    notice: scalar(e.notice),
+    covers: Number(e.covers) || 0,
+  };
+};
+
 export const guestView: Handler = async (req) => {
   const l = langOf(req);
   if (!req.user) return refuse(m.err_sign_in({}, l), 401);
   if (roleOf(req) !== "guest") return refuse(m.err_not_yours({}, l));
-  const [passes, dishes, ingredients, lines] = await Promise.all([
+  const [passes, dishes, ingredients, lines, event] = await Promise.all([
     findAll(req, "passes", { status: { not_equals: "Expired" } }),
     findAll(req, "dishes"),
     findAll(req, "ingredients"),
     findAll(req, "order-lines"),
+    eventOf(req),
   ]);
   const [pass] = passes;
   const pantry = pantryOf(ingredients);
@@ -58,8 +71,10 @@ export const guestView: Handler = async (req) => {
   const named = (list: string[]) => list.map((id) => ({ id, name: allergenName(id, l.locale) }));
   return reply(
     guestScreen.parse({
+      event,
       pass: pass
         ? {
+            title: scalar(pass.title),
             seat: pass.seat,
             status: pass.status,
             words: scalar(pass.words),

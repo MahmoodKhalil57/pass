@@ -6,7 +6,10 @@
       "ar": "فيليه قاروص"
     },
     "allergens": ["fish"],
-    "traces": []
+    "traces": [],
+    "unit": "pcs",
+    "perPlate": 1,
+    "onHand": 9
   },
   {
     "id": "almond-butter",
@@ -15,7 +18,10 @@
       "ar": "زبدة اللوز"
     },
     "allergens": ["tree-nuts", "milk"],
-    "traces": []
+    "traces": [],
+    "unit": "g",
+    "perPlate": 20,
+    "onHand": 300
   },
   {
     "id": "lemon-oil",
@@ -24,7 +30,10 @@
       "ar": "زيت الليمون"
     },
     "allergens": [],
-    "traces": []
+    "traces": [],
+    "unit": "ml",
+    "perPlate": 15,
+    "onHand": 500
   },
   {
     "id": "fennel",
@@ -33,7 +42,10 @@
       "ar": "شمر"
     },
     "allergens": [],
-    "traces": []
+    "traces": [],
+    "unit": "g",
+    "perPlate": 60,
+    "onHand": 1200
   },
   {
     "id": "ribeye",
@@ -42,7 +54,10 @@
       "ar": "ريب آي"
     },
     "allergens": [],
-    "traces": []
+    "traces": [],
+    "unit": "pcs",
+    "perPlate": 1,
+    "onHand": 6
   },
   {
     "id": "potato",
@@ -51,7 +66,10 @@
       "ar": "بطاطس"
     },
     "allergens": [],
-    "traces": []
+    "traces": [],
+    "unit": "g",
+    "perPlate": 150,
+    "onHand": 4000
   },
   {
     "id": "burrata",
@@ -60,7 +78,10 @@
       "ar": "بوراتا"
     },
     "allergens": ["milk"],
-    "traces": []
+    "traces": [],
+    "unit": "pcs",
+    "perPlate": 1,
+    "onHand": 5
   },
   {
     "id": "pistachio-pesto",
@@ -69,7 +90,10 @@
       "ar": "بيستو الفستق"
     },
     "allergens": ["tree-nuts", "milk"],
-    "traces": []
+    "traces": [],
+    "unit": "g",
+    "perPlate": 25,
+    "onHand": 250
   },
   {
     "id": "octopus",
@@ -78,7 +102,10 @@
       "ar": "أخطبوط"
     },
     "allergens": ["molluscs"],
-    "traces": []
+    "traces": [],
+    "unit": "g",
+    "perPlate": 180,
+    "onHand": 1500
   },
   {
     "id": "prawns",
@@ -87,7 +114,10 @@
       "ar": "روبيان"
     },
     "allergens": ["crustaceans"],
-    "traces": []
+    "traces": [],
+    "unit": "pcs",
+    "perPlate": 5,
+    "onHand": 30
   },
   {
     "id": "romesco",
@@ -96,7 +126,10 @@
       "ar": "روميسكو"
     },
     "allergens": ["tree-nuts"],
-    "traces": []
+    "traces": [],
+    "unit": "g",
+    "perPlate": 40,
+    "onHand": 500
   },
   {
     "id": "salsa-verde",
@@ -105,7 +138,10 @@
       "ar": "صلصة خضراء"
     },
     "allergens": ["mustard"],
-    "traces": []
+    "traces": [],
+    "unit": "g",
+    "perPlate": 30,
+    "onHand": 200
   },
   {
     "id": "sourdough",
@@ -114,7 +150,10 @@
       "ar": "خبز العجين المخمر"
     },
     "allergens": ["gluten"],
-    "traces": ["tree-nuts", "sesame"]
+    "traces": ["tree-nuts", "sesame"],
+    "unit": "pcs",
+    "perPlate": 2,
+    "onHand": 40
   },
   {
     "id": "almond-sponge",
@@ -123,7 +162,10 @@
       "ar": "إسفنج اللوز"
     },
     "allergens": ["tree-nuts", "eggs"],
-    "traces": []
+    "traces": [],
+    "unit": "pcs",
+    "perPlate": 1,
+    "onHand": 6
   },
   {
     "id": "lemon-sorbet",
@@ -132,6 +174,9 @@
       "ar": "سوربيه الليمون"
     },
     "allergens": [],
-    "traces": []
+    "traces": [],
+    "unit": "g",
+    "perPlate": 100,
+    "onHand": 1500
   }
 ]

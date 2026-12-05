@@ -1,0 +1,64 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "passesPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": {
+            "$t": "pages_passes_heading"
+          },
+          "subtitle": {
+            "$t": "pages_passes_subtitle"
+          }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.stats",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_passes_numbers"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/passes"
+                },
+                "format": {
+                  "$fn": "#transformers.views.admin.passesSummary"
+                },
+                "rows": 3
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_passes_table"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["manager"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/passes"
+                },
+                "format": {
+                  "$fn": "#transformers.views.admin.passesTable"
+                },
+                "rows": 8
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

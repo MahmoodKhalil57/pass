@@ -1,0 +1,20 @@
+{
+  "globals_event_label": "Event",
+  "globals_event_name_label": "Name",
+  "globals_event_name_description": "What guests see at the top of their pass.",
+  "globals_event_name_placeholder": "e.g. Friday dinner at Sal",
+  "globals_event_startsAt_label": "Starts",
+  "globals_event_startsAt_description": "When the first guests sit down.",
+  "globals_event_venue_label": "Venue",
+  "globals_event_venue_description": "Where guests should go.",
+  "globals_event_venue_placeholder": "e.g. Sal, 14 Harbour Street",
+  "globals_event_welcome_label": "Welcome",
+  "globals_event_welcome_description": "A few lines on every guest's pass.",
+  "globals_event_welcome_placeholder": "Tell guests what to expect",
+  "globals_event_notice_label": "Notice",
+  "globals_event_notice_description": "An announcement on every pass. Leave it empty to show none.",
+  "globals_event_notice_placeholder": "e.g. Tonight's catch: sea bass",
+  "globals_event_covers_label": "Expected guests",
+  "globals_event_covers_description": "How many guests the kitchen should prepare for.",
+  "globals_event_covers_placeholder": "e.g. 40"
+}

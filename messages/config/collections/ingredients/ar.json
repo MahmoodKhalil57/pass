@@ -9,5 +9,14 @@
   "collections_ingredients_allergens_label": "يحتوي على",
   "collections_ingredients_traces_description": "تظهر كتحذير، ولا تُعد آمنة أبدًا.",
   "collections_ingredients_traces_placeholder": "اختر المواد",
-  "collections_ingredients_traces_label": "قد يحتوي على آثار"
+  "collections_ingredients_traces_label": "قد يحتوي على آثار",
+  "collections_ingredients_unit_label": "الوحدة",
+  "collections_ingredients_unit_description": "كيف يعدّه المطبخ.",
+  "collections_ingredients_unit_placeholder": "اختر وحدة",
+  "collections_ingredients_perPlate_label": "لكل طبق",
+  "collections_ingredients_perPlate_description": "كم يستهلك الطبق الواحد، بالوحدة أعلاه.",
+  "collections_ingredients_perPlate_placeholder": "مثلًا 150",
+  "collections_ingredients_onHand_label": "المتوفر",
+  "collections_ingredients_onHand_description": "ما في غرفة التبريد الآن، بالوحدة أعلاه.",
+  "collections_ingredients_onHand_placeholder": "مثلًا 4000"
 }

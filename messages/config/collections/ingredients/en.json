@@ -9,5 +9,14 @@
   "collections_ingredients_allergens_label": "Contains",
   "collections_ingredients_traces_description": "Shown as a warning, never as safe.",
   "collections_ingredients_traces_placeholder": "Choose allergens",
-  "collections_ingredients_traces_label": "May contain traces"
+  "collections_ingredients_traces_label": "May contain traces",
+  "collections_ingredients_unit_label": "Unit",
+  "collections_ingredients_unit_description": "How the kitchen counts it.",
+  "collections_ingredients_unit_placeholder": "Choose a unit",
+  "collections_ingredients_perPlate_label": "Per plate",
+  "collections_ingredients_perPlate_description": "How much one plate uses, in the unit above.",
+  "collections_ingredients_perPlate_placeholder": "e.g. 150",
+  "collections_ingredients_onHand_label": "On hand",
+  "collections_ingredients_onHand_description": "What is in the walk-in now, in the unit above.",
+  "collections_ingredients_onHand_placeholder": "e.g. 4000"
 }

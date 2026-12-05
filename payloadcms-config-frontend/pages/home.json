@@ -28,6 +28,9 @@
                   "$use": "#frontend.visibility.forRoles",
                   "with": ["guest"]
                 },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
+                },
                 "format": {
                   "$fn": "#transformers.views.guest.eveningTiles"
                 },
@@ -51,72 +54,6 @@
                   "$fn": "#transformers.views.guest.howList"
                 },
                 "rows": 6
-              }
-            ]
-          },
-          {
-            "$use": "#lib.ds.entries",
-            "with": [
-              {
-                "title": {
-                  "$t": "pages_home_my_pass"
-                },
-                "size": "full",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["guest"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
-                },
-                "format": {
-                  "$fn": "#transformers.views.guest.passEntry"
-                },
-                "rows": 6
-              }
-            ]
-          },
-          {
-            "$use": "#lib.ds.entries",
-            "with": [
-              {
-                "title": {
-                  "$t": "pages_home_my_dish"
-                },
-                "size": "full",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["guest"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
-                },
-                "format": {
-                  "$fn": "#transformers.views.guest.dishEntries"
-                },
-                "rows": 6
-              }
-            ]
-          },
-          {
-            "$use": "#lib.ds.list",
-            "with": [
-              {
-                "title": {
-                  "$t": "pages_home_my_menu"
-                },
-                "size": "full",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["guest"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
-                },
-                "format": {
-                  "$fn": "#transformers.views.guest.menuList"
-                },
-                "rows": 9
               }
             ]
           },

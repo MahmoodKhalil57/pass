@@ -5,6 +5,7 @@ import * as backend_endpoints_service from "../custom-ts-backend/endpoints/servi
 import * as backend_facts from "../custom-ts-backend/facts.ts";
 import * as backend_machines from "../custom-ts-backend/machines.ts";
 import * as frontend_endpoints_screens from "../custom-ts-frontend/endpoints/screens.ts";
+import * as frontend_endpoints_staff from "../custom-ts-frontend/endpoints/staff.ts";
 import * as frontend_visibility from "../custom-ts-frontend/visibility.ts";
 import * as lib_branding from "./branding.ts";
 import * as lib_collections from "./collections.ts";
@@ -20,7 +21,9 @@ import * as transformers_allergens from "../transformers/allergens.ts";
 import * as transformers_proof from "../transformers/proof.ts";
 import * as transformers_reader from "../transformers/reader.ts";
 import * as transformers_recipe from "../transformers/recipe.ts";
+import * as transformers_views_admin from "../transformers/views/admin.ts";
 import * as transformers_views_guest from "../transformers/views/guest.ts";
+import * as transformers_views_kitchen from "../transformers/views/kitchen.ts";
 import * as transformers_views_service from "../transformers/views/service.ts";
 
 export const code = registry({
@@ -30,6 +33,7 @@ export const code = registry({
   "backend.facts": backend_facts,
   "backend.machines": backend_machines,
   "frontend.endpoints.screens": frontend_endpoints_screens,
+  "frontend.endpoints.staff": frontend_endpoints_staff,
   "frontend.visibility": frontend_visibility,
   "lib.branding": lib_branding,
   "lib.collections": lib_collections,
@@ -45,7 +49,9 @@ export const code = registry({
   "transformers.proof": transformers_proof,
   "transformers.reader": transformers_reader,
   "transformers.recipe": transformers_recipe,
+  "transformers.views.admin": transformers_views_admin,
   "transformers.views.guest": transformers_views_guest,
+  "transformers.views.kitchen": transformers_views_kitchen,
   "transformers.views.service": transformers_views_service,
 });
 

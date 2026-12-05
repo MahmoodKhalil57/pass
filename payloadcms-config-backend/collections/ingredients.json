@@ -98,7 +98,7 @@
     },
     "admin": {
       "useAsTitle": "name",
-      "defaultColumns": ["name", "allergens", "traces"],
+      "defaultColumns": ["name", "allergens", "onHand", "unit"],
       "group": {
         "$t": "config_group_menu"
       }
@@ -162,6 +162,79 @@
           },
           "placeholder": {
             "$t": "collections_ingredients_traces_placeholder"
+          }
+        }
+      },
+      {
+        "name": "unit",
+        "type": "select",
+        "label": {
+          "$t": "collections_ingredients_unit_label"
+        },
+        "required": true,
+        "defaultValue": "g",
+        "options": [
+          {
+            "value": "g",
+            "label": {
+              "$t": "option_unit_g"
+            }
+          },
+          {
+            "value": "ml",
+            "label": {
+              "$t": "option_unit_ml"
+            }
+          },
+          {
+            "value": "pcs",
+            "label": {
+              "$t": "option_unit_pcs"
+            }
+          }
+        ],
+        "admin": {
+          "description": {
+            "$t": "collections_ingredients_unit_description"
+          },
+          "placeholder": {
+            "$t": "collections_ingredients_unit_placeholder"
+          }
+        }
+      },
+      {
+        "name": "perPlate",
+        "type": "number",
+        "label": {
+          "$t": "collections_ingredients_perPlate_label"
+        },
+        "required": true,
+        "min": 0,
+        "defaultValue": 0,
+        "admin": {
+          "description": {
+            "$t": "collections_ingredients_perPlate_description"
+          },
+          "placeholder": {
+            "$t": "collections_ingredients_perPlate_placeholder"
+          }
+        }
+      },
+      {
+        "name": "onHand",
+        "type": "number",
+        "label": {
+          "$t": "collections_ingredients_onHand_label"
+        },
+        "required": true,
+        "min": 0,
+        "defaultValue": 0,
+        "admin": {
+          "description": {
+            "$t": "collections_ingredients_onHand_description"
+          },
+          "placeholder": {
+            "$t": "collections_ingredients_onHand_placeholder"
           }
         }
       }

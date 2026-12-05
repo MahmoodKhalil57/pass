@@ -1,0 +1,17 @@
+{
+  "name": {
+    "en": "Friday dinner at Sal",
+    "ar": "عشاء الجمعة في سال"
+  },
+  "startsAt": "2026-11-20T19:00:00.000Z",
+  "venue": "Sal, 14 Harbour Street",
+  "welcome": {
+    "en": "Seafood and grill from the open kitchen. Tell us once what you can't eat, and every plate is checked for you.",
+    "ar": "مأكولات بحرية ومشاوي من المطبخ المفتوح. أخبرنا مرة واحدة بما لا تستطيع تناوله، ونتحقق من كل طبق من أجلك."
+  },
+  "notice": {
+    "en": "Tonight's catch: sea bass from the morning boats.",
+    "ar": "صيد الليلة: قاروص من قوارب الصباح."
+  },
+  "covers": 40
+}

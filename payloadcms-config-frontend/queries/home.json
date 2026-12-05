@@ -8,5 +8,14 @@
   },
   "kitchen": {
     "endpoint": "/kitchen"
+  },
+  "guests": {
+    "endpoint": "/kitchen/guests"
+  },
+  "plan": {
+    "endpoint": "/kitchen/plan"
+  },
+  "passes": {
+    "endpoint": "/admin/passes"
   }
 }

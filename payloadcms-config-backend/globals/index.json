@@ -1,4 +1,8 @@
 {
   "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
-  "globals": []
+  "globals": [
+    {
+      "$ref": "payloadcms-config-backend/globals/event.json#/Event"
+    }
+  ]
 }
