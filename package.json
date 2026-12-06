@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.15.6",
-    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.20.0",
+    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.21.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
