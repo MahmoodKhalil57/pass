@@ -1,170 +1,140 @@
-# Pass: draft
+# Placecard: draft
 
-> **Built so far (the allergen path):** sign-in, collections, the four machines with real guards, the
-> guest, waiter and kitchen screens, 17 scenarios and a 10-stop tour. Not built: owner screen, bill
-> and payments, reservations, table QR link, live AI reader. Where this draft and the code differ,
-> the code is right: a recipe lives on its dish, a pass is found by order and seat, and firing
-> refuses conflicts for everyone.
+> Replaces the "Pass" restaurant draft (kept in git history). Pass mixed three products: an event pass,
+> a restaurant allergen profile and a kitchen display. Placecard is one of them: **event dietary and
+> catering management**, the category of EventsAir, RSVPify and Auctria's catering dashboard.
 
-A restaurant where **the guest is part of the system**. The guest's dietary needs become a pass
-that rewrites the menu, controls the kitchen and comes back as proof with the plate.
-The story: **one sea bass with a nut allergy, followed across four screens.**
+## The problem
 
-## The twist: a pass that plates answer to
+A host runs a seated dinner for 60 guests. The caterer needs **exact meal counts and every guest's
+dietary requirements by a deadline**, and on the night **every special meal must reach the right
+seat**. Today this is a spreadsheet, a free-text RSVP field and a printed list that goes stale the
+moment someone changes their mind.
 
-1. **Say it once.** The guest scans the table code and types or speaks, in any language.
-2. **AI suggests, the guest confirms.** AI maps the words to the restaurant's fixed allergen list.
-   Unsure means ask, never guess. Without AI, the guest ticks the list.
-3. **The menu rewrites itself.** Each dish is No listed conflict, Can be changed (with the swap) or Conflict.
-   This is computed from recipes, not by AI.
-4. **The kitchen can't ignore it.** No firing against a conflict; no plating or serving without a
-   second person's check of the current pass.
-5. **The plate carries proof.** The guest sees the change, cook, checker and time in their language.
-6. **The owner learns.** Which ingredients block the most orders, and what swapping one would open.
+Placecard: **ask once, count right, serve the right plate to the right seat.**
 
-Promise: **AI interprets. Rules decide. People verify.**
+Limits: it says "suits your requirements" or "no listed allergen", never "safe". Dish allergens are
+only as right as the caterer enters them. Privacy: dietary needs are health or religious data. They
+need the guest's consent, the caterer sees them only for this event, and reports show counts.
 
-Limits: it says "checked" or "no listed conflict", never "safe". Shared fryers and traces are shown as
-warnings. Recipes are only as right as the kitchen enters them.
-Privacy: allergies are health data. A pass needs consent, belongs to one visit, and its personal
-text is erased when the order closes. The owner sees only counts, and no group under 5 guests.
+## Who uses it
 
-Demo clock: Friday 2026-11-20, 19:40. Restaurant: "Sal", 14 tables, 22 dishes, 4 stations.
+| Role | Who | Goal |
+| --- | --- | --- |
+| **Planner** (admin) | Runs the event | Everyone replied, seated, and counted before the deadline |
+| **Guest** | Invited person | Reply in a minute, and trust their meal is right |
+| **Caterer** | Head chef or catering manager | Exact counts, a prep list and a buy list, and no surprises |
+| **Floor captain** | Runs the room on the night | Check guests in, and serve each special meal to its seat |
 
-## Collections
+## Terms (industry standard, used everywhere in the UI)
 
-`$` marks fields only owner and manager can read.
+- **Event**: one dinner. Date, venue, RSVP deadline, final count deadline.
+- **Guest list**: everyone invited. A guest may bring a **plus-one**.
+- **Invitation** and **RSVP**: Attending, Declined, or No reply.
+- **Menu**: courses (Starter, Main, Dessert), each with **options** the guest chooses from.
+- **Meal choice**: the guest's option per course.
+- **Dietary requirements**: chosen from a fixed list: the 14 allergens, and diets (vegetarian,
+  vegan, halal, kosher, gluten-free). There's a short note for anything else, never free text alone.
+- **Special meal**: a plate made for one guest because no option suits them.
+- **Seating plan**: tables and seats.
+- **Final count**: the numbers locked and sent to the caterer at the deadline. After that, a change is
+  a **late change** the caterer must accept.
+- **Catering report** (BEO, banquet event order): counts per option, special meals by table and seat.
+- **Check-in** and **Served**: on the night.
 
-| Collection          | Fields                                                                                                                                                         | Notes                                                   |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `users`             | name, role, station, section, language                                                                                                                         | roles: `waiter`, `kitchen`, `manager`, `owner`, `guest` |
-| `tables`            | number, section, seats, status, waiter                                                                                                                         | machine: `tableStatus`                                  |
-| `dishes`            | name (localized), course, station, price, cost `$`, minutes, photo, available                                                                                  | `available: false` is "86'd"                            |
-| `ingredients`       | name (localized), allergens, traces                                                                                                                            | the source of every conflict                            |
-| `recipes`           | dish, ingredients, swaps (from, to)                                                                                                                            | swaps are written by the kitchen, not AI                |
-| `passes`            | order, seat, language, words, allergens, version, status, confirmedAt                                                                                          | machine: `passStatus`; version rises on every confirm   |
-| `modifiers`         | name (localized), dishes, priceDelta, costDelta `$`                                                                                                            | "no butter", "extra bread"                              |
-| `orders`            | number, table, waiter, guests, openedAt, status, total, paid                                                                                                   | machine: `orderStatus`; total and paid are computed     |
-| `order-lines`       | order, seat, dish, course, modifiers, pass, swaps, status, firedAt, dueAt, cook, checkedBy, checkedAt, checkedVersion, approvedBy, voidReason, price, cost `$` | machine: `lineStatus`                                   |
-| `payments`          | order, amount, method, tip, at                                                                                                                                 |                                                         |
-| `stations` (global) | name, lead, capacity                                                                                                                                           | grill, pan, cold, pastry                                |
+## How things move (state machines)
 
-`order-lines` is its own collection because each dish moves on its own, and `moveHook` guards a
-top-level field. Price and cost are copied onto the line when it is fired, so later menu edits
-don't rewrite history.
+- **Event**: Planning → Invitations sent → Final count locked → On the night → Closed.
+  Locking needs every guest replied or marked No reply, and every attending guest seated.
+- **Guest RSVP**: Invited → Attending or Declined. Attending → Declined is allowed until the lock;
+  after it, it's a late change.
+- **Guest on the night**: Expected → Checked in → (per course) Served.
+- **Late change**: Requested → Accepted or Refused by the caterer.
 
-## State machines
+The demo clock sits **after the RSVP deadline, before the final count**, so every journey has work
+to do. The end-to-end tour moves it to the night.
 
-- `business-sm/lines.json`: Draft → Held/Fired → Cooking → Ready → Served, plus Returned and Void
-- `business-sm/orders.json`: Open → Bill requested → Paid, or Cancelled
-- `business-sm/passes.json`: Draft → Confirmed → Expired; changing it returns it to Draft
-- `business-sm/tables.json`: Free → Reserved → Seated → Needs clearing → Free
+## Data
 
-| Guard             | True when                                                                                                                    |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `clearToFire`     | the dish is available and, if the line has a pass, it is Confirmed and the recipe after swaps has no conflict                |
-| `guestConfirmed`  | the signed-in guest owns the pass and confirmed its current allergens                                                        |
-| `allergenChecked` | the line has no pass, or the pass is Confirmed, `checkedBy` differs from `cook`, and `checkedVersion` is its current version |
-| `managerApproved` | `approvedBy` is a manager or owner                                                                                           |
-| `nothingPending`  | every line is Served or Void                                                                                                 |
-| `paidInFull`      | payments total at least the bill                                                                                             |
-| `everyLineVoid`   | every line is Void                                                                                                           |
-| `orderSettled`    | the table has no Open or Bill requested order                                                                                |
+| Collection | Fields |
+| --- | --- |
+| `event` (global) | name, date, venue, welcome, rsvpBy, finalCountBy, status |
+| `guests` | name, email, user, plusOneOf, rsvp, table, seat, choices (per course), requirements (allergens, diets), note, consent, checkedIn, served (courses) |
+| `tables` | name, seats |
+| `dishes` | name, course, kind (option or special), allergens, diets it suits, photo |
+| `ingredients` | name, allergens, unit, perPortion, onHand (for the prep and buy lists) |
+| `changes` | guest, what, requestedAt, status (late changes) |
+| `users` | name, role (planner, guest, caterer, captain) |
 
-Rules the guards rely on:
+Rules (computed, not typed by anyone):
 
-- `cook`, `checkedBy`, `approvedBy` and their times are written from the signed-in user by custom
-  endpoints, never accepted from the client. Otherwise a cook could forge the check.
-- Every move into Fired clears `cook`, `checkedBy`, `checkedAt`, `checkedVersion` and `approvedBy`. A re-cooked
-  dish must be checked again.
-- `beforeChange` runs `moveHook`; creates must be forced to the initial state, since `moveHook`
-  only checks updates.
-- A guest can change a pass at any time. Earlier checks then stop counting, and a Ready dish can't
-  be served until it is checked again, cooked again or voided.
-- Firing against an unresolved conflict has no override, not even for a manager. Offer another dish.
+- An option **suits** a guest when it has none of their allergens and suits all their diets.
+- A guest **needs a special meal** for a course when no option suits them, or they chose one that doesn't.
+- **Counts** = attending guests per chosen option, plus special meals.
+- **Prep list** = counts × recipe; **buy list** = prep minus on hand.
 
-## Screens
+## Pages
 
-Each is the home page (`/`) for its role, using `visible` by role as Golden Sea does.
+**Guest** (sidebar: Invitation, My meal, Event)
+- **Invitation**: event card with photo, date, venue, the planner's welcome. RSVP buttons. Plus-one
+  name if allowed.
+- **My meal**: for each course, the options marked for them ("suits you", "contains milk"). Dietary
+  requirements form with the list and a consent checkbox. A summary of what the caterer will see.
+- **On the night**: table and seat, and their meal per course.
 
-### Guest, own phone
+**Planner** (sidebar: Overview, Guests, Seating, Menu, Catering report, Event settings)
+- **Overview**: RSVP funnel (invited → replied → attending), countdown to the final count, who
+  hasn't replied, unseated guests, and a Lock final count action.
+- **Guests**: the guest list table with RSVP, meal, requirements and table. Actions: invite, remind,
+  edit, mark no reply.
+- **Seating**: one card per table, with seat-by-seat guests and special meal markers. Assign guests.
+- **Menu**: courses and options, which the caterer fills in. The planner sees which guests each option suits.
+- **Catering report**: what the caterer receives, as a preview, plus a "send to caterer" action.
 
-| Widget  | Kind                   | Shows                                                         |
-| ------- | ---------------------- | ------------------------------------------------------------- |
-| My pass | `ask` + `form`         | what they said, the suggested allergens, "Yes, that is right" |
-| My menu | `choice` + `tiles`     | each dish's result, its swap, and any trace warning           |
-| My dish | `machine` + `timeline` | where it is, what changed, who cooked and checked it          |
+**Caterer** (sidebar: Counts, Special meals, Menu & allergens, Prep & buy, Late changes)
+- **Counts**: per course and option, with a chart.
+- **Special meals**: the list by table and seat, with guest requirements and the assigned dish.
+- **Menu & allergens**: dishes and ingredients, with an allergen matrix (dish × allergen).
+- **Prep & buy**: the prep list and the buy list against stock.
+- **Late changes**: accept or refuse.
 
-### Waiter, phone
+**Floor captain** (sidebar: Check-in, Tables)
+- **Check-in**: a searchable guest list with a Check in action and arrival progress.
+- **Tables**: per table, each seat's meal for the current course, with special meal and allergy markers,
+  and a Served action.
 
-| Widget            | Kind               | Shows                                                                          |
-| ----------------- | ------------------ | ------------------------------------------------------------------------------ |
-| Ready to serve    | `list`             | Ready lines in their section, with Serve                                       |
-| My tables         | `list`             | status, guests, minutes since the last action                                  |
-| Order for table N | `entries`          | one entry per seat: dishes, allergies as error tags; "Fire starters and mains" |
-| Menu              | `choice` + `tiles` | course switch, dish cards with Add; 86'd dishes disabled with a reason         |
-| Bill              | `document`         | printable bill, split by seat                                                  |
+## Tours (one per journey, and one end-to-end)
 
-### Kitchen, wall display
+1. **Guest: "Reply in a minute"**: open the invitation → RSVP Attending → declare a nut allergy and
+   consent → the menu marks the almond cake → choose options → see the summary.
+2. **Planner: "Get to a final count"**: overview funnel → remind the guests who haven't replied → seat
+   an unseated guest → see the special meal appear → lock the final count → the catering report.
+3. **Caterer: "Cook the right numbers"**: counts → special meals by seat → allergen matrix → prep
+   and buy list → accept a late change.
+4. **Floor captain: "The right plate to the right seat"**: check a guest in → their table → mains:
+   the special meal is marked on seat 3 → serve.
+5. **End to end: "One nut allergy"**: the guest's RSVP → the planner's count → the caterer's special
+   meal → the captain's seat marker → served.
 
-| Widget                   | Kind              | Shows                                                                                           |
-| ------------------------ | ----------------- | ----------------------------------------------------------------------------------------------- |
-| Table N (one per ticket) | `countdown.each`  | one countdown per dish; allergy as an alert; Start / Plate / Confirm nut-free; tinted when late |
-| All day                  | `stats`           | "6 sea bass, 4 ribeye" across open tickets                                                      |
-| Station load             | `gauges`          | cooking against capacity                                                                        |
-| 86 board                 | collection `list` | availability switch per dish                                                                    |
+## Demo story
 
-No prices anywhere. Tickets sort by earliest due time.
+**The Harbour Foundation Gala Dinner**: 40 invited, 8 tables, 3 courses with 3 options each. Seeded
+mid-way: 31 attending, 4 declined, 5 no reply, 2 unseated, 6 with requirements (nut, shellfish,
+gluten, vegan, halal, and one "no reply" with a note). One user per role: planner Nadia, guest
+Kenji, caterer Marco, captain Lina, plus guests to switch to.
 
-### Owner, desktop
+## What carries over
 
-| Widget                | Kind                 | Shows                                                           |
-| --------------------- | -------------------- | --------------------------------------------------------------- |
-| Tonight's profit      | `waterfall`          | sales − food − voids − discounts                                |
-| Guests we turned away | `funnel` + `treemap` | menu views blocked, by ingredient; what a swap opens            |
-| Menu map              | `quadrant`           | portions sold × margin per portion                              |
-| Change the price      | `whatif`             | price and portions lost → tonight's profit, break-even portions |
-| Table turns           | `bullet`             | minutes per table against target                                |
-| Busy nights           | `heatmap`            | covers per day (the block takes days, not hours)                |
-| Waiting for a manager | `list`               | voids to approve                                                |
-
-## Tour
-
-`tour-sm/01-friday.json`: 14 stops, 5 people (guest, Lina waiter, Marco and Yuki kitchen, Omar owner).
-It changes data, so it needs "Reset to seed" before it is replayed.
-
-Seed needs: table 7 seated with draft lines, seat 2's sea bass with a nut pass still in Draft and an AI reply saved for the tour (so it runs without a model), sea bass as the
-best seller with the lowest margin, and 30 nights of history for the heatmap.
-
-## Scenarios to test
-
-1. A cook can't plate a dish with an allergy they haven't had checked.
-2. A cook can't check their own dish.
-3. Cooking again removes the earlier check.
-4. A waiter can't fire an 86'd dish.
-5. Voiding a dish that is cooking needs a manager; before that it doesn't.
-6. A bill can't be requested while a dish is pending.
-7. AI can suggest a pass but can never confirm one.
-8. A dish that conflicts with a confirmed pass can't be fired, even by a manager.
-9. Changing a pass stops a plated dish from being served until it is checked again.
-10. A closed order leaves no allergy text behind.
-11. Guests, waiters and kitchen never receive a cost from the API.
-
-## Gaps in the stack
-
-| Gap                                               | Effect                                            | First version                                                                                               |
-| ------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| No logged-out page found                          | a real guest can't open the table link            | a seeded `guest` user per table; later a signed table link                                                  |
-| Only English and Arabic interface text            | other guests need translated text                 | Japanese for the tour pass only, stored in the seed                                                         |
-| The browser backend keeps one session per browser | three roles can't be open side by side            | switch user in the tour; real side-by-side on `cf-runner`, which needs separate browser profiles or devices |
-| No refresh between tabs found                     | a ticket won't appear on another screen by itself | reload on user switch; later a change event that refetches widgets                                          |
-| No full-screen mode found for the dashboard       | the wall still shows app navigation               | accept it, then add a kiosk option to `app-shell`                                                           |
-| Countdown ticks each minute                       | no seconds                                        | fine for a kitchen                                                                                          |
+- The allergen list, the "suits / contains" matcher and the photos.
+- Event global, the role pages, sidebar per role (design system 1.21), the prep and buy maths.
+- Gone: orders, order lines, cooks and checks, the kitchen display flow. Those belong to a
+  restaurant kitchen display, a different product.
 
 ## Build order
 
-1. Scaffold from OmniSaaS, collections, seed, machines with guards and hooks
-2. Scenarios 1–11
-3. Guest screen, then kitchen, waiter and owner
-4. Arabic, theme and tour
-5. Live refresh and kiosk mode
+1. Data, machines and seed. Feature scenarios for the rules: suits, special meal, counts, lock.
+2. Guest pages and the guest tour.
+3. Planner pages and the planner tour.
+4. Caterer pages and the caterer tour.
+5. Captain pages and the captain tour; the end-to-end tour.
+6. Phone and desktop audits, Arabic, then publish.
