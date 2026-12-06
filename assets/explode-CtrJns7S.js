@@ -1,7 +1,7 @@
-/*! Pass — © 2026. All rights reserved. Proprietary.
+/*! Placecard — © 2026. All rights reserved. Proprietary.
  * This is a minified build delivered only to run the application in your browser.
  * Copying, redistribution, or reverse engineering of this bundle is not permitted. */
-import{c as e,i as t,n,o as r,r as i}from"./pages-DoQfXVjH.js";var a=.1,o=1.25,s=64,c=40,l=220,u=.5,d=e=>Math.min(4,Math.max(a,e)),f=e=>e instanceof HTMLElement&&(e.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)),p=`
+import{c as e,i as t,n,o as r,r as i}from"./pages-BtFRlV4G.js";var a=.1,o=1.25,s=64,c=40,l=220,u=.5,d=e=>Math.min(4,Math.max(a,e)),f=e=>e instanceof HTMLElement&&(e.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)),p=`
 :host {
   --canvas-bg: #eef0f3;
   --canvas-dot: #c9ced6;
