@@ -1,15 +1,15 @@
 {
   "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
-  "guestsPage": {
+  "dietaryPage": {
     "$use": "#lib.ds.widgets",
     "with": [
       {
         "header": {
           "heading": {
-            "$t": "pages_guests_heading"
+            "$t": "pages_dietary_heading"
           },
           "subtitle": {
-            "$t": "pages_guests_subtitle"
+            "$t": "pages_dietary_subtitle"
           }
         },
         "widgets": [
@@ -18,18 +18,57 @@
             "with": [
               {
                 "title": {
-                  "$t": "pages_guests_table"
+                  "$t": "pages_dietary_table"
                 },
                 "size": "full",
                 "visible": {
                   "$use": "#frontend.visibility.forRoles",
-                  "with": ["kitchen", "manager"]
+                  "with": ["caterer"]
                 },
                 "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/guests"
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
                 },
                 "format": {
-                  "$fn": "#transformers.views.kitchen.guestsTable"
+                  "$fn": "#transformers.views.kitchen.dietaryTable"
+                },
+                "rows": 10
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "matrixPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": {
+            "$t": "pages_matrix_heading"
+          },
+          "subtitle": {
+            "$t": "pages_matrix_subtitle"
+          }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_matrix_table"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["caterer", "planner"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.allergenMatrix"
                 },
                 "rows": 10
               }
@@ -53,88 +92,22 @@
         },
         "widgets": [
           {
-            "$use": "#lib.ds.stats",
-            "with": [
-              {
-                "title": {
-                  "$t": "pages_prep_numbers"
-                },
-                "size": "full",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["kitchen", "manager"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
-                },
-                "format": {
-                  "$fn": "#transformers.views.kitchen.planSummary"
-                },
-                "rows": 4
-              }
-            ]
-          },
-          {
-            "$use": "#lib.ds.chart",
-            "with": [
-              {
-                "title": {
-                  "$t": "pages_prep_dishes"
-                },
-                "size": "m",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["kitchen", "manager"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
-                },
-                "format": {
-                  "$fn": "#transformers.views.kitchen.dishesChart"
-                },
-                "rows": 7
-              }
-            ]
-          },
-          {
-            "$use": "#lib.ds.chart",
-            "with": [
-              {
-                "title": {
-                  "$t": "pages_prep_allergens"
-                },
-                "size": "s",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["kitchen", "manager"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
-                },
-                "format": {
-                  "$fn": "#transformers.views.kitchen.allergenChart"
-                },
-                "rows": 7
-              }
-            ]
-          },
-          {
             "$use": "#lib.ds.table",
             "with": [
               {
                 "title": {
-                  "$t": "pages_prep_cook"
+                  "$t": "pages_prep_counts"
                 },
-                "size": "full",
+                "size": "s",
                 "visible": {
                   "$use": "#frontend.visibility.forRoles",
-                  "with": ["kitchen", "manager"]
+                  "with": ["caterer"]
                 },
                 "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
                 },
                 "format": {
-                  "$fn": "#transformers.views.kitchen.cookTable"
+                  "$fn": "#transformers.views.kitchen.countsTable"
                 },
                 "rows": 10
               }
@@ -147,18 +120,57 @@
                 "title": {
                   "$t": "pages_prep_buy"
                 },
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["caterer"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.shoppingTable"
+                },
+                "rows": 10
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "changesPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": {
+            "$t": "pages_changes_heading"
+          },
+          "subtitle": {
+            "$t": "pages_changes_subtitle"
+          }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_changes_table"
+                },
                 "size": "full",
                 "visible": {
                   "$use": "#frontend.visibility.forRoles",
-                  "with": ["kitchen", "manager"]
+                  "with": ["caterer", "planner"]
                 },
                 "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/plan"
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
                 },
                 "format": {
-                  "$fn": "#transformers.views.kitchen.buyTable"
+                  "$fn": "#transformers.views.kitchen.changesTable"
                 },
-                "rows": 10
+                "rows": 8
               }
             ]
           }

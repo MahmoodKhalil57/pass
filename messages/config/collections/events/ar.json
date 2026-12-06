@@ -1,0 +1,22 @@
+{
+  "collections_events_singular": "فعالية",
+  "collections_events_plural": "الفعاليات",
+  "collections_events_name_label": "الاسم",
+  "collections_events_name_description": "ما يراه الضيوف في دعوتهم.",
+  "collections_events_name_placeholder": "مثلًا عشاء حفل مؤسسة الميناء",
+  "collections_events_startsAt_label": "يبدأ",
+  "collections_events_startsAt_description": "متى يجلس الضيوف.",
+  "collections_events_venue_label": "المكان",
+  "collections_events_venue_description": "إلى أين يذهب الضيوف.",
+  "collections_events_venue_placeholder": "مثلًا البيت الزجاجي، 14 شارع الميناء",
+  "collections_events_welcome_label": "الترحيب",
+  "collections_events_welcome_description": "بضعة أسطر في كل دعوة.",
+  "collections_events_welcome_placeholder": "أخبر الضيوف بما ينتظرهم",
+  "collections_events_rsvpBy_label": "الرد قبل",
+  "collections_events_rsvpBy_description": "آخر يوم يمكن للضيوف الرد فيه.",
+  "collections_events_finalCountBy_label": "العدد النهائي قبل",
+  "collections_events_finalCountBy_description": "متى تُقفل الأرقام وتُرسل إلى متعهد الطعام.",
+  "collections_events_status_label": "الحالة",
+  "collections_events_status_description": "أين وصلت الفعالية في تخطيطها.",
+  "collections_events_status_placeholder": "اختر حالة"
+}

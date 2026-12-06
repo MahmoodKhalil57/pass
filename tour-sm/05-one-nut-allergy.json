@@ -1,0 +1,534 @@
+{
+  "id": "05-one-nut-allergy",
+  "initial": "start",
+  "description": "One nut allergy",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "One nut allergy",
+      "description": "Kenji's nut allergy, from his reply to the plate at his seat. This tour changes the demo data.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"My meal\" page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"My meal\" page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Choose Grilled octopus, potato\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Choose Grilled octopus, potato\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"The menu\" and says \"A starter without nuts\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"The menu\" and says \"A starter without nuts\"",
+            "docString": {
+              "content": "Kenji can't eat tree nuts, so the octopus is the starter that suits him. He chooses it."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Choose Ribeye, roast potato\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Choose Ribeye, roast potato\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour says \"A main\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour says \"A main\"",
+            "docString": {
+              "content": "The sea bass has almond butter, so Kenji can't choose it. He chooses the ribeye."
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Choose Lemon sorbet\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Choose Lemon sorbet\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"The menu\" and says \"Kenji's meal is planned\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"The menu\" and says \"Kenji's meal is planned\"",
+            "docString": {
+              "content": "The almond cake is marked \"not for you\", so Kenji chooses the sorbet. The caterer's counts already include his three plates."
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Nadia Rahman\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Nadia Rahman\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I click \"Seat Kenji Sato\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "I click \"Seat Kenji Sato\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"To do\" and says \"Everyone has a seat\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"To do\" and says \"Everyone has a seat\"",
+            "docString": {
+              "content": "One click gives Kenji the first free seat, Table 7, seat 1. Nothing blocks the final count any more."
+            }
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Lock the final count\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Lock the final count\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour says \"Are the numbers final?\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour says \"Are the numbers final?\"",
+            "docString": {
+              "content": "Locking sends the numbers to the caterer. After this, a guest's change needs the caterer's yes."
+            }
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Lock the final count\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Lock the final count\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Where things stand\" and says \"Final count locked\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Where things stand\" and says \"Final count locked\"",
+            "docString": {
+              "content": "The caterer now cooks to these numbers."
+            }
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Marco Bellini\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Marco Bellini\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Dietary requirements\" page": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Dietary requirements\" page"
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Guests with requirements\" and says \"Kenji reaches the kitchen\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Guests with requirements\" and says \"Kenji reaches the kitchen\"",
+            "docString": {
+              "content": "Kenji's tree nuts, his seat and his three dishes are on the caterer's list."
+            }
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Nadia Rahman\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Nadia Rahman\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I click \"Open the doors\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "I click \"Open the doors\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Where things stand\" and says \"The night begins\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Where things stand\" and says \"The night begins\"",
+            "docString": {
+              "content": "With the doors open, the floor captain can check guests in."
+            }
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Lina Haddad\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Lina Haddad\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I click \"Check in Kenji Sato\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "And ",
+            "text": "I click \"Check in Kenji Sato\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"Kenji arrives\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 7\" and says \"Kenji arrives\"",
+            "docString": {
+              "content": "Lina checks Kenji in at Table 7. His seat and his nut allergy are on the same line."
+            }
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Tables\" page": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Tables\" page"
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I click \"Serve starter to Kenji Sato\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "I click \"Serve starter to Kenji Sato\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 7\" and says \"Served to his seat\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 7\" and says \"Served to his seat\"",
+            "docString": {
+              "content": "The starter is served to Table 7, seat 1, with the allergy on screen. The main is next."
+            }
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Kenji Sato\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Kenji Sato\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"My meal\" page": {
+          "target": "32",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"My meal\" page"
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"The menu\" and says \"Kenji sees it too\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"The menu\" and says \"Kenji sees it too\"",
+            "docString": {
+              "content": "His starter shows as served. One allergy, asked once, followed to the plate."
+            }
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ From the invitation to the plate": {
+          "target": "From the invitation to the plate",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I sign in as \"Kenji Sato\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I sign in as \"Kenji Sato\""
+          }
+        }
+      }
+    },
+    "From the invitation to the plate": {
+      "type": "final",
+      "meta": {
+        "label": "From the invitation to the plate",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "From the invitation to the plate"
+        }
+      }
+    }
+  }
+}

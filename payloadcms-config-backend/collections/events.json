@@ -1,0 +1,174 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "Events": {
+    "slug": "events",
+    "labels": {
+      "singular": {
+        "$t": "collections_events_singular"
+      },
+      "plural": {
+        "$t": "collections_events_plural"
+      }
+    },
+    "admin": {
+      "useAsTitle": "name",
+      "defaultColumns": ["name", "startsAt", "status"],
+      "group": {
+        "$t": "config_group_event"
+      }
+    },
+    "access": {
+      "read": "#lib.collections.loggedIn",
+      "create": "#lib.collections.nobody",
+      "update": "#lib.collections.planner",
+      "delete": "#lib.collections.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.facts.eventFacts", "#backend.machines.eventStatusMove"]
+    },
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_events_name_label"
+        },
+        "required": true,
+        "localized": true,
+        "admin": {
+          "description": {
+            "$t": "collections_events_name_description"
+          },
+          "placeholder": {
+            "$t": "collections_events_name_placeholder"
+          }
+        }
+      },
+      {
+        "name": "startsAt",
+        "type": "date",
+        "label": {
+          "$t": "collections_events_startsAt_label"
+        },
+        "required": true,
+        "admin": {
+          "date": {
+            "pickerAppearance": "dayAndTime"
+          },
+          "description": {
+            "$t": "collections_events_startsAt_description"
+          }
+        }
+      },
+      {
+        "name": "venue",
+        "type": "text",
+        "label": {
+          "$t": "collections_events_venue_label"
+        },
+        "required": true,
+        "admin": {
+          "description": {
+            "$t": "collections_events_venue_description"
+          },
+          "placeholder": {
+            "$t": "collections_events_venue_placeholder"
+          }
+        }
+      },
+      {
+        "name": "welcome",
+        "type": "textarea",
+        "label": {
+          "$t": "collections_events_welcome_label"
+        },
+        "required": true,
+        "localized": true,
+        "admin": {
+          "description": {
+            "$t": "collections_events_welcome_description"
+          },
+          "placeholder": {
+            "$t": "collections_events_welcome_placeholder"
+          }
+        }
+      },
+      {
+        "name": "rsvpBy",
+        "type": "date",
+        "label": {
+          "$t": "collections_events_rsvpBy_label"
+        },
+        "required": true,
+        "admin": {
+          "description": {
+            "$t": "collections_events_rsvpBy_description"
+          }
+        }
+      },
+      {
+        "name": "finalCountBy",
+        "type": "date",
+        "label": {
+          "$t": "collections_events_finalCountBy_label"
+        },
+        "required": true,
+        "admin": {
+          "description": {
+            "$t": "collections_events_finalCountBy_description"
+          }
+        }
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "label": {
+          "$t": "collections_events_status_label"
+        },
+        "required": true,
+        "defaultValue": "Planning",
+        "options": [
+          {
+            "value": "Planning",
+            "label": {
+              "$t": "option_event_planning"
+            }
+          },
+          {
+            "value": "Invitations sent",
+            "label": {
+              "$t": "option_event_invitations_sent"
+            }
+          },
+          {
+            "value": "Final count locked",
+            "label": {
+              "$t": "option_event_final_count_locked"
+            }
+          },
+          {
+            "value": "On the night",
+            "label": {
+              "$t": "option_event_on_the_night"
+            }
+          },
+          {
+            "value": "Closed",
+            "label": {
+              "$t": "option_event_closed"
+            }
+          }
+        ],
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_events_status_description"
+          },
+          "placeholder": {
+            "$t": "collections_events_status_placeholder"
+          }
+        }
+      }
+    ]
+  }
+}

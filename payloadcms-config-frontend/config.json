@@ -3,7 +3,7 @@
   "default": {
     "admin": {
       "custom": {
-        "today": "2026-11-20T19:40:00.000Z",
+        "today": "2026-11-20T10:00:00.000Z",
         "nav": {
           "groups": [
             {
@@ -17,7 +17,7 @@
             },
             {
               "label": {
-                "$t": "config_group_service"
+                "$t": "config_group_planning"
               },
               "icon": "clipboard",
               "section": {
@@ -38,6 +38,15 @@
                 "$t": "config_group_menu"
               },
               "icon": "list",
+              "section": {
+                "$t": "config_section"
+              }
+            },
+            {
+              "label": {
+                "$t": "config_group_night"
+              },
+              "icon": "users",
               "section": {
                 "$t": "config_section"
               }
@@ -78,45 +87,73 @@
                 },
                 "path": "/"
               },
-              "pass": {
+              "meal": {
                 "Component": {
-                  "$ref": "payloadcms-config-frontend/pages/guest.json#/passPage"
+                  "$ref": "payloadcms-config-frontend/pages/guest.json#/mealPage"
                 },
-                "path": "/pass",
+                "path": "/meal",
                 "nav": {
                   "group": {
                     "$t": "config_group_evening"
                   },
                   "label": {
-                    "$t": "nav_my_pass"
-                  }
-                }
-              },
-              "menu": {
-                "Component": {
-                  "$ref": "payloadcms-config-frontend/pages/guest.json#/menuPage"
-                },
-                "path": "/menu",
-                "nav": {
-                  "group": {
-                    "$t": "config_group_evening"
-                  },
-                  "label": {
-                    "$t": "nav_menu"
+                    "$t": "nav_meal"
                   }
                 }
               },
               "guests": {
                 "Component": {
-                  "$ref": "payloadcms-config-frontend/pages/kitchen.json#/guestsPage"
+                  "$ref": "payloadcms-config-frontend/pages/planner.json#/guestsPage"
                 },
-                "path": "/kitchen/guests",
+                "path": "/guests",
+                "nav": {
+                  "group": {
+                    "$t": "config_group_planning"
+                  },
+                  "label": {
+                    "$t": "nav_guests"
+                  }
+                }
+              },
+              "seating": {
+                "Component": {
+                  "$ref": "payloadcms-config-frontend/pages/planner.json#/seatingPage"
+                },
+                "path": "/seating",
+                "nav": {
+                  "group": {
+                    "$t": "config_group_planning"
+                  },
+                  "label": {
+                    "$t": "nav_seating"
+                  }
+                }
+              },
+              "report": {
+                "Component": {
+                  "$ref": "payloadcms-config-frontend/pages/planner.json#/reportPage"
+                },
+                "path": "/report",
+                "nav": {
+                  "group": {
+                    "$t": "config_group_planning"
+                  },
+                  "label": {
+                    "$t": "nav_report"
+                  }
+                }
+              },
+              "dietary": {
+                "Component": {
+                  "$ref": "payloadcms-config-frontend/pages/kitchen.json#/dietaryPage"
+                },
+                "path": "/dietary",
                 "nav": {
                   "group": {
                     "$t": "config_group_kitchen"
                   },
                   "label": {
-                    "$t": "nav_guests"
+                    "$t": "nav_dietary"
                   }
                 }
               },
@@ -124,7 +161,7 @@
                 "Component": {
                   "$ref": "payloadcms-config-frontend/pages/kitchen.json#/prepPage"
                 },
-                "path": "/kitchen/prep",
+                "path": "/prep",
                 "nav": {
                   "group": {
                     "$t": "config_group_kitchen"
@@ -134,17 +171,45 @@
                   }
                 }
               },
-              "passes": {
+              "changes": {
                 "Component": {
-                  "$ref": "payloadcms-config-frontend/pages/admin.json#/passesPage"
+                  "$ref": "payloadcms-config-frontend/pages/kitchen.json#/changesPage"
                 },
-                "path": "/passes",
+                "path": "/changes",
                 "nav": {
                   "group": {
-                    "$t": "config_group_event"
+                    "$t": "config_group_kitchen"
                   },
                   "label": {
-                    "$t": "nav_passes"
+                    "$t": "nav_changes"
+                  }
+                }
+              },
+              "matrix": {
+                "Component": {
+                  "$ref": "payloadcms-config-frontend/pages/kitchen.json#/matrixPage"
+                },
+                "path": "/matrix",
+                "nav": {
+                  "group": {
+                    "$t": "config_group_menu"
+                  },
+                  "label": {
+                    "$t": "nav_matrix"
+                  }
+                }
+              },
+              "service": {
+                "Component": {
+                  "$ref": "payloadcms-config-frontend/pages/room.json#/tablesPage"
+                },
+                "path": "/service",
+                "nav": {
+                  "group": {
+                    "$t": "config_group_night"
+                  },
+                  "label": {
+                    "$t": "nav_service"
                   }
                 }
               }
@@ -166,8 +231,8 @@
               }
             ],
             {
-              "event": {
-                "roles": ["manager"],
+              "events": {
+                "roles": ["planner"],
                 "nav": {
                   "group": {
                     "$t": "config_group_event"
@@ -175,10 +240,11 @@
                   "label": {
                     "$t": "nav_event"
                   }
-                }
+                },
+                "columns": ["name", "startsAt", "status"]
               },
               "users": {
-                "roles": ["manager"],
+                "roles": ["planner"],
                 "nav": {
                   "group": {
                     "$t": "config_group_event"
@@ -190,29 +256,18 @@
                 "columns": ["name", "role", "email"]
               },
               "tables": {
-                "roles": ["waiter", "manager"],
+                "roles": ["planner"],
                 "nav": {
                   "group": {
-                    "$t": "config_group_service"
+                    "$t": "config_group_event"
                   },
                   "label": {
                     "$t": "nav_tables"
                   }
                 }
               },
-              "orders": {
-                "roles": ["waiter", "manager"],
-                "nav": {
-                  "group": {
-                    "$t": "config_group_service"
-                  },
-                  "label": {
-                    "$t": "nav_orders"
-                  }
-                }
-              },
               "dishes": {
-                "roles": ["kitchen", "manager"],
+                "roles": ["caterer", "planner"],
                 "nav": {
                   "group": {
                     "$t": "config_group_menu"
@@ -220,10 +275,11 @@
                   "label": {
                     "$t": "nav_dishes"
                   }
-                }
+                },
+                "columns": ["name", "course", "kind", "diets"]
               },
               "ingredients": {
-                "roles": ["kitchen", "manager"],
+                "roles": ["caterer", "planner"],
                 "nav": {
                   "group": {
                     "$t": "config_group_menu"

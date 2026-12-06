@@ -1,6 +1,6 @@
 {
-  "pages_pass_heading": "بطاقتي",
-  "pages_pass_subtitle": "ما لا تستطيع تناوله، وكل طبق طلبته.",
-  "pages_menu_heading": "القائمة",
-  "pages_menu_subtitle": "أطباق الليلة، معلَّمة من أجلك."
+  "pages_meal_heading": "وجبتي",
+  "pages_meal_subtitle": "أخبرنا مرة واحدة بما لا تستطيع تناوله، ثم اختر مما يناسبك.",
+  "pages_meal_needs": "ما لا تستطيع تناوله",
+  "pages_meal_menu": "القائمة"
 }

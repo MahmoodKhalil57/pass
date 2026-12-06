@@ -1,0 +1,149 @@
+{
+  "id": "01-guest",
+  "initial": "start",
+  "description": "Reply in a minute",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Reply in a minute",
+      "description": "A guest replies, says once what they can't eat, and chooses from what suits them.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Your invitation\" and says \"One invitation, one dinner\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Your invitation\" and says \"One invitation, one dinner\"",
+            "docString": {
+              "content": "Kenji is invited to the Harbour Foundation Gala Dinner. The date, the venue and the host's welcome are all here."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Your reply\" and says \"The RSVP\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Your reply\" and says \"The RSVP\"",
+            "docString": {
+              "content": "Kenji has said he is coming. He can change his reply until the final count is locked. After that, a change goes to the caterer."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"My meal\" page": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"My meal\" page"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"What you can't eat\" and says \"Asked once, with consent\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"What you can't eat\" and says \"Asked once, with consent\"",
+            "docString": {
+              "content": "Kenji picked \"tree nuts\" from the list of 14 allergens and agreed that the caterer can see it. The host and caterer never have to read free text to find it."
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"The menu\" and says \"The menu marks itself\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"The menu\" and says \"The menu marks itself\"",
+            "docString": {
+              "content": "Every option says whether it suits Kenji. The almond cake contains tree nuts, so he can't choose it. When no option suits a guest, they get the special meal for that course."
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Kenji's invitation": {
+          "target": "Kenji's invitation",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I sign in as \"Kenji Sato\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I sign in as \"Kenji Sato\""
+          }
+        }
+      }
+    },
+    "Kenji's invitation": {
+      "type": "final",
+      "meta": {
+        "label": "Kenji's invitation",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Kenji's invitation"
+        }
+      }
+    }
+  }
+}

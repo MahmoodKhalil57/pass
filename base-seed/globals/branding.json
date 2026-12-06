@@ -1,10 +1,10 @@
 {
-  "name": "Pass",
-  "description": "A restaurant where the guest's dietary pass follows the plate.",
-  "icon": "shield",
+  "name": "Placecard",
+  "description": "Event dietary and catering management: replies, meal choices and dietary requirements, from the invitation to the right seat.",
+  "icon": "calendar",
   "loginIntro": {
-    "en": "Pass demo: a restaurant where each guest's allergies follow their plate. You start as a dinner guest at Sal; switch to the waiter or the kitchen any time.",
-    "ar": "عرض Pass التجريبي: مطعم تتبع فيه حساسية كل ضيف طبقه. تبدأ كضيف على العشاء في سال، ويمكنك التبديل إلى النادل أو المطبخ في أي وقت."
+    "en": "Placecard demo: the Harbour Foundation Gala Dinner. Guests reply, tell us what they can't eat and choose their meal; the planner gets to a final count, the caterer cooks to it, and the floor captain serves the right plate to the right seat. Switch between them any time.",
+    "ar": "عرض Placecard التجريبي: عشاء حفل مؤسسة الميناء. يرد الضيوف، ويخبروننا بما لا يستطيعون تناوله ويختارون وجبتهم؛ يصل المنظِّم إلى العدد النهائي، ويطهو متعهد الطعام وفقه، ويقدّم مشرف الصالة الطبق الصحيح للمقعد الصحيح. بدّل بينهم في أي وقت."
   },
   "poweredBy": "SaastemlyCRM",
   "backgrounds": [

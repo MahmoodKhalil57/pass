@@ -1,91 +1,5 @@
 {
   "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
-  "ALLERGENS": [
-    {
-      "value": "gluten",
-      "label": {
-        "$t": "option_allergen_gluten"
-      }
-    },
-    {
-      "value": "crustaceans",
-      "label": {
-        "$t": "option_allergen_crustaceans"
-      }
-    },
-    {
-      "value": "eggs",
-      "label": {
-        "$t": "option_allergen_eggs"
-      }
-    },
-    {
-      "value": "fish",
-      "label": {
-        "$t": "option_allergen_fish"
-      }
-    },
-    {
-      "value": "peanuts",
-      "label": {
-        "$t": "option_allergen_peanuts"
-      }
-    },
-    {
-      "value": "soy",
-      "label": {
-        "$t": "option_allergen_soy"
-      }
-    },
-    {
-      "value": "milk",
-      "label": {
-        "$t": "option_allergen_milk"
-      }
-    },
-    {
-      "value": "tree-nuts",
-      "label": {
-        "$t": "option_allergen_tree_nuts"
-      }
-    },
-    {
-      "value": "celery",
-      "label": {
-        "$t": "option_allergen_celery"
-      }
-    },
-    {
-      "value": "mustard",
-      "label": {
-        "$t": "option_allergen_mustard"
-      }
-    },
-    {
-      "value": "sesame",
-      "label": {
-        "$t": "option_allergen_sesame"
-      }
-    },
-    {
-      "value": "sulphites",
-      "label": {
-        "$t": "option_allergen_sulphites"
-      }
-    },
-    {
-      "value": "lupin",
-      "label": {
-        "$t": "option_allergen_lupin"
-      }
-    },
-    {
-      "value": "molluscs",
-      "label": {
-        "$t": "option_allergen_molluscs"
-      }
-    }
-  ],
   "Ingredients": {
     "slug": "ingredients",
     "labels": {
@@ -105,9 +19,9 @@
     },
     "access": {
       "read": "#lib.collections.loggedIn",
-      "create": "#lib.collections.kitchen",
-      "update": "#lib.collections.kitchen",
-      "delete": "#lib.collections.manager"
+      "create": "#lib.collections.caterer",
+      "update": "#lib.collections.caterer",
+      "delete": "#lib.collections.caterer"
     },
     "fields": [
       {
@@ -134,34 +48,98 @@
           "$t": "collections_ingredients_allergens_label"
         },
         "hasMany": true,
-        "options": {
-          "$ref": "payloadcms-config-backend/collections/ingredients.json#/ALLERGENS"
-        },
+        "options": [
+          {
+            "value": "gluten",
+            "label": {
+              "$t": "option_allergen_gluten"
+            }
+          },
+          {
+            "value": "crustaceans",
+            "label": {
+              "$t": "option_allergen_crustaceans"
+            }
+          },
+          {
+            "value": "eggs",
+            "label": {
+              "$t": "option_allergen_eggs"
+            }
+          },
+          {
+            "value": "fish",
+            "label": {
+              "$t": "option_allergen_fish"
+            }
+          },
+          {
+            "value": "peanuts",
+            "label": {
+              "$t": "option_allergen_peanuts"
+            }
+          },
+          {
+            "value": "soy",
+            "label": {
+              "$t": "option_allergen_soy"
+            }
+          },
+          {
+            "value": "milk",
+            "label": {
+              "$t": "option_allergen_milk"
+            }
+          },
+          {
+            "value": "tree-nuts",
+            "label": {
+              "$t": "option_allergen_tree_nuts"
+            }
+          },
+          {
+            "value": "celery",
+            "label": {
+              "$t": "option_allergen_celery"
+            }
+          },
+          {
+            "value": "mustard",
+            "label": {
+              "$t": "option_allergen_mustard"
+            }
+          },
+          {
+            "value": "sesame",
+            "label": {
+              "$t": "option_allergen_sesame"
+            }
+          },
+          {
+            "value": "sulphites",
+            "label": {
+              "$t": "option_allergen_sulphites"
+            }
+          },
+          {
+            "value": "lupin",
+            "label": {
+              "$t": "option_allergen_lupin"
+            }
+          },
+          {
+            "value": "molluscs",
+            "label": {
+              "$t": "option_allergen_molluscs"
+            }
+          }
+        ],
         "admin": {
           "description": {
             "$t": "collections_ingredients_allergens_description"
           },
           "placeholder": {
             "$t": "collections_ingredients_allergens_placeholder"
-          }
-        }
-      },
-      {
-        "name": "traces",
-        "type": "select",
-        "label": {
-          "$t": "collections_ingredients_traces_label"
-        },
-        "hasMany": true,
-        "options": {
-          "$ref": "payloadcms-config-backend/collections/ingredients.json#/ALLERGENS"
-        },
-        "admin": {
-          "description": {
-            "$t": "collections_ingredients_traces_description"
-          },
-          "placeholder": {
-            "$t": "collections_ingredients_traces_placeholder"
           }
         }
       },
@@ -203,20 +181,20 @@
         }
       },
       {
-        "name": "perPlate",
+        "name": "perPortion",
         "type": "number",
         "label": {
-          "$t": "collections_ingredients_perPlate_label"
+          "$t": "collections_ingredients_perPortion_label"
         },
         "required": true,
         "min": 0,
         "defaultValue": 0,
         "admin": {
           "description": {
-            "$t": "collections_ingredients_perPlate_description"
+            "$t": "collections_ingredients_perPortion_description"
           },
           "placeholder": {
-            "$t": "collections_ingredients_perPlate_placeholder"
+            "$t": "collections_ingredients_perPortion_placeholder"
           }
         }
       },

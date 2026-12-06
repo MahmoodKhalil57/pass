@@ -1,6 +1,6 @@
 {
-  "pages_pass_heading": "My pass",
-  "pages_pass_subtitle": "What you can't eat, and every plate you ordered.",
-  "pages_menu_heading": "Menu",
-  "pages_menu_subtitle": "Tonight's dishes, marked for you."
+  "pages_meal_heading": "My meal",
+  "pages_meal_subtitle": "Tell us once what you can't eat, then choose from what suits you.",
+  "pages_meal_needs": "What you can't eat",
+  "pages_meal_menu": "The menu"
 }

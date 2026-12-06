@@ -12,24 +12,22 @@
     },
     "admin": {
       "useAsTitle": "name",
-      "defaultColumns": ["name", "seats", "status"],
+      "defaultColumns": ["name", "seats"],
       "group": {
-        "$t": "config_group_service"
+        "$t": "config_group_planning"
       }
     },
     "access": {
       "read": "#lib.collections.loggedIn",
-      "create": "#lib.collections.manager",
-      "update": "#lib.collections.staff",
-      "delete": "#lib.collections.manager"
-    },
-    "hooks": {
-      "beforeChange": ["#backend.facts.tableFacts", "#backend.machines.tableStatusMove"]
+      "create": "#lib.collections.planner",
+      "update": "#lib.collections.planner",
+      "delete": "#lib.collections.planner"
     },
     "fields": [
       {
         "name": "name",
         "type": "text",
+        "localized": true,
         "label": {
           "$t": "collections_tables_name_label"
         },
@@ -50,57 +48,14 @@
         "label": {
           "$t": "collections_tables_seats_label"
         },
-        "min": 1,
         "required": true,
+        "min": 1,
         "admin": {
           "description": {
             "$t": "collections_tables_seats_description"
           },
           "placeholder": {
             "$t": "collections_tables_seats_placeholder"
-          }
-        }
-      },
-      {
-        "name": "status",
-        "type": "select",
-        "label": {
-          "$t": "collections_tables_status_label"
-        },
-        "defaultValue": "Free",
-        "required": true,
-        "options": [
-          {
-            "value": "Free",
-            "label": {
-              "$t": "option_table_free"
-            }
-          },
-          {
-            "value": "Reserved",
-            "label": {
-              "$t": "option_table_reserved"
-            }
-          },
-          {
-            "value": "Seated",
-            "label": {
-              "$t": "option_table_seated"
-            }
-          },
-          {
-            "value": "Needs clearing",
-            "label": {
-              "$t": "option_table_needs_clearing"
-            }
-          }
-        ],
-        "admin": {
-          "description": {
-            "$t": "collections_tables_status_description"
-          },
-          "placeholder": {
-            "$t": "collections_tables_status_placeholder"
           }
         }
       }

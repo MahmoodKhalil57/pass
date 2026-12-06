@@ -1,1 +1,1 @@
-import "./allergens.ts";
+import "./placecard.ts";

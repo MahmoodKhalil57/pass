@@ -1,91 +1,74 @@
 [
   {
-    "id": "sea-bass",
-    "name": {
-      "en": "Sea bass",
-      "ar": "قاروص"
-    },
-    "course": "Main",
-    "price": 28,
-    "minutes": 14,
-    "available": true,
-    "ingredients": ["bass", "almond-butter", "fennel"],
-    "swaps": [
-      {
-        "from": "almond-butter",
-        "to": "lemon-oil"
-      }
-    ]
-  },
-  {
-    "id": "ribeye-steak",
-    "name": {
-      "en": "Ribeye",
-      "ar": "ريب آي"
-    },
-    "course": "Main",
-    "price": 36,
-    "minutes": 16,
-    "available": true,
-    "ingredients": ["ribeye", "potato"],
-    "swaps": []
-  },
-  {
     "id": "burrata-plate",
     "name": {
-      "en": "Burrata",
-      "ar": "بوراتا"
+      "en": "Burrata, pistachio pesto",
+      "ar": "بوراتا مع بيستو الفستق"
     },
     "course": "Starter",
-    "price": 14,
-    "minutes": 6,
-    "available": true,
+    "kind": "Option",
     "ingredients": ["burrata", "pistachio-pesto"],
-    "swaps": []
+    "diets": ["vegetarian", "halal", "kosher"],
+    "photo": "photos/burrata-plate.webp"
   },
   {
     "id": "octopus-plate",
     "name": {
-      "en": "Octopus",
-      "ar": "أخطبوط"
+      "en": "Grilled octopus, potato",
+      "ar": "أخطبوط مشوي مع البطاطس"
     },
     "course": "Starter",
-    "price": 16,
-    "minutes": 8,
-    "available": true,
+    "kind": "Option",
     "ingredients": ["octopus", "potato"],
-    "swaps": []
+    "diets": ["halal"],
+    "photo": "photos/octopus-plate.webp"
   },
   {
     "id": "prawns-plate",
     "name": {
-      "en": "Prawns",
-      "ar": "روبيان"
+      "en": "Prawns, romesco",
+      "ar": "روبيان مع صلصة روميسكو"
     },
     "course": "Starter",
-    "price": 17,
-    "minutes": 8,
-    "available": true,
+    "kind": "Option",
     "ingredients": ["prawns", "romesco"],
-    "swaps": [
-      {
-        "from": "romesco",
-        "to": "salsa-verde"
-      }
-    ]
+    "diets": ["halal"],
+    "photo": "photos/prawns-plate.webp"
   },
   {
-    "id": "bread",
+    "id": "sea-bass",
     "name": {
-      "en": "Bread",
-      "ar": "خبز"
+      "en": "Sea bass, almond butter",
+      "ar": "قاروص مع زبدة اللوز"
     },
-    "course": "Starter",
-    "price": 6,
-    "minutes": 3,
-    "available": true,
-    "ingredients": ["sourdough"],
-    "swaps": []
+    "course": "Main",
+    "kind": "Option",
+    "ingredients": ["bass", "almond-butter", "fennel"],
+    "diets": ["halal", "kosher"],
+    "photo": "photos/sea-bass.webp"
+  },
+  {
+    "id": "ribeye-steak",
+    "name": {
+      "en": "Ribeye, roast potato",
+      "ar": "ريب آي مع بطاطس محمصة"
+    },
+    "course": "Main",
+    "kind": "Option",
+    "ingredients": ["ribeye", "potato"],
+    "diets": [],
+    "photo": "photos/ribeye-steak.webp"
+  },
+  {
+    "id": "risotto",
+    "name": {
+      "en": "Wild mushroom risotto",
+      "ar": "ريزوتو الفطر البري"
+    },
+    "course": "Main",
+    "kind": "Option",
+    "ingredients": ["mushrooms", "arborio", "parmesan"],
+    "diets": ["vegetarian", "halal", "kosher"]
   },
   {
     "id": "almond-cake",
@@ -94,23 +77,43 @@
       "ar": "كعكة اللوز"
     },
     "course": "Dessert",
-    "price": 11,
-    "minutes": 5,
-    "available": true,
+    "kind": "Option",
     "ingredients": ["almond-sponge"],
-    "swaps": []
+    "diets": ["vegetarian", "halal", "kosher"],
+    "photo": "photos/almond-cake.webp"
   },
   {
     "id": "sorbet",
     "name": {
-      "en": "Sorbet",
-      "ar": "سوربيه"
+      "en": "Lemon sorbet",
+      "ar": "سوربيه الليمون"
     },
     "course": "Dessert",
-    "price": 8,
-    "minutes": 3,
-    "available": true,
+    "kind": "Option",
     "ingredients": ["lemon-sorbet"],
-    "swaps": []
+    "diets": ["vegan", "vegetarian", "halal", "kosher"],
+    "photo": "photos/sorbet.webp"
+  },
+  {
+    "id": "special-starter",
+    "name": {
+      "en": "Grilled vegetable plate",
+      "ar": "طبق خضار مشوية"
+    },
+    "course": "Starter",
+    "kind": "Special",
+    "ingredients": ["grilled-vegetables", "lemon-oil"],
+    "diets": ["vegan", "vegetarian", "halal", "kosher"]
+  },
+  {
+    "id": "special-main",
+    "name": {
+      "en": "Quinoa and chickpea bowl",
+      "ar": "وعاء الكينوا والحمص"
+    },
+    "course": "Main",
+    "kind": "Special",
+    "ingredients": ["quinoa", "chickpeas", "lemon-oil"],
+    "diets": ["vegan", "vegetarian", "halal", "kosher"]
   }
 ]

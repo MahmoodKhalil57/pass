@@ -8,6 +8,9 @@
           "$ref": "payloadcms-config-backend/collections/users.json#/Users"
         },
         {
+          "$ref": "payloadcms-config-backend/collections/events.json#/Events"
+        },
+        {
           "$ref": "payloadcms-config-backend/collections/tables.json#/Tables"
         },
         {
@@ -17,13 +20,10 @@
           "$ref": "payloadcms-config-backend/collections/dishes.json#/Dishes"
         },
         {
-          "$ref": "payloadcms-config-backend/collections/orders.json#/Orders"
+          "$ref": "payloadcms-config-backend/collections/guests.json#/Guests"
         },
         {
-          "$ref": "payloadcms-config-backend/collections/passes.json#/Passes"
-        },
-        {
-          "$ref": "payloadcms-config-backend/collections/lines.json#/OrderLines"
+          "$ref": "payloadcms-config-backend/collections/changes.json#/Changes"
         }
       ],
       {

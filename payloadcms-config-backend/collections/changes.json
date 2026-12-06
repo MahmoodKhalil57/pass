@@ -1,0 +1,135 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "Changes": {
+    "slug": "changes",
+    "labels": {
+      "singular": {
+        "$t": "collections_changes_singular"
+      },
+      "plural": {
+        "$t": "collections_changes_plural"
+      }
+    },
+    "admin": {
+      "useAsTitle": "title",
+      "defaultColumns": ["title", "status", "requestedAt"],
+      "group": {
+        "$t": "config_group_kitchen"
+      }
+    },
+    "access": {
+      "read": "#backend.access.changesRead",
+      "create": "#lib.collections.nobody",
+      "update": "#lib.collections.caterer",
+      "delete": "#lib.collections.nobody"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.machines.changeMove"]
+    },
+    "fields": [
+      {
+        "name": "title",
+        "type": "text",
+        "label": {
+          "$t": "collections_changes_title_label"
+        },
+        "required": true,
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_changes_title_description"
+          },
+          "placeholder": {
+            "$t": "collections_changes_title_placeholder"
+          }
+        }
+      },
+      {
+        "name": "guest",
+        "type": "relationship",
+        "label": {
+          "$t": "collections_changes_guest_label"
+        },
+        "relationTo": "guests",
+        "required": true,
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_changes_guest_description"
+          },
+          "placeholder": {
+            "$t": "collections_changes_guest_placeholder"
+          }
+        }
+      },
+      {
+        "name": "summary",
+        "type": "text",
+        "label": {
+          "$t": "collections_changes_summary_label"
+        },
+        "required": true,
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_changes_summary_description"
+          },
+          "placeholder": {
+            "$t": "collections_changes_summary_placeholder"
+          }
+        }
+      },
+      {
+        "name": "requestedAt",
+        "type": "date",
+        "label": {
+          "$t": "collections_changes_requestedAt_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_changes_requestedAt_description"
+          }
+        }
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "label": {
+          "$t": "collections_changes_status_label"
+        },
+        "required": true,
+        "defaultValue": "Requested",
+        "options": [
+          {
+            "value": "Requested",
+            "label": {
+              "$t": "option_change_requested"
+            }
+          },
+          {
+            "value": "Accepted",
+            "label": {
+              "$t": "option_change_accepted"
+            }
+          },
+          {
+            "value": "Refused",
+            "label": {
+              "$t": "option_change_refused"
+            }
+          }
+        ],
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_changes_status_description"
+          },
+          "placeholder": {
+            "$t": "collections_changes_status_placeholder"
+          }
+        }
+      }
+    ]
+  }
+}

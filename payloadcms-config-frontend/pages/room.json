@@ -1,0 +1,49 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "tablesPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": {
+            "$t": "pages_service_heading"
+          },
+          "subtitle": {
+            "$t": "pages_service_subtitle"
+          }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.list.each",
+            "with": [
+              {
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["captain"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "tiles": 8,
+                "items": {
+                  "$fn": "#transformers.views.room.serviceTables"
+                },
+                "key": {
+                  "$fn": "#transformers.views.planner.tableKey"
+                },
+                "title": {
+                  "$fn": "#transformers.views.planner.tableTitle"
+                },
+                "format": {
+                  "$fn": "#transformers.views.room.serviceList"
+                },
+                "rows": 9
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

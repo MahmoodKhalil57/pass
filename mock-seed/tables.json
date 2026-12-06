@@ -1,20 +1,66 @@
 [
   {
+    "id": "t1",
+    "name": {
+      "en": "Table 1",
+      "ar": "طاولة 1"
+    },
+    "seats": 5
+  },
+  {
+    "id": "t2",
+    "name": {
+      "en": "Table 2",
+      "ar": "طاولة 2"
+    },
+    "seats": 5
+  },
+  {
+    "id": "t3",
+    "name": {
+      "en": "Table 3",
+      "ar": "طاولة 3"
+    },
+    "seats": 5
+  },
+  {
     "id": "t4",
-    "name": "Table 4",
-    "seats": 4,
-    "status": "Seated"
+    "name": {
+      "en": "Table 4",
+      "ar": "طاولة 4"
+    },
+    "seats": 5
+  },
+  {
+    "id": "t5",
+    "name": {
+      "en": "Table 5",
+      "ar": "طاولة 5"
+    },
+    "seats": 5
+  },
+  {
+    "id": "t6",
+    "name": {
+      "en": "Table 6",
+      "ar": "طاولة 6"
+    },
+    "seats": 5
   },
   {
     "id": "t7",
-    "name": "Table 7",
-    "seats": 2,
-    "status": "Seated"
+    "name": {
+      "en": "Table 7",
+      "ar": "طاولة 7"
+    },
+    "seats": 5
   },
   {
-    "id": "t9",
-    "name": "Table 9",
-    "seats": 2,
-    "status": "Free"
+    "id": "t8",
+    "name": {
+      "en": "Table 8",
+      "ar": "طاولة 8"
+    },
+    "seats": 5
   }
 ]

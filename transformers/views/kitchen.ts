@@ -1,132 +1,150 @@
-import { view, type KindData, type Tone } from "saastemlycrm-design-system/contracts";
+import { view, type Cell, type KindData } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
 import { m } from "#i18n/messages.js";
-import { guestsScreen, planScreen } from "../../validators/screens.ts";
+import { planScreen } from "../../validators/screens.ts";
+import { needsCell } from "./planner.ts";
 
-const PASS_TONE: Record<string, Tone> = { Confirmed: "success", Draft: "warning", None: "neutral" };
-
-const guestsView = guestsScreen.pipe(
-  z.transform(({ rows }): KindData<"table"> => ({
-    head: {
-      count: rows.filter((r) => r.allergens.length).length,
-      countTone: "warning",
-      subhead: m.guests_subhead({ guests: rows.length }),
-    },
-    columns: [
-      { key: "seat", label: m.guests_seat() },
-      { key: "guest", label: m.guests_guest() },
-      { key: "pass", label: m.guests_pass() },
-      { key: "avoid", label: m.guests_avoid() },
-      { key: "plates", label: m.guests_plates() },
-    ],
-    rows: rows.map((r) => ({
-      seat: { text: m.passes_seat({ table: r.table, seat: String(r.seat) }), strong: true },
-      guest: r.guest ? { text: r.guest, person: true } : { text: m.guests_unknown(), tone: "neutral" },
-      pass: { text: r.statusName, tag: true, tone: PASS_TONE[r.status] ?? "neutral" },
-      avoid: r.allergens.length
-        ? { text: "", tags: r.allergens.map((label) => ({ label, tone: "error" as const })) }
-        : r.status === "Confirmed"
-          ? m.pass_no_limits()
-          : "",
-      plates: {
-        text: "",
-        marks: r.plates.map((p) => ({
-          text: `${p.name} · ${p.statusName}`,
-          tone: p.conflict ? ("error" as const) : p.status === "Served" ? ("success" as const) : undefined,
-        })),
-      },
-    })),
-    empty: m.guests_empty(),
-  })),
-);
-export const guestsTable = view("guests and allergies", guestsView);
-
-const planStats = planScreen.pipe(
-  z.transform(({ covers, seated, dishes, stock, allergens }): KindData<"stats"> => {
-    const toCook = dishes.reduce((n, d) => n + d.waiting + d.cooking, 0);
-    const forecast = dishes.reduce((n, d) => n + d.forecast, 0);
-    const short = stock.filter((s) => s.buy > 0).length;
+const countsStatsView = planScreen.pipe(
+  z.transform(({ guests, counts, event }): KindData<"stats"> => {
+    const coming = guests.filter((g) => g.rsvp === "Attending");
+    const plates = counts.flatMap((c) => c.dishes).reduce((n, d) => n + d.plates, 0);
+    const special = counts
+      .flatMap((c) => c.dishes)
+      .filter((d) => d.kind === "Special")
+      .reduce((n, d) => n + d.plates, 0);
+    const open = counts.reduce((n, c) => n + c.open, 0);
     return {
+      head: { subhead: event.statusName },
       items: [
+        { label: m.stat_attending(), value: String(coming.length), main: true },
+        { label: m.stat_plates(), value: String(plates) },
+        { label: m.stat_specials(), value: String(special) },
         {
-          label: m.plan_covers(),
-          value: `${seated} / ${covers}`,
-          share: { value: covers ? Math.min(1, seated / covers) : 0 },
-          main: true,
-        },
-        { label: m.plan_to_cook(), value: String(toCook), note: m.plan_to_cook_note() },
-        {
-          label: m.plan_forecast(),
-          value: String(forecast),
-          note: m.plan_forecast_note({ guests: Math.max(0, covers - seated) }),
-        },
-        {
-          label: m.plan_short(),
-          value: String(short),
-          tone: short ? "warning" : "success",
-          note: allergens.length
-            ? m.plan_allergy_note({ guests: allergens.reduce((n, a) => n + a.guests, 0) })
-            : undefined,
+          label: m.stat_open(),
+          value: String(open),
+          tone: open ? "warning" : "success",
+          note: m.stat_open_note(),
         },
       ],
     };
   }),
 );
-export const planSummary = view("tonight in numbers", planStats);
+export const countStats = view("counts in numbers", countsStatsView);
 
-const dishChart = planScreen.pipe(
-  z.transform(({ dishes }): KindData<"chart"> => ({
-    label: m.plan_dishes_label(),
-    chart: {
-      kind: "bars",
-      stacked: true,
-      labels: dishes.map((d) => d.name),
-      series: [
-        { name: m.plan_served(), values: dishes.map((d) => d.served) },
-        { name: m.plan_in_kitchen(), values: dishes.map((d) => d.waiting + d.cooking) },
-        { name: m.plan_expected(), values: dishes.map((d) => d.forecast) },
-      ],
-      format: { unit: "count" },
-    },
-  })),
+const countsChartView = planScreen.pipe(
+  z.transform(({ counts }): KindData<"chart"> => {
+    const dishes = counts.flatMap((c) => c.dishes);
+    return {
+      label: m.chart_plates(),
+      chart: {
+        kind: "bars",
+        labels: dishes.map((d) => d.name),
+        series: [{ name: m.chart_plates_series(), values: dishes.map((d) => d.plates) }],
+        format: { unit: "count" },
+      },
+    };
+  }),
 );
-export const dishesChart = view("plates per dish", dishChart);
+export const countsChart = view("plates per dish", countsChartView);
 
-const cookView = planScreen.pipe(
-  z.transform(({ dishes }): KindData<"table"> => ({
+const countsTableView = planScreen.pipe(
+  z.transform(({ counts }): KindData<"table"> => ({
     columns: [
-      { key: "dish", label: m.plan_dish() },
-      { key: "course", label: m.plan_course() },
-      { key: "waiting", label: m.plan_waiting(), align: "end" },
-      { key: "cooking", label: m.plan_cooking(), align: "end" },
-      { key: "forecast", label: m.plan_expected(), align: "end" },
-      { key: "prep", label: m.plan_prep(), align: "end" },
+      { key: "course", label: m.col_course() },
+      { key: "dish", label: m.col_dish() },
+      { key: "plates", label: m.col_plates(), align: "end" },
     ],
-    rows: dishes.map((d) => ({
-      dish: { text: d.name, strong: true },
-      course: d.courseName,
-      waiting: d.waiting,
-      cooking: d.cooking,
-      forecast: d.forecast,
-      prep: { text: String(d.waiting + d.forecast), strong: true },
-    })),
-    totals: true,
+    rows: counts.flatMap((c) => [
+      ...c.dishes.map((d) => ({
+        course: c.courseName,
+        dish:
+          d.kind === "Special" ? { text: d.name, marks: [{ text: m.meal_special(), tone: "info" as const }] } : d.name,
+        plates: { text: String(d.plates), strong: true },
+      })),
+      ...(c.open
+        ? [{ course: c.courseName, dish: { text: m.meal_open(), tone: "warning" as const }, plates: String(c.open) }]
+        : []),
+    ]),
   })),
 );
-export const cookTable = view("what to cook", cookView);
+export const countsTable = view("catering counts", countsTableView);
+
+const mealCell = (kind: string, name: string): Cell =>
+  kind === "special"
+    ? { text: name, marks: [{ text: m.meal_special(), tone: "info" }] }
+    : kind === "unplanned"
+      ? { text: m.meal_unplanned(), tone: "error" }
+      : kind === "open"
+        ? { text: m.meal_open(), tone: "warning" }
+        : name;
+
+const dietaryView = planScreen.pipe(
+  z.transform(({ guests }): KindData<"table"> => {
+    const rows = guests.filter((g) => g.rsvp === "Attending" && g.needs.length);
+    return {
+      head: { count: rows.length },
+      empty: m.dietary_empty(),
+      columns: [
+        { key: "guest", label: m.col_guest() },
+        { key: "place", label: m.col_place() },
+        { key: "needs", label: m.col_needs() },
+        { key: "note", label: m.col_note() },
+        { key: "Starter", label: m.col_starter() },
+        { key: "Main", label: m.col_main() },
+        { key: "Dessert", label: m.col_dessert() },
+      ],
+      rows: rows.map((g) => ({
+        guest: { text: g.name, person: true },
+        place: g.place || { text: m.place_none(), tone: "warning" },
+        needs: needsCell(g),
+        note: g.note,
+        ...Object.fromEntries(g.meals.map((x) => [x.course, mealCell(x.kind, x.name)])),
+      })),
+    };
+  }),
+);
+export const dietaryTable = view("dietary requirements", dietaryView);
+
+const matrixView = planScreen.pipe(
+  z.transform(({ matrix }): KindData<"table"> => {
+    const used = matrix.allergens.flatMap((a, i) => (matrix.dishes.some((d) => d.contains[i]) ? [{ a, i }] : []));
+    return {
+      size: "sm",
+      columns: [
+        { key: "dish", label: m.col_dish() },
+        { key: "course", label: m.col_course() },
+        ...used.map(({ a, i }) => ({ key: `a${i}`, label: a })),
+        { key: "diets", label: m.col_suits() },
+      ],
+      rows: matrix.dishes.map((d) => ({
+        dish:
+          d.kind === "Special"
+            ? { text: d.name, marks: [{ text: m.meal_special(), tone: "info" as const }] }
+            : { text: d.name, strong: true },
+        course: d.courseName,
+        ...Object.fromEntries(
+          used.map(({ i }) => [`a${i}`, d.contains[i] ? { text: m.matrix_yes(), tone: "error" as const } : ""]),
+        ),
+        diets: d.diets.join(", "),
+      })),
+    };
+  }),
+);
+export const allergenMatrix = view("allergen matrix", matrixView);
 
 const amount = (n: number, unit: string) => `${Math.round(n).toLocaleString()} ${unit}`;
 
-const buyView = planScreen.pipe(
-  z.transform(({ stock }): KindData<"table"> => ({
-    head: { count: stock.filter((s) => s.buy > 0).length, countTone: "warning" },
+const shoppingView = planScreen.pipe(
+  z.transform(({ shopping }): KindData<"table"> => ({
+    head: { count: shopping.filter((s) => s.buy > 0).length, countTone: "warning" },
+    empty: m.shopping_empty(),
     columns: [
-      { key: "item", label: m.plan_ingredient() },
-      { key: "need", label: m.plan_need(), align: "end" },
-      { key: "onHand", label: m.plan_on_hand(), align: "end" },
-      { key: "buy", label: m.plan_buy(), align: "end" },
+      { key: "item", label: m.col_ingredient() },
+      { key: "need", label: m.col_need(), align: "end" },
+      { key: "onHand", label: m.col_on_hand(), align: "end" },
+      { key: "buy", label: m.col_buy(), align: "end" },
     ],
-    rows: stock.map((s) => ({
+    rows: shopping.map((s) => ({
       item: { text: s.name, strong: true },
       need: amount(s.need, s.unit),
       onHand: {
@@ -135,22 +153,41 @@ const buyView = planScreen.pipe(
       },
       buy: s.buy
         ? { text: amount(s.buy, s.unit), tone: "warning", strong: true }
-        : { text: m.plan_enough(), tone: "success" },
+        : { text: m.shopping_enough(), tone: "success" },
     })),
-    empty: m.plan_nothing(),
   })),
 );
-export const buyTable = view("what to buy", buyView);
+export const shoppingTable = view("buy list", shoppingView);
 
-const allergenView = planScreen.pipe(
-  z.transform(({ allergens }): KindData<"chart"> => ({
-    label: m.plan_allergens_label(),
-    chart: {
-      kind: "bars",
-      labels: allergens.map((a) => a.name),
-      series: [{ name: m.plan_guests(), values: allergens.map((a) => a.guests) }],
-      format: { unit: "count" },
-    },
+const changesView = planScreen.pipe(
+  z.transform(({ changes }): KindData<"table"> => ({
+    head: { count: changes.filter((c) => c.status === "Requested").length, countTone: "warning" },
+    empty: m.changes_empty(),
+    columns: [
+      { key: "change", label: m.col_change() },
+      { key: "summary", label: m.col_details() },
+      { key: "status", label: m.col_status() },
+      { key: "actions", label: m.col_actions(), hideLabel: true, align: "end" },
+    ],
+    rows: changes.map((c) => ({
+      change: { text: c.title, strong: true },
+      summary: c.summary,
+      status: {
+        text: c.statusName,
+        tag: true,
+        tone: c.status === "Accepted" ? "success" : c.status === "Refused" ? "error" : "warning",
+      },
+      actions: {
+        text: "",
+        actions:
+          c.status === "Requested"
+            ? [
+                { label: m.act_accept(), main: true, call: { path: `/act/change/${c.id}/acceptChange` }, reply: true },
+                { label: m.act_refuse(), call: { path: `/act/change/${c.id}/refuse` }, reply: true },
+              ]
+            : [],
+      },
+    })),
   })),
 );
-export const allergenChart = view("allergens tonight", allergenView);
+export const changesTable = view("late changes", changesView);

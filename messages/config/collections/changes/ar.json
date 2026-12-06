@@ -1,0 +1,18 @@
+{
+  "collections_changes_singular": "تغيير متأخر",
+  "collections_changes_plural": "التغييرات المتأخرة",
+  "collections_changes_title_label": "التغيير",
+  "collections_changes_title_description": "ما الذي تغيّر، ولمن.",
+  "collections_changes_title_placeholder": "مثلًا كينجي ساتو: الطبق الرئيسي",
+  "collections_changes_guest_label": "الضيف",
+  "collections_changes_guest_description": "لمن هو.",
+  "collections_changes_guest_placeholder": "اختر ضيفًا",
+  "collections_changes_summary_label": "التفاصيل",
+  "collections_changes_summary_description": "ما الذي غيّره الضيف.",
+  "collections_changes_summary_placeholder": "مثلًا سيحضر الآن",
+  "collections_changes_requestedAt_label": "طُلب",
+  "collections_changes_requestedAt_description": "متى أجرى الضيف التغيير.",
+  "collections_changes_status_label": "الحالة",
+  "collections_changes_status_description": "رد متعهد الطعام.",
+  "collections_changes_status_placeholder": "اختر حالة"
+}

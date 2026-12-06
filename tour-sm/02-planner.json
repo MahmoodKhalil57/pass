@@ -1,0 +1,211 @@
+{
+  "id": "02-planner",
+  "initial": "start",
+  "description": "Get to a final count",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Get to a final count",
+      "description": "The planner gets everyone replied, seated and counted before the caterer's deadline.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Where things stand\" and says \"Where things stand\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Where things stand\" and says \"Where things stand\"",
+            "docString": {
+              "content": "31 of 40 guests are coming. The RSVP deadline has passed, and five guests never replied."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Key dates\" and says \"The deadline that matters\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Key dates\" and says \"The deadline that matters\"",
+            "docString": {
+              "content": "The caterer needs the final count by Monday at noon. After that, they cook to those numbers."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"To do\" and says \"What stops the lock\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"To do\" and says \"What stops the lock\"",
+            "docString": {
+              "content": "The final count can't be locked while an attending guest has no seat. Kenji has no seat yet, so Nadia must seat him first."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Guest list\" page": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Guest list\" page"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Guests\" and says \"The guest list\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Guests\" and says \"The guest list\"",
+            "docString": {
+              "content": "Every guest's reply, seat, requirements and meal, in one table. Open a row to edit a guest."
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Seating plan\" page": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Seating plan\" page"
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 4\" and says \"Special meals on the plan\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 4\" and says \"Special meals on the plan\"",
+            "docString": {
+              "content": "Sofia is vegan and no option suits her, so her starter and main are special meals. The plan marks them at her seat."
+            }
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Catering report\" page": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Catering report\" page"
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Counts\" and says \"What the caterer receives\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Counts\" and says \"What the caterer receives\"",
+            "docString": {
+              "content": "Plates per dish, special meals, and every guest with requirements by table and seat. This is the banquet event order."
+            }
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Nadia's week before the dinner": {
+          "target": "Nadia's week before the dinner",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I sign in as \"Nadia Rahman\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I sign in as \"Nadia Rahman\""
+          }
+        }
+      }
+    },
+    "Nadia's week before the dinner": {
+      "type": "final",
+      "meta": {
+        "label": "Nadia's week before the dinner",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Nadia's week before the dinner"
+        }
+      }
+    }
+  }
+}

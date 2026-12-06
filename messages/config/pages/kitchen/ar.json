@@ -1,12 +1,15 @@
 {
-  "pages_guests_heading": "الضيوف والحساسية",
-  "pages_guests_subtitle": "كل مقعد على طاولة مفتوحة، وما لا يستطيع صاحبه تناوله، وما طلبه.",
-  "pages_guests_table": "الجالسون الليلة",
+  "pages_dietary_heading": "المتطلبات الغذائية",
+  "pages_dietary_subtitle": "كل ضيف لديه متطلبات، ومكانه وما يتناوله.",
+  "pages_dietary_table": "ضيوف لديهم متطلبات",
+  "pages_matrix_heading": "مصفوفة مسببات الحساسية",
+  "pages_matrix_subtitle": "كل طبق مقابل مسببات الحساسية في هذه القائمة، من مكوناته.",
+  "pages_matrix_table": "الأطباق",
   "pages_prep_heading": "التحضير والشراء",
-  "pages_prep_subtitle": "ما طُهي، وما بقي ليُطهى، وما يجب شراؤه للضيوف القادمين.",
-  "pages_prep_numbers": "الليلة بالأرقام",
-  "pages_prep_dishes": "الأطباق لكل صنف",
-  "pages_prep_allergens": "الحساسية على الطاولات",
-  "pages_prep_cook": "ما يجب طهيه",
-  "pages_prep_buy": "ما يجب شراؤه"
+  "pages_prep_subtitle": "الأطباق المطلوب تحضيرها، وما يجب شراؤه مقابل المخزون.",
+  "pages_prep_counts": "أطباق للتحضير",
+  "pages_prep_buy": "ما يجب شراؤه",
+  "pages_changes_heading": "التغييرات المتأخرة",
+  "pages_changes_subtitle": "تغييرات أجراها الضيوف بعد العدد النهائي. اقبل كل واحد أو ارفضه.",
+  "pages_changes_table": "التغييرات"
 }

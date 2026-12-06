@@ -19,12 +19,12 @@ need the guest's consent, the caterer sees them only for this event, and reports
 
 ## Who uses it
 
-| Role | Who | Goal |
-| --- | --- | --- |
-| **Planner** (admin) | Runs the event | Everyone replied, seated, and counted before the deadline |
-| **Guest** | Invited person | Reply in a minute, and trust their meal is right |
-| **Caterer** | Head chef or catering manager | Exact counts, a prep list and a buy list, and no surprises |
-| **Floor captain** | Runs the room on the night | Check guests in, and serve each special meal to its seat |
+| Role                | Who                           | Goal                                                       |
+| ------------------- | ----------------------------- | ---------------------------------------------------------- |
+| **Planner** (admin) | Runs the event                | Everyone replied, seated, and counted before the deadline  |
+| **Guest**           | Invited person                | Reply in a minute, and trust their meal is right           |
+| **Caterer**         | Head chef or catering manager | Exact counts, a prep list and a buy list, and no surprises |
+| **Floor captain**   | Runs the room on the night    | Check guests in, and serve each special meal to its seat   |
 
 ## Terms (industry standard, used everywhere in the UI)
 
@@ -56,15 +56,15 @@ to do. The end-to-end tour moves it to the night.
 
 ## Data
 
-| Collection | Fields |
-| --- | --- |
-| `event` (global) | name, date, venue, welcome, rsvpBy, finalCountBy, status |
-| `guests` | name, email, user, plusOneOf, rsvp, table, seat, choices (per course), requirements (allergens, diets), note, consent, checkedIn, served (courses) |
-| `tables` | name, seats |
-| `dishes` | name, course, kind (option or special), allergens, diets it suits, photo |
-| `ingredients` | name, allergens, unit, perPortion, onHand (for the prep and buy lists) |
-| `changes` | guest, what, requestedAt, status (late changes) |
-| `users` | name, role (planner, guest, caterer, captain) |
+| Collection       | Fields                                                                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `event` (global) | name, date, venue, welcome, rsvpBy, finalCountBy, status                                                                                           |
+| `guests`         | name, email, user, plusOneOf, rsvp, table, seat, choices (per course), requirements (allergens, diets), note, consent, checkedIn, served (courses) |
+| `tables`         | name, seats                                                                                                                                        |
+| `dishes`         | name, course, kind (option or special), allergens, diets it suits, photo                                                                           |
+| `ingredients`    | name, allergens, unit, perPortion, onHand (for the prep and buy lists)                                                                             |
+| `changes`        | guest, what, requestedAt, status (late changes)                                                                                                    |
+| `users`          | name, role (planner, guest, caterer, captain)                                                                                                      |
 
 Rules (computed, not typed by anyone):
 
@@ -76,6 +76,7 @@ Rules (computed, not typed by anyone):
 ## Pages
 
 **Guest** (sidebar: Invitation, My meal, Event)
+
 - **Invitation**: event card with photo, date, venue, the planner's welcome. RSVP buttons. Plus-one
   name if allowed.
 - **My meal**: for each course, the options marked for them ("suits you", "contains milk"). Dietary
@@ -83,6 +84,7 @@ Rules (computed, not typed by anyone):
 - **On the night**: table and seat, and their meal per course.
 
 **Planner** (sidebar: Overview, Guests, Seating, Menu, Catering report, Event settings)
+
 - **Overview**: RSVP funnel (invited → replied → attending), countdown to the final count, who
   hasn't replied, unseated guests, and a Lock final count action.
 - **Guests**: the guest list table with RSVP, meal, requirements and table. Actions: invite, remind,
@@ -92,6 +94,7 @@ Rules (computed, not typed by anyone):
 - **Catering report**: what the caterer receives, as a preview, plus a "send to caterer" action.
 
 **Caterer** (sidebar: Counts, Special meals, Menu & allergens, Prep & buy, Late changes)
+
 - **Counts**: per course and option, with a chart.
 - **Special meals**: the list by table and seat, with guest requirements and the assigned dish.
 - **Menu & allergens**: dishes and ingredients, with an allergen matrix (dish × allergen).
@@ -99,6 +102,7 @@ Rules (computed, not typed by anyone):
 - **Late changes**: accept or refuse.
 
 **Floor captain** (sidebar: Check-in, Tables)
+
 - **Check-in**: a searchable guest list with a Check in action and arrival progress.
 - **Tables**: per table, each seat's meal for the current course, with special meal and allergy markers,
   and a Served action.

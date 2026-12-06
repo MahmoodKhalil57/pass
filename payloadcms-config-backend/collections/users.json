@@ -10,21 +10,20 @@
         "$t": "collections_users_plural"
       }
     },
-    "auth": true,
     "admin": {
       "useAsTitle": "name",
-      "defaultColumns": ["name", "role"],
+      "defaultColumns": ["name", "role", "email"],
       "group": {
-        "$t": "config_group_service"
-      },
-      "hidden": true
+        "$t": "config_group_event"
+      }
     },
     "access": {
       "read": "#backend.access.usersRead",
-      "create": "#lib.collections.manager",
-      "update": "#backend.access.selfOrManager",
-      "delete": "#lib.collections.manager"
+      "create": "#lib.collections.planner",
+      "update": "#backend.access.selfOrPlanner",
+      "delete": "#lib.collections.planner"
     },
+    "auth": true,
     "fields": [
       {
         "name": "name",
@@ -51,27 +50,27 @@
         "required": true,
         "options": [
           {
+            "value": "planner",
+            "label": {
+              "$t": "option_role_planner"
+            }
+          },
+          {
             "value": "guest",
             "label": {
               "$t": "option_role_guest"
             }
           },
           {
-            "value": "waiter",
+            "value": "caterer",
             "label": {
-              "$t": "option_role_waiter"
+              "$t": "option_role_caterer"
             }
           },
           {
-            "value": "kitchen",
+            "value": "captain",
             "label": {
-              "$t": "option_role_kitchen"
-            }
-          },
-          {
-            "value": "manager",
-            "label": {
-              "$t": "option_role_manager"
+              "$t": "option_role_captain"
             }
           }
         ],

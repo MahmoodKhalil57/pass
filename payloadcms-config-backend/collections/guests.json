@@ -1,0 +1,451 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "Guests": {
+    "slug": "guests",
+    "labels": {
+      "singular": {
+        "$t": "collections_guests_singular"
+      },
+      "plural": {
+        "$t": "collections_guests_plural"
+      }
+    },
+    "admin": {
+      "useAsTitle": "name",
+      "defaultColumns": ["name", "rsvp", "table", "seat"],
+      "group": {
+        "$t": "config_group_planning"
+      }
+    },
+    "access": {
+      "read": "#backend.access.guestsRead",
+      "create": "#lib.collections.planner",
+      "update": "#lib.collections.planner",
+      "delete": "#lib.collections.planner"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.facts.guestFacts", "#backend.machines.rsvpMove", "#backend.machines.arrivalMove"]
+    },
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "label": {
+          "$t": "collections_guests_name_label"
+        },
+        "required": true,
+        "admin": {
+          "description": {
+            "$t": "collections_guests_name_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_name_placeholder"
+          }
+        }
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "label": {
+          "$t": "collections_guests_email_label"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_guests_email_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_email_placeholder"
+          }
+        }
+      },
+      {
+        "name": "user",
+        "type": "relationship",
+        "label": {
+          "$t": "collections_guests_user_label"
+        },
+        "relationTo": "users",
+        "admin": {
+          "description": {
+            "$t": "collections_guests_user_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_user_placeholder"
+          }
+        }
+      },
+      {
+        "name": "rsvp",
+        "type": "select",
+        "label": {
+          "$t": "collections_guests_rsvp_label"
+        },
+        "required": true,
+        "defaultValue": "No reply",
+        "options": [
+          {
+            "value": "No reply",
+            "label": {
+              "$t": "option_rsvp_no_reply"
+            }
+          },
+          {
+            "value": "Attending",
+            "label": {
+              "$t": "option_rsvp_attending"
+            }
+          },
+          {
+            "value": "Declined",
+            "label": {
+              "$t": "option_rsvp_declined"
+            }
+          }
+        ],
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_guests_rsvp_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_rsvp_placeholder"
+          }
+        }
+      },
+      {
+        "name": "table",
+        "type": "relationship",
+        "label": {
+          "$t": "collections_guests_table_label"
+        },
+        "relationTo": "tables",
+        "admin": {
+          "description": {
+            "$t": "collections_guests_table_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_table_placeholder"
+          }
+        }
+      },
+      {
+        "name": "seat",
+        "type": "number",
+        "label": {
+          "$t": "collections_guests_seat_label"
+        },
+        "min": 1,
+        "admin": {
+          "description": {
+            "$t": "collections_guests_seat_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_seat_placeholder"
+          }
+        }
+      },
+      {
+        "name": "starter",
+        "type": "relationship",
+        "label": {
+          "$t": "collections_guests_starter_label"
+        },
+        "relationTo": "dishes",
+        "admin": {
+          "description": {
+            "$t": "collections_guests_starter_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_starter_placeholder"
+          }
+        }
+      },
+      {
+        "name": "main",
+        "type": "relationship",
+        "label": {
+          "$t": "collections_guests_main_label"
+        },
+        "relationTo": "dishes",
+        "admin": {
+          "description": {
+            "$t": "collections_guests_main_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_main_placeholder"
+          }
+        }
+      },
+      {
+        "name": "dessert",
+        "type": "relationship",
+        "label": {
+          "$t": "collections_guests_dessert_label"
+        },
+        "relationTo": "dishes",
+        "admin": {
+          "description": {
+            "$t": "collections_guests_dessert_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_dessert_placeholder"
+          }
+        }
+      },
+      {
+        "name": "allergens",
+        "type": "select",
+        "label": {
+          "$t": "collections_guests_allergens_label"
+        },
+        "hasMany": true,
+        "options": [
+          {
+            "value": "gluten",
+            "label": {
+              "$t": "option_allergen_gluten"
+            }
+          },
+          {
+            "value": "crustaceans",
+            "label": {
+              "$t": "option_allergen_crustaceans"
+            }
+          },
+          {
+            "value": "eggs",
+            "label": {
+              "$t": "option_allergen_eggs"
+            }
+          },
+          {
+            "value": "fish",
+            "label": {
+              "$t": "option_allergen_fish"
+            }
+          },
+          {
+            "value": "peanuts",
+            "label": {
+              "$t": "option_allergen_peanuts"
+            }
+          },
+          {
+            "value": "soy",
+            "label": {
+              "$t": "option_allergen_soy"
+            }
+          },
+          {
+            "value": "milk",
+            "label": {
+              "$t": "option_allergen_milk"
+            }
+          },
+          {
+            "value": "tree-nuts",
+            "label": {
+              "$t": "option_allergen_tree_nuts"
+            }
+          },
+          {
+            "value": "celery",
+            "label": {
+              "$t": "option_allergen_celery"
+            }
+          },
+          {
+            "value": "mustard",
+            "label": {
+              "$t": "option_allergen_mustard"
+            }
+          },
+          {
+            "value": "sesame",
+            "label": {
+              "$t": "option_allergen_sesame"
+            }
+          },
+          {
+            "value": "sulphites",
+            "label": {
+              "$t": "option_allergen_sulphites"
+            }
+          },
+          {
+            "value": "lupin",
+            "label": {
+              "$t": "option_allergen_lupin"
+            }
+          },
+          {
+            "value": "molluscs",
+            "label": {
+              "$t": "option_allergen_molluscs"
+            }
+          }
+        ],
+        "admin": {
+          "description": {
+            "$t": "collections_guests_allergens_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_allergens_placeholder"
+          }
+        }
+      },
+      {
+        "name": "diets",
+        "type": "select",
+        "label": {
+          "$t": "collections_guests_diets_label"
+        },
+        "hasMany": true,
+        "options": [
+          {
+            "value": "vegetarian",
+            "label": {
+              "$t": "option_diet_vegetarian"
+            }
+          },
+          {
+            "value": "vegan",
+            "label": {
+              "$t": "option_diet_vegan"
+            }
+          },
+          {
+            "value": "halal",
+            "label": {
+              "$t": "option_diet_halal"
+            }
+          },
+          {
+            "value": "kosher",
+            "label": {
+              "$t": "option_diet_kosher"
+            }
+          }
+        ],
+        "admin": {
+          "description": {
+            "$t": "collections_guests_diets_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_diets_placeholder"
+          }
+        }
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "label": {
+          "$t": "collections_guests_note_label"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_guests_note_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_note_placeholder"
+          }
+        }
+      },
+      {
+        "name": "consent",
+        "type": "checkbox",
+        "label": {
+          "$t": "collections_guests_consent_label"
+        },
+        "defaultValue": false,
+        "admin": {
+          "description": {
+            "$t": "collections_guests_consent_description"
+          }
+        }
+      },
+      {
+        "name": "arrival",
+        "type": "select",
+        "label": {
+          "$t": "collections_guests_arrival_label"
+        },
+        "required": true,
+        "defaultValue": "Expected",
+        "options": [
+          {
+            "value": "Expected",
+            "label": {
+              "$t": "option_arrival_expected"
+            }
+          },
+          {
+            "value": "Checked in",
+            "label": {
+              "$t": "option_arrival_checked_in"
+            }
+          }
+        ],
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_guests_arrival_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_arrival_placeholder"
+          }
+        }
+      },
+      {
+        "name": "served",
+        "type": "select",
+        "label": {
+          "$t": "collections_guests_served_label"
+        },
+        "hasMany": true,
+        "options": [
+          {
+            "value": "Starter",
+            "label": {
+              "$t": "option_course_starter"
+            }
+          },
+          {
+            "value": "Main",
+            "label": {
+              "$t": "option_course_main"
+            }
+          },
+          {
+            "value": "Dessert",
+            "label": {
+              "$t": "option_course_dessert"
+            }
+          }
+        ],
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_guests_served_description"
+          },
+          "placeholder": {
+            "$t": "collections_guests_served_placeholder"
+          }
+        }
+      },
+      {
+        "name": "remindedAt",
+        "type": "date",
+        "label": {
+          "$t": "collections_guests_remindedAt_label"
+        },
+        "admin": {
+          "readOnly": true,
+          "description": {
+            "$t": "collections_guests_remindedAt_description"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,201 +1,263 @@
 [
   {
-    "id": "friday",
+    "id": "guest",
     "title": {
-      "en": "Friday, 19:40",
-      "ar": "الجمعة، 19:40"
+      "en": "Reply in a minute",
+      "ar": "رُدّ في دقيقة"
     },
     "summary": {
-      "en": "One sea bass and one nut allergy, from the guest's phone to the plate.",
-      "ar": "طبق قاروص واحد وحساسية مكسرات واحدة، من هاتف الضيف إلى الطبق."
+      "en": "A guest replies, says once what they can't eat, and chooses from what suits them.",
+      "ar": "يرد الضيف، ويخبرنا مرة واحدة بما لا يستطيع تناوله، ثم يختار مما يناسبه."
     },
     "steps": [
       {
-        "as": "guest7",
-        "go": "/pass",
-        "target": {
-          "text": {
-            "en": "My pass",
-            "ar": "بطاقتي"
-          }
-        },
-        "title": {
-          "en": "The guest is part of the system",
-          "ar": "الضيف جزء من النظام"
-        },
-        "body": {
-          "en": "This guest wrote, in Japanese, that they can't eat nuts. The reader suggests tree nuts, but it can't decide. This demo uses a word list, not live AI.",
-          "ar": "كتب هذا الضيف باليابانية أنه لا يأكل المكسرات. يقترح القارئ المكسرات لكنه لا يقرر. يستخدم هذا العرض قائمة كلمات، وليس ذكاءً اصطناعيًا مباشرًا."
-        }
-      },
-      {
-        "go": "/menu",
-        "click": {
-          "en": "Yes, share it with the kitchen",
-          "ar": "نعم، شاركها مع المطبخ"
-        },
-        "target": {
-          "text": {
-            "en": "My menu",
-            "ar": "قائمتي"
-          }
-        },
-        "title": {
-          "en": "The menu rewrites itself",
-          "ar": "القائمة تعيد كتابة نفسها"
-        },
-        "body": {
-          "en": "Only the guest can confirm a pass. Now every dish says whether it conflicts, can be changed, or has no listed conflict.",
-          "ar": "الضيف وحده يؤكد بطاقته. الآن يوضح كل طبق إن كان متعارضًا أو قابلًا للتعديل أو بلا تعارض مُدرج."
-        }
-      },
-      {
-        "as": "lina",
+        "as": "kenji",
         "go": "/",
         "target": {
           "text": {
-            "en": "Table 7",
-            "ar": "Table 7"
+            "en": "Your invitation",
+            "ar": "دعوتك"
           }
         },
         "title": {
-          "en": "The pass travels with the dish",
-          "ar": "البطاقة تسافر مع الطبق"
+          "en": "One invitation, one dinner",
+          "ar": "دعوة واحدة، عشاء واحد"
         },
         "body": {
-          "en": "Lina doesn't retype the allergy. Seat 2's sea bass already swaps almond butter for lemon oil.",
-          "ar": "لا تعيد لينا كتابة الحساسية. طبق القاروص للمقعد 2 يستبدل زبدة اللوز بزيت الليمون."
+          "en": "Kenji is invited to the Harbour Foundation Gala Dinner. The date, the venue and the host's welcome are all here.",
+          "ar": "كينجي مدعو إلى عشاء حفل مؤسسة الميناء. التاريخ والمكان وترحيب المضيف كلها هنا."
         }
       },
       {
-        "click": {
-          "en": "Fire starters and mains",
-          "ar": "إرسال المقبلات والأطباق الرئيسية"
+        "target": {
+          "text": {
+            "en": "Your reply",
+            "ar": "ردك"
+          }
         },
         "title": {
-          "en": "Sent to the kitchen",
-          "ar": "أُرسل إلى المطبخ"
+          "en": "The RSVP",
+          "ar": "الرد على الدعوة"
         },
         "body": {
-          "en": "The server checked each dish against its guest's pass. Dessert stays held.",
-          "ar": "فحص الخادم كل طبق مقابل بطاقة ضيفه. تبقى الحلوى مؤجلة."
+          "en": "Kenji has said he is coming. He can change his reply until the final count is locked. After that, a change goes to the caterer.",
+          "ar": "أكد كينجي حضوره. يمكنه تغيير رده حتى يُقفل العدد النهائي. بعد ذلك يذهب أي تغيير إلى متعهد الطعام."
         }
       },
+      {
+        "go": "/meal",
+        "target": {
+          "text": {
+            "en": "What you can't eat",
+            "ar": "ما لا تستطيع تناوله"
+          }
+        },
+        "title": {
+          "en": "Asked once, with consent",
+          "ar": "سؤال واحد، بموافقته"
+        },
+        "body": {
+          "en": "Kenji picked \"tree nuts\" from the list of 14 allergens and agreed that the caterer can see it. The host and caterer never have to read free text to find it.",
+          "ar": "اختار كينجي \"المكسرات\" من قائمة مسببات الحساسية الأربعة عشر، ووافق على أن يراها متعهد الطعام. لا يحتاج المضيف ولا المتعهد إلى قراءة نص حر للعثور عليها."
+        }
+      },
+      {
+        "target": {
+          "text": {
+            "en": "The menu",
+            "ar": "القائمة"
+          }
+        },
+        "title": {
+          "en": "The menu marks itself",
+          "ar": "القائمة تُعلّم نفسها"
+        },
+        "body": {
+          "en": "Every option says whether it suits Kenji. The almond cake contains tree nuts, so he can't choose it. When no option suits a guest, they get the special meal for that course.",
+          "ar": "كل خيار يوضح إن كان يناسب كينجي. كعكة اللوز تحتوي على مكسرات، فلا يمكنه اختيارها. وعندما لا يناسب أي خيار ضيفًا، يحصل على الوجبة الخاصة لذلك الطبق."
+        }
+      }
+    ]
+  },
+  {
+    "id": "planner",
+    "title": {
+      "en": "Get to a final count",
+      "ar": "الوصول إلى العدد النهائي"
+    },
+    "summary": {
+      "en": "The planner gets everyone replied, seated and counted before the caterer's deadline.",
+      "ar": "يتأكد المنظم من أن الجميع ردّوا وجلسوا وعُدّوا قبل موعد متعهد الطعام."
+    },
+    "steps": [
+      {
+        "as": "nadia",
+        "go": "/",
+        "target": {
+          "text": {
+            "en": "Where things stand",
+            "ar": "أين وصلت الأمور"
+          }
+        },
+        "title": {
+          "en": "Where things stand",
+          "ar": "أين وصلت الأمور"
+        },
+        "body": {
+          "en": "31 of 40 guests are coming. The RSVP deadline has passed, and five guests never replied.",
+          "ar": "31 من أصل 40 ضيفًا سيحضرون. انتهى موعد الرد، وخمسة ضيوف لم يردّوا أبدًا."
+        }
+      },
+      {
+        "target": {
+          "text": {
+            "en": "Key dates",
+            "ar": "مواعيد مهمة"
+          }
+        },
+        "title": {
+          "en": "The deadline that matters",
+          "ar": "الموعد المهم"
+        },
+        "body": {
+          "en": "The caterer needs the final count by Monday at noon. After that, they cook to those numbers.",
+          "ar": "يحتاج متعهد الطعام إلى العدد النهائي قبل ظهر الإثنين. بعد ذلك يطبخ وفق هذه الأرقام."
+        }
+      },
+      {
+        "target": {
+          "text": {
+            "en": "To do",
+            "ar": "للقيام به"
+          }
+        },
+        "title": {
+          "en": "What stops the lock",
+          "ar": "ما يمنع الإقفال"
+        },
+        "body": {
+          "en": "The final count can't be locked while an attending guest has no seat. Kenji has no seat yet, so Nadia must seat him first.",
+          "ar": "لا يمكن إقفال العدد النهائي وهناك ضيف حاضر بلا مقعد. ليس لكينجي مقعد بعد، لذا يجب على نادية أن تجلسه أولًا."
+        }
+      },
+      {
+        "go": "/guests",
+        "target": {
+          "text": {
+            "en": "Guests",
+            "ar": "الضيوف"
+          }
+        },
+        "title": {
+          "en": "The guest list",
+          "ar": "قائمة الضيوف"
+        },
+        "body": {
+          "en": "Every guest's reply, seat, requirements and meal, in one table. Open a row to edit a guest.",
+          "ar": "رد كل ضيف ومقعده ومتطلباته ووجبته في جدول واحد. افتح صفًا لتعديل ضيف."
+        }
+      },
+      {
+        "go": "/seating",
+        "target": {
+          "text": {
+            "en": "Table 4",
+            "ar": "طاولة 4"
+          }
+        },
+        "title": {
+          "en": "Special meals on the plan",
+          "ar": "الوجبات الخاصة على الخطة"
+        },
+        "body": {
+          "en": "Sofia is vegan and no option suits her, so her starter and main are special meals. The plan marks them at her seat.",
+          "ar": "صوفيا نباتية صرفة ولا يناسبها أي خيار، لذا فإن مقبلاتها وطبقها الرئيسي وجبات خاصة. تُعلّمها الخطة عند مقعدها."
+        }
+      },
+      {
+        "go": "/report",
+        "target": {
+          "text": {
+            "en": "Counts",
+            "ar": "الأعداد"
+          }
+        },
+        "title": {
+          "en": "What the caterer receives",
+          "ar": "ما يتلقاه متعهد الطعام"
+        },
+        "body": {
+          "en": "Plates per dish, special meals, and every guest with requirements by table and seat. This is the banquet event order.",
+          "ar": "الأطباق لكل صنف، والوجبات الخاصة، وكل ضيف لديه متطلبات حسب الطاولة والمقعد. هذا هو أمر الحفل."
+        }
+      }
+    ]
+  },
+  {
+    "id": "caterer",
+    "title": {
+      "en": "Cook the right numbers",
+      "ar": "اطبخ الأرقام الصحيحة"
+    },
+    "summary": {
+      "en": "The caterer cooks exact counts, plans every special meal and buys only what is missing.",
+      "ar": "يطبخ متعهد الطعام أعدادًا دقيقة، ويخطط لكل وجبة خاصة، ولا يشتري إلا ما ينقص."
+    },
+    "steps": [
       {
         "as": "marco",
         "go": "/",
         "target": {
           "text": {
-            "en": "Table 7",
-            "ar": "Table 7"
+            "en": "The numbers",
+            "ar": "الأرقام"
           }
         },
         "title": {
-          "en": "Same order, a different screen",
-          "ar": "الطلب نفسه، شاشة مختلفة"
+          "en": "The counts",
+          "ar": "الأعداد"
         },
         "body": {
-          "en": "The kitchen sees tickets, the swap and the allergy. No prices, and none of the guest's own words.",
-          "ar": "يرى المطبخ الطلبات والبديل والحساسية. بلا أسعار وبلا كلمات الضيف."
+          "en": "Plates per dish come from the guests' choices. Guests with no choice yet show as open, so nothing is guessed.",
+          "ar": "الأطباق لكل صنف تأتي من اختيارات الضيوف. الضيوف الذين لم يختاروا بعد يظهرون كمفتوحين، فلا شيء يُخمَّن."
         }
       },
       {
-        "click": {
-          "en": "Start sea bass",
-          "ar": "بدء قاروص"
-        },
+        "go": "/dietary",
         "target": {
           "text": {
-            "en": "Table 7",
-            "ar": "Table 7"
+            "en": "Guests with requirements",
+            "ar": "ضيوف لديهم متطلبات"
           }
         },
         "title": {
-          "en": "Marco is the cook",
-          "ar": "ماركو هو الطاهي"
+          "en": "Every requirement, by seat",
+          "ar": "كل متطلب حسب المقعد"
         },
         "body": {
-          "en": "The dish now carries Marco's name.",
-          "ar": "يحمل الطبق الآن اسم ماركو."
+          "en": "Each guest's requirements, their seat and what they eat for each course. Marco sees them only because each guest agreed.",
+          "ar": "متطلبات كل ضيف ومقعده وما يتناوله في كل طبق. يراها ماركو فقط لأن كل ضيف وافق."
         }
       },
       {
-        "click": {
-          "en": "Plate sea bass",
-          "ar": "تجهيز قاروص"
-        },
+        "go": "/matrix",
         "target": {
           "text": {
-            "en": "Table 7",
-            "ar": "Table 7"
+            "en": "Dishes",
+            "ar": "الأطباق"
           }
         },
         "title": {
-          "en": "The kitchen can't skip the check",
-          "ar": "لا يمكن للمطبخ تخطي الفحص"
+          "en": "The allergen matrix",
+          "ar": "مصفوفة مسببات الحساسية"
         },
         "body": {
-          "en": "Refused. Marco cooked it, so someone else has to check it. The dish stays on Cooking.",
-          "ar": "مرفوض. طهاه ماركو، فيجب أن يفحصه شخص آخر. يبقى الطبق قيد الطهي."
+          "en": "Every dish against the allergens on this menu, worked out from its ingredients. This is what \"suits you\" is built on.",
+          "ar": "كل طبق مقابل مسببات الحساسية في هذه القائمة، محسوبة من مكوناته. عليها تُبنى عبارة \"يناسبك\"."
         }
       },
       {
-        "as": "yuki",
-        "go": "/",
-        "click": {
-          "en": "I checked sea bass",
-          "ar": "فحصت قاروص"
-        },
-        "target": {
-          "text": {
-            "en": "Table 7",
-            "ar": "Table 7"
-          }
-        },
-        "title": {
-          "en": "A second person, on record",
-          "ar": "شخص ثانٍ، مسجّل"
-        },
-        "body": {
-          "en": "Yuki's name, the time and the version of the pass are saved on the dish.",
-          "ar": "يُحفظ اسم يوكي والوقت وإصدار البطاقة على الطبق."
-        }
-      },
-      {
-        "click": {
-          "en": "Plate sea bass",
-          "ar": "تجهيز قاروص"
-        },
-        "title": {
-          "en": "Plated",
-          "ar": "تم التجهيز"
-        },
-        "body": {
-          "en": "The same button that refused Marco now works, because the rule is met.",
-          "ar": "الزر نفسه الذي رفض ماركو يعمل الآن لأن القاعدة تحققت."
-        }
-      },
-      {
-        "as": "guest7",
-        "go": "/pass",
-        "target": {
-          "text": {
-            "en": "My dish",
-            "ar": "طبقي"
-          }
-        },
-        "title": {
-          "en": "The plate brings its proof",
-          "ar": "الطبق يحمل إثباته"
-        },
-        "body": {
-          "en": "In Japanese: what changed, who cooked it, who checked it and when.",
-          "ar": "باليابانية: ما تغيّر، ومن طهاه، ومن فحصه ومتى."
-        }
-      },
-      {
-        "as": "marco",
-        "go": "/kitchen/prep",
+        "go": "/prep",
         "target": {
           "text": {
             "en": "What to buy",
@@ -203,30 +265,319 @@
           }
         },
         "title": {
-          "en": "The kitchen plans the rest of the night",
-          "ar": "المطبخ يخطط لبقية الليلة"
+          "en": "Prep and buy",
+          "ar": "التحضير والشراء"
         },
         "body": {
-          "en": "Plates served, plates in play and plates still expected for the guests to come, turned into what to buy from what is on hand.",
-          "ar": "الأطباق المقدَّمة، والأطباق قيد العمل، والأطباق المتوقعة للضيوف القادمين، تتحول إلى ما يجب شراؤه مقارنةً بالمتوفر."
+          "en": "Plates times recipe, against stock. Marco buys only what is missing.",
+          "ar": "الأطباق مضروبة في الوصفة، مقابل المخزون. يشتري ماركو ما ينقص فقط."
+        }
+      },
+      {
+        "go": "/changes",
+        "target": {
+          "text": {
+            "en": "Changes",
+            "ar": "التغييرات"
+          }
+        },
+        "title": {
+          "en": "Late changes",
+          "ar": "التغييرات المتأخرة"
+        },
+        "body": {
+          "en": "After the final count is locked, a guest's change lands here. Marco accepts or refuses it, so the count never changes without him.",
+          "ar": "بعد إقفال العدد النهائي، يصل تغيير الضيف إلى هنا. يقبله ماركو أو يرفضه، فلا يتغير العدد أبدًا دون علمه."
+        }
+      }
+    ]
+  },
+  {
+    "id": "captain",
+    "title": {
+      "en": "The right plate to the right seat",
+      "ar": "الطبق الصحيح للمقعد الصحيح"
+    },
+    "summary": {
+      "en": "On the night, the floor captain checks guests in and serves each plate to its seat.",
+      "ar": "في ليلة الحفل، يسجل رئيس الصالة وصول الضيوف ويقدّم كل طبق إلى مقعده."
+    },
+    "steps": [
+      {
+        "as": "lina",
+        "go": "/",
+        "target": {
+          "text": {
+            "en": "Arrivals",
+            "ar": "الوصول"
+          }
+        },
+        "title": {
+          "en": "Arrivals",
+          "ar": "الوصول"
+        },
+        "body": {
+          "en": "How many guests are in, and how many special meals are coming out tonight.",
+          "ar": "كم ضيفًا وصل، وكم وجبة خاصة ستخرج الليلة."
+        }
+      },
+      {
+        "target": {
+          "text": {
+            "en": "Table 1",
+            "ar": "طاولة 1"
+          }
+        },
+        "title": {
+          "en": "Check-in",
+          "ar": "تسجيل الوصول"
+        },
+        "body": {
+          "en": "One card per table, seat by seat. When the planner opens the doors, each guest gets a Check in button, with their requirements on the same line.",
+          "ar": "بطاقة لكل طاولة، مقعدًا بمقعد. عندما يفتح المنظم الأبواب، يظهر لكل ضيف زر تسجيل الوصول، ومتطلباته على السطر نفسه."
+        }
+      },
+      {
+        "go": "/service",
+        "target": {
+          "text": {
+            "en": "Table 4",
+            "ar": "طاولة 4"
+          }
+        },
+        "title": {
+          "en": "Every seat's next course",
+          "ar": "الطبق التالي لكل مقعد"
+        },
+        "body": {
+          "en": "Each seat shows what comes next. Sofia's special meal is marked in red, with her requirements, so the right plate reaches the right seat.",
+          "ar": "يعرض كل مقعد ما يأتي بعده. وجبة صوفيا الخاصة معلّمة بالأحمر مع متطلباتها، ليصل الطبق الصحيح إلى المقعد الصحيح."
+        }
+      }
+    ]
+  },
+  {
+    "id": "one-nut-allergy",
+    "title": {
+      "en": "One nut allergy",
+      "ar": "حساسية مكسرات واحدة"
+    },
+    "summary": {
+      "en": "Kenji's nut allergy, from his reply to the plate at his seat. This tour changes the demo data.",
+      "ar": "حساسية كينجي من المكسرات، من رده إلى الطبق عند مقعده. هذه الجولة تغيّر بيانات العرض."
+    },
+    "steps": [
+      {
+        "as": "kenji",
+        "go": "/meal",
+        "click": {
+          "en": "Choose Grilled octopus, potato",
+          "ar": "اختر أخطبوط مشوي مع البطاطس"
+        },
+        "target": {
+          "text": {
+            "en": "The menu",
+            "ar": "القائمة"
+          }
+        },
+        "title": {
+          "en": "A starter without nuts",
+          "ar": "مقبلات بلا مكسرات"
+        },
+        "body": {
+          "en": "Kenji can't eat tree nuts, so the octopus is the starter that suits him. He chooses it.",
+          "ar": "لا يستطيع كينجي تناول المكسرات، لذا فالأخطبوط هو المقبلات التي تناسبه. يختاره."
+        }
+      },
+      {
+        "click": {
+          "en": "Choose Ribeye, roast potato",
+          "ar": "اختر ريب آي مع بطاطس محمصة"
+        },
+        "title": {
+          "en": "A main",
+          "ar": "طبق رئيسي"
+        },
+        "body": {
+          "en": "The sea bass has almond butter, so Kenji can't choose it. He chooses the ribeye.",
+          "ar": "القاروص فيه زبدة اللوز، فلا يستطيع كينجي اختياره. يختار الريب آي."
+        }
+      },
+      {
+        "click": {
+          "en": "Choose Lemon sorbet",
+          "ar": "اختر سوربيه الليمون"
+        },
+        "target": {
+          "text": {
+            "en": "The menu",
+            "ar": "القائمة"
+          }
+        },
+        "title": {
+          "en": "Kenji's meal is planned",
+          "ar": "وجبة كينجي مخططة"
+        },
+        "body": {
+          "en": "The almond cake is marked \"not for you\", so Kenji chooses the sorbet. The caterer's counts already include his three plates.",
+          "ar": "كعكة اللوز معلّمة \"ليست لك\"، فيختار كينجي السوربيه. أعداد متعهد الطعام تشمل أطباقه الثلاثة الآن."
         }
       },
       {
         "as": "nadia",
-        "go": "/passes",
+        "go": "/",
+        "click": {
+          "en": "Seat Kenji Sato",
+          "ar": "أجلِس Kenji Sato"
+        },
         "target": {
           "text": {
-            "en": "All passes",
-            "ar": "كل البطاقات"
+            "en": "To do",
+            "ar": "للقيام به"
           }
         },
         "title": {
-          "en": "The admin runs the event",
-          "ar": "المسؤول يدير الفعالية"
+          "en": "Everyone has a seat",
+          "ar": "لكل ضيف مقعد"
         },
         "body": {
-          "en": "Nadia issues passes, starts them over or closes them, manages people, and writes the event details every guest sees on their pass.",
-          "ar": "تصدر نادية البطاقات، وتعيدها من البداية أو تغلقها، وتدير الأشخاص، وتكتب تفاصيل الفعالية التي يراها كل ضيف على بطاقته."
+          "en": "One click gives Kenji the first free seat, Table 7, seat 1. Nothing blocks the final count any more.",
+          "ar": "نقرة واحدة تمنح كينجي أول مقعد فارغ: طاولة 7، المقعد 1. لم يعد شيء يمنع العدد النهائي."
+        }
+      },
+      {
+        "click": {
+          "en": "Lock the final count",
+          "ar": "أقفل العدد النهائي"
+        },
+        "title": {
+          "en": "Are the numbers final?",
+          "ar": "هل الأرقام نهائية؟"
+        },
+        "body": {
+          "en": "Locking sends the numbers to the caterer. After this, a guest's change needs the caterer's yes.",
+          "ar": "الإقفال يرسل الأرقام إلى متعهد الطعام. بعد ذلك يحتاج أي تغيير من الضيف إلى موافقة المتعهد."
+        }
+      },
+      {
+        "click": {
+          "en": "Lock the final count",
+          "ar": "أقفل العدد النهائي"
+        },
+        "target": {
+          "text": {
+            "en": "Where things stand",
+            "ar": "أين وصلت الأمور"
+          }
+        },
+        "title": {
+          "en": "Final count locked",
+          "ar": "أُقفل العدد النهائي"
+        },
+        "body": {
+          "en": "The caterer now cooks to these numbers.",
+          "ar": "يطبخ متعهد الطعام الآن وفق هذه الأرقام."
+        }
+      },
+      {
+        "as": "marco",
+        "go": "/dietary",
+        "target": {
+          "text": {
+            "en": "Guests with requirements",
+            "ar": "ضيوف لديهم متطلبات"
+          }
+        },
+        "title": {
+          "en": "Kenji reaches the kitchen",
+          "ar": "كينجي يصل إلى المطبخ"
+        },
+        "body": {
+          "en": "Kenji's tree nuts, his seat and his three dishes are on the caterer's list.",
+          "ar": "حساسية كينجي من المكسرات ومقعده وأطباقه الثلاثة على قائمة متعهد الطعام."
+        }
+      },
+      {
+        "as": "nadia",
+        "go": "/",
+        "click": {
+          "en": "Open the doors",
+          "ar": "افتح الأبواب"
+        },
+        "target": {
+          "text": {
+            "en": "Where things stand",
+            "ar": "أين وصلت الأمور"
+          }
+        },
+        "title": {
+          "en": "The night begins",
+          "ar": "تبدأ الليلة"
+        },
+        "body": {
+          "en": "With the doors open, the floor captain can check guests in.",
+          "ar": "مع فتح الأبواب، يستطيع رئيس الصالة تسجيل وصول الضيوف."
+        }
+      },
+      {
+        "as": "lina",
+        "go": "/",
+        "click": {
+          "en": "Check in Kenji Sato",
+          "ar": "سجّل وصول Kenji Sato"
+        },
+        "target": {
+          "text": {
+            "en": "Table 7",
+            "ar": "طاولة 7"
+          }
+        },
+        "title": {
+          "en": "Kenji arrives",
+          "ar": "كينجي يصل"
+        },
+        "body": {
+          "en": "Lina checks Kenji in at Table 7. His seat and his nut allergy are on the same line.",
+          "ar": "تسجل لينا وصول كينجي عند طاولة 7. مقعده وحساسيته من المكسرات على السطر نفسه."
+        }
+      },
+      {
+        "go": "/service",
+        "click": {
+          "en": "Serve starter to Kenji Sato",
+          "ar": "قدّم المقبلات إلى Kenji Sato"
+        },
+        "target": {
+          "text": {
+            "en": "Table 7",
+            "ar": "طاولة 7"
+          }
+        },
+        "title": {
+          "en": "Served to his seat",
+          "ar": "قُدّم إلى مقعده"
+        },
+        "body": {
+          "en": "The starter is served to Table 7, seat 1, with the allergy on screen. The main is next.",
+          "ar": "قُدّمت المقبلات إلى طاولة 7، المقعد 1، والحساسية ظاهرة على الشاشة. الطبق الرئيسي هو التالي."
+        }
+      },
+      {
+        "as": "kenji",
+        "go": "/meal",
+        "target": {
+          "text": {
+            "en": "The menu",
+            "ar": "القائمة"
+          }
+        },
+        "title": {
+          "en": "Kenji sees it too",
+          "ar": "كينجي يراه أيضًا"
+        },
+        "body": {
+          "en": "His starter shows as served. One allergy, asked once, followed to the plate.",
+          "ar": "تظهر مقبلاته على أنها قُدّمت. حساسية واحدة، سُئل عنها مرة واحدة، وتُتبّعت حتى الطبق."
         }
       }
     ]

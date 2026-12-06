@@ -1,13 +1,10 @@
 {
   "collections_tables_singular": "طاولة",
   "collections_tables_plural": "الطاولات",
-  "collections_tables_name_description": "اسم الطاولة لدى الفريق.",
-  "collections_tables_name_placeholder": "مثال: طاولة 7",
   "collections_tables_name_label": "الاسم",
-  "collections_tables_seats_description": "عدد الضيوف.",
-  "collections_tables_seats_placeholder": "مثال: 4",
+  "collections_tables_name_description": "ما يسمي به الضيوف والفريق هذه الطاولة.",
+  "collections_tables_name_placeholder": "مثلًا الطاولة 3",
   "collections_tables_seats_label": "المقاعد",
-  "collections_tables_status_description": "حالة الطاولة الليلة.",
-  "collections_tables_status_placeholder": "اختر حالة",
-  "collections_tables_status_label": "الحالة"
+  "collections_tables_seats_description": "كم ضيفًا تتسع.",
+  "collections_tables_seats_placeholder": "مثلًا 5"
 }

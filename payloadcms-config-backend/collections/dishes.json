@@ -12,16 +12,16 @@
     },
     "admin": {
       "useAsTitle": "name",
-      "defaultColumns": ["name", "course", "price", "available"],
+      "defaultColumns": ["name", "course", "kind", "diets"],
       "group": {
         "$t": "config_group_menu"
       }
     },
     "access": {
       "read": "#lib.collections.loggedIn",
-      "create": "#lib.collections.kitchen",
-      "update": "#lib.collections.kitchen",
-      "delete": "#lib.collections.manager"
+      "create": "#lib.collections.caterer",
+      "update": "#lib.collections.caterer",
+      "delete": "#lib.collections.caterer"
     },
     "fields": [
       {
@@ -78,55 +78,33 @@
         }
       },
       {
-        "name": "price",
-        "type": "number",
+        "name": "kind",
+        "type": "select",
         "label": {
-          "$t": "collections_dishes_price_label"
+          "$t": "collections_dishes_kind_label"
         },
-        "min": 0,
         "required": true,
-        "custom": {
-          "number": {
-            "unit": "money",
-            "currency": "EUR"
+        "defaultValue": "Option",
+        "options": [
+          {
+            "value": "Option",
+            "label": {
+              "$t": "option_kind_option"
+            }
+          },
+          {
+            "value": "Special",
+            "label": {
+              "$t": "option_kind_special"
+            }
           }
-        },
+        ],
         "admin": {
           "description": {
-            "$t": "collections_dishes_price_description"
+            "$t": "collections_dishes_kind_description"
           },
           "placeholder": {
-            "$t": "collections_dishes_price_placeholder"
-          }
-        }
-      },
-      {
-        "name": "minutes",
-        "type": "number",
-        "label": {
-          "$t": "collections_dishes_minutes_label"
-        },
-        "min": 1,
-        "required": true,
-        "admin": {
-          "description": {
-            "$t": "collections_dishes_minutes_description"
-          },
-          "placeholder": {
-            "$t": "collections_dishes_minutes_placeholder"
-          }
-        }
-      },
-      {
-        "name": "available",
-        "type": "checkbox",
-        "label": {
-          "$t": "collections_dishes_available_label"
-        },
-        "defaultValue": true,
-        "admin": {
-          "description": {
-            "$t": "collections_dishes_available_description"
+            "$t": "collections_dishes_kind_placeholder"
           }
         }
       },
@@ -149,50 +127,59 @@
         }
       },
       {
-        "name": "swaps",
-        "type": "array",
+        "name": "diets",
+        "type": "select",
         "label": {
-          "$t": "collections_dishes_swaps_label"
+          "$t": "collections_dishes_diets_label"
         },
-        "fields": [
+        "hasMany": true,
+        "options": [
           {
-            "name": "from",
-            "type": "relationship",
+            "value": "vegetarian",
             "label": {
-              "$t": "collections_dishes_from_label"
-            },
-            "relationTo": "ingredients",
-            "required": true,
-            "admin": {
-              "description": {
-                "$t": "collections_dishes_from_description"
-              },
-              "placeholder": {
-                "$t": "collections_dishes_from_placeholder"
-              }
+              "$t": "option_diet_vegetarian"
             }
           },
           {
-            "name": "to",
-            "type": "relationship",
+            "value": "vegan",
             "label": {
-              "$t": "collections_dishes_to_label"
-            },
-            "relationTo": "ingredients",
-            "required": true,
-            "admin": {
-              "description": {
-                "$t": "collections_dishes_to_description"
-              },
-              "placeholder": {
-                "$t": "collections_dishes_to_placeholder"
-              }
+              "$t": "option_diet_vegan"
+            }
+          },
+          {
+            "value": "halal",
+            "label": {
+              "$t": "option_diet_halal"
+            }
+          },
+          {
+            "value": "kosher",
+            "label": {
+              "$t": "option_diet_kosher"
             }
           }
         ],
         "admin": {
           "description": {
-            "$t": "collections_dishes_swaps_description"
+            "$t": "collections_dishes_diets_description"
+          },
+          "placeholder": {
+            "$t": "collections_dishes_diets_placeholder"
+          }
+        }
+      },
+      {
+        "name": "photo",
+        "type": "text",
+        "label": {
+          "$t": "collections_dishes_photo_label"
+        },
+        "admin": {
+          "description": {
+            "$t": "collections_dishes_photo_description"
+          },
+          "placeholder": {
+            "$t": "collections_dishes_photo_placeholder"
           }
         }
       }

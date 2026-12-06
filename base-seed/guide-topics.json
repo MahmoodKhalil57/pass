@@ -1,14 +1,26 @@
 [
   {
-    "id": "pass",
+    "id": "special-meals",
     "topic": {
-      "en": "How a pass works",
-      "ar": "كيف تعمل البطاقة"
+      "en": "How special meals work",
+      "ar": "كيف تعمل الوجبات الخاصة"
     },
-    "keywords": "pass, allergy, guest",
+    "keywords": "special meal, dietary, allergy, caterer",
     "text": {
-      "en": "The guest confirms what they can't eat. The kitchen can't fire a dish that conflicts, or plate one until someone other than the cook has checked it.",
-      "ar": "يؤكد الضيف ما لا يمكنه أكله. لا يمكن للمطبخ إرسال طبق متعارض، ولا تجهيزه قبل أن يفحصه شخص غير الطاهي."
+      "en": "A guest chooses from the menu options that suit their dietary requirements. When no option suits them, they get the special meal for that course, and the caterer sees it by table and seat.",
+      "ar": "يختار الضيف من خيارات القائمة التي تناسب متطلباته الغذائية. وعندما لا يناسبه أي خيار، يحصل على الوجبة الخاصة لتلك الفئة، ويراها متعهد الطعام حسب الطاولة والمقعد."
+    }
+  },
+  {
+    "id": "final-count",
+    "topic": {
+      "en": "The final count",
+      "ar": "العدد النهائي"
+    },
+    "keywords": "final count, lock, late change",
+    "text": {
+      "en": "The planner locks the final count once the reply-by date has passed and every attending guest is seated. After that, any change a guest makes becomes a late change the caterer accepts or refuses.",
+      "ar": "يقفل المنظِّم العدد النهائي بعد انقضاء موعد الرد وجلوس كل ضيف سيحضر. بعد ذلك، يصبح أي تغيير يجريه الضيف تغييرًا متأخرًا يقبله متعهد الطعام أو يرفضه."
     }
   }
 ]

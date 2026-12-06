@@ -1,0 +1,18 @@
+{
+  "collections_changes_singular": "Late change",
+  "collections_changes_plural": "Late changes",
+  "collections_changes_title_label": "Change",
+  "collections_changes_title_description": "What changed, and for whom.",
+  "collections_changes_title_placeholder": "e.g. Kenji Sato: main",
+  "collections_changes_guest_label": "Guest",
+  "collections_changes_guest_description": "Who it is for.",
+  "collections_changes_guest_placeholder": "Choose a guest",
+  "collections_changes_summary_label": "Details",
+  "collections_changes_summary_description": "What the guest changed.",
+  "collections_changes_summary_placeholder": "e.g. Now attending",
+  "collections_changes_requestedAt_label": "Requested",
+  "collections_changes_requestedAt_description": "When the guest made the change.",
+  "collections_changes_status_label": "Status",
+  "collections_changes_status_description": "The caterer's answer.",
+  "collections_changes_status_placeholder": "Choose a status"
+}

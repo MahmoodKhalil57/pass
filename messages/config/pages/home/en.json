@@ -1,13 +1,11 @@
 {
-  "pages_home_my_pass": "My pass",
-  "pages_home_my_dish": "My dish",
-  "pages_home_my_menu": "My menu",
-  "pages_home_ready": "Ready to serve",
-  "pages_home_ready_empty": "Nothing is ready yet",
-  "pages_home_floor_empty": "No open orders",
-  "pages_home_tickets_empty": "No tickets",
-  "pages_home_due": "Due next",
-  "pages_home_menu_86": "Menu tonight",
-  "pages_home_evening": "Your evening",
-  "pages_home_how": "What your pass does"
+  "pages_home_invitation": "Your invitation",
+  "pages_home_reply": "Your reply",
+  "pages_home_overview": "Where things stand",
+  "pages_home_dates": "Key dates",
+  "pages_home_todo": "To do",
+  "pages_home_counts": "The numbers",
+  "pages_home_plates": "Plates per dish",
+  "pages_home_count_table": "Counts",
+  "pages_home_arrivals": "Arrivals"
 }

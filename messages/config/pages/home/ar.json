@@ -1,13 +1,11 @@
 {
-  "pages_home_my_pass": "بطاقتي",
-  "pages_home_my_dish": "طبقي",
-  "pages_home_my_menu": "قائمتي",
-  "pages_home_ready": "جاهز للتقديم",
-  "pages_home_ready_empty": "لا شيء جاهز بعد",
-  "pages_home_floor_empty": "لا طلبات مفتوحة",
-  "pages_home_tickets_empty": "لا طلبات في المطبخ",
-  "pages_home_due": "التالي",
-  "pages_home_menu_86": "قائمة الليلة",
-  "pages_home_evening": "أمسيتك",
-  "pages_home_how": "ما تفعله بطاقتك"
+  "pages_home_invitation": "دعوتك",
+  "pages_home_reply": "ردك",
+  "pages_home_overview": "أين وصلت الأمور",
+  "pages_home_dates": "مواعيد مهمة",
+  "pages_home_todo": "للقيام به",
+  "pages_home_counts": "الأرقام",
+  "pages_home_plates": "الأطباق لكل صنف",
+  "pages_home_count_table": "الأعداد",
+  "pages_home_arrivals": "الوصول"
 }

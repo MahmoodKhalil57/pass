@@ -1,0 +1,208 @@
+{
+  "id": "03-caterer",
+  "initial": "start",
+  "description": "Cook the right numbers",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Cook the right numbers",
+      "description": "The caterer cooks exact counts, plans every special meal and buys only what is missing.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"The numbers\" and says \"The counts\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"The numbers\" and says \"The counts\"",
+            "docString": {
+              "content": "Plates per dish come from the guests' choices. Guests with no choice yet show as open, so nothing is guessed."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Dietary requirements\" page": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Dietary requirements\" page"
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Guests with requirements\" and says \"Every requirement, by seat\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Guests with requirements\" and says \"Every requirement, by seat\"",
+            "docString": {
+              "content": "Each guest's requirements, their seat and what they eat for each course. Marco sees them only because each guest agreed."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Allergen matrix\" page": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Allergen matrix\" page"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Dishes\" and says \"The allergen matrix\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Dishes\" and says \"The allergen matrix\"",
+            "docString": {
+              "content": "Every dish against the allergens on this menu, worked out from its ingredients. This is what \"suits you\" is built on."
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Prep & buy\" page": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Prep & buy\" page"
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"What to buy\" and says \"Prep and buy\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"What to buy\" and says \"Prep and buy\"",
+            "docString": {
+              "content": "Plates times recipe, against stock. Marco buys only what is missing."
+            }
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Late changes\" page": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Late changes\" page"
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Changes\" and says \"Late changes\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Changes\" and says \"Late changes\"",
+            "docString": {
+              "content": "After the final count is locked, a guest's change lands here. Marco accepts or refuses it, so the count never changes without him."
+            }
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Marco's kitchen": {
+          "target": "Marco's kitchen",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I sign in as \"Marco Bellini\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I sign in as \"Marco Bellini\""
+          }
+        }
+      }
+    },
+    "Marco's kitchen": {
+      "type": "final",
+      "meta": {
+        "label": "Marco's kitchen",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Marco's kitchen"
+        }
+      }
+    }
+  }
+}

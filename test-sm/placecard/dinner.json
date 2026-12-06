@@ -1,0 +1,1076 @@
+{
+  "id": "placecard/dinner",
+  "initial": "start",
+  "description": "One dinner, every plate right",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "One dinner, every plate right",
+      "description": "Guests reply once and say what they can't eat. The planner seats and locks the final count,\nthe caterer cooks the counted plates, and the captain serves each plate to its seat."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I choose the \"Almond cake\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I choose the \"Almond cake\""
+          }
+        },
+        "When I tell the caterer I can't eat \"tree-nuts\" without consent": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I tell the caterer I can't eat \"tree-nuts\" without consent"
+          }
+        },
+        "When I choose the \"Lemon sorbet\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I choose the \"Lemon sorbet\""
+          }
+        },
+        "When I lock the event": {
+          "target": "55",
+          "meta": {
+            "keyword": "When ",
+            "text": "I lock the event"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"This dish doesn't suit your requirements.\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"This dish doesn't suit your requirements.\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I choose the \"Lemon sorbet\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I choose the \"Lemon sorbet\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"You chose Lemon sorbet\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"You chose Lemon sorbet\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"Kenji Sato\" gets \"Lemon sorbet\" for the Dessert": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"Kenji Sato\" gets \"Lemon sorbet\" for the Dessert"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A guest is only offered what suits them": {
+          "target": "A guest is only offered what suits them",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Please agree that the caterer can see your requirements.\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Please agree that the caterer can see your requirements.\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Requirements need the guest's consent": {
+          "target": "Requirements need the guest's consent",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I tell the caterer I can't eat \"tree-nuts, gluten\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I tell the caterer I can't eat \"tree-nuts, gluten\""
+          }
+        },
+        "When I answer \"Declined\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I answer \"Declined\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Saved. A choice that no longer suits you was cleared; please choose again.\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Saved. A choice that no longer suits you was cleared; please choose again.\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"Omar Aziz\" gets \"no choice yet\" for the Main": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"Omar Aziz\" gets \"no choice yet\" for the Main"
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A new requirement clears a choice that no longer suits": {
+          "target": "A new requirement clears a choice that no longer suits",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"Sofia Moreau\" gets \"Quinoa and chickpea bowl\" for the Main": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"Sofia Moreau\" gets \"Quinoa and chickpea bowl\" for the Main"
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"Sofia Moreau\" gets \"Lemon sorbet\" for the Dessert": {
+          "target": "15",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"Sofia Moreau\" gets \"Lemon sorbet\" for the Dessert"
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the caterer cooks 1 \"Quinoa and chickpea bowl\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "the caterer cooks 1 \"Quinoa and chickpea bowl\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ When no option suits, the guest gets the special meal": {
+          "target": "When no option suits, the guest gets the special meal",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And 3 guests have no Main yet": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "3 guests have no Main yet"
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Kenji Sato\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Kenji Sato\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I choose the \"Ribeye, roast potato\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I choose the \"Ribeye, roast potato\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then it works": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "it works"
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And 2 guests have no Main yet": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "2 guests have no Main yet"
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The counts follow the guests' choices": {
+          "target": "The counts follow the guests' choices",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Sorry you can't make it\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Sorry you can't make it\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the guest \"Omar Aziz\" has RSVP \"Declined\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "the guest \"Omar Aziz\" has RSVP \"Declined\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the caterer cooks 10 \"Sea bass, almond butter\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "And ",
+            "text": "the caterer cooks 10 \"Sea bass, almond butter\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A guest who declines leaves the count and their seat": {
+          "target": "A guest who declines leaves the count and their seat",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I lock the event": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I lock the event"
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Moving from \\\"Invitations sent\\\" to \\\"Final count locked\\\" needs: the reply-by date has passed and every attending guest has a seat.\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Moving from \\\"Invitations sent\\\" to \\\"Final count locked\\\" needs: the reply-by date has passed and every attending guest has a seat.\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I seat \"Kenji Sato\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "When ",
+            "text": "I seat \"Kenji Sato\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Kenji Sato: Table 7, seat 1\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Kenji Sato: Table 7, seat 1\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I lock the event": {
+          "target": "32",
+          "meta": {
+            "keyword": "When ",
+            "text": "I lock the event"
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"The event is now: Final count locked\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"The event is now: Final count locked\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The final count locks only when every attending guest is seated": {
+          "target": "The final count locks only when every attending guest is seated",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am signed in as \"Kenji Sato\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Kenji Sato\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I choose the \"Lemon sorbet\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "When ",
+            "text": "I choose the \"Lemon sorbet\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"You chose Lemon sorbet The final count is locked, so the caterer has been asked to accept this change.\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"You chose Lemon sorbet The final count is locked, so the caterer has been asked to accept this change.\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And there is a late change \"Kenji Sato: Dessert\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "And ",
+            "text": "there is a late change \"Kenji Sato: Dessert\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Marco Bellini\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Marco Bellini\""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I acceptChange the late change \"Kenji Sato: Dessert\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "When ",
+            "text": "I acceptChange the late change \"Kenji Sato: Dessert\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Change Accepted\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Change Accepted\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ After the lock, a guest's change goes to the caterer": {
+          "target": "After the lock, a guest's change goes to the caterer",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then there is no late change": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "there is no late change"
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Before the lock, changes need no one's approval": {
+          "target": "Before the lock, changes need no one's approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I check in \"Sofia Moreau\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "When ",
+            "text": "I check in \"Sofia Moreau\""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Moving from \\\"Expected\\\" to \\\"Checked in\\\" needs: the doors are open and the guest is attending.\"": {
+          "target": "46",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Moving from \\\"Expected\\\" to \\\"Checked in\\\" needs: the doors are open and the guest is attending.\""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given the event \"gala\" has its status set to \"On the night\"": {
+          "target": "47",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the event \"gala\" has its status set to \"On the night\""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I serve the Starter to \"Sofia Moreau\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "When ",
+            "text": "I serve the Starter to \"Sofia Moreau\""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Check the guest in first.\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Check the guest in first.\""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I check in \"Sofia Moreau\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "When ",
+            "text": "I check in \"Sofia Moreau\""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Sofia Moreau checked in\"": {
+          "target": "51",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Sofia Moreau checked in\""
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I serve the Starter to \"Sofia Moreau\"": {
+          "target": "52",
+          "meta": {
+            "keyword": "When ",
+            "text": "I serve the Starter to \"Sofia Moreau\""
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Starter served to Sofia Moreau\"": {
+          "target": "53",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Starter served to Sofia Moreau\""
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the guest \"Sofia Moreau\" has served \"Starter\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "And ",
+            "text": "the guest \"Sofia Moreau\" has served \"Starter\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Guests are checked in once the doors open, then served": {
+          "target": "Guests are checked in once the doors open, then served",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "56",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Lina Haddad\"": {
+          "target": "57",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Lina Haddad\""
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I remind the guests who haven't replied": {
+          "target": "58",
+          "meta": {
+            "keyword": "When ",
+            "text": "I remind the guests who haven't replied"
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "59",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Marco Bellini\"": {
+          "target": "60",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Marco Bellini\""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I seat \"Kenji Sato\"": {
+          "target": "61",
+          "meta": {
+            "keyword": "When ",
+            "text": "I seat \"Kenji Sato\""
+          }
+        }
+      }
+    },
+    "61": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "62",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "62": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Each role keeps to its own work": {
+          "target": "Each role keeps to its own work",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Kenji Sato\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Kenji Sato\""
+          }
+        },
+        "Given I am signed in as \"Omar Aziz\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Omar Aziz\""
+          }
+        },
+        "Then \"Sofia Moreau\" gets \"Grilled vegetable plate\" for the Starter": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"Sofia Moreau\" gets \"Grilled vegetable plate\" for the Starter"
+          }
+        },
+        "Then the caterer cooks 11 \"Sea bass, almond butter\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the caterer cooks 11 \"Sea bass, almond butter\""
+          }
+        },
+        "Given I am signed in as \"Nadia Rahman\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Nadia Rahman\""
+          }
+        },
+        "Given the event \"gala\" has its status set to \"Final count locked\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the event \"gala\" has its status set to \"Final count locked\""
+          }
+        },
+        "Given I am signed in as \"Lina Haddad\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Lina Haddad\""
+          }
+        }
+      }
+    },
+    "A guest is only offered what suits them": {
+      "type": "final",
+      "meta": {
+        "label": "A guest is only offered what suits them",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A guest is only offered what suits them"
+        }
+      }
+    },
+    "Requirements need the guest's consent": {
+      "type": "final",
+      "meta": {
+        "label": "Requirements need the guest's consent",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Requirements need the guest's consent"
+        }
+      }
+    },
+    "A new requirement clears a choice that no longer suits": {
+      "type": "final",
+      "meta": {
+        "label": "A new requirement clears a choice that no longer suits",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A new requirement clears a choice that no longer suits"
+        }
+      }
+    },
+    "When no option suits, the guest gets the special meal": {
+      "type": "final",
+      "meta": {
+        "label": "When no option suits, the guest gets the special meal",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "When no option suits, the guest gets the special meal"
+        }
+      }
+    },
+    "The counts follow the guests' choices": {
+      "type": "final",
+      "meta": {
+        "label": "The counts follow the guests' choices",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The counts follow the guests' choices"
+        }
+      }
+    },
+    "A guest who declines leaves the count and their seat": {
+      "type": "final",
+      "meta": {
+        "label": "A guest who declines leaves the count and their seat",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A guest who declines leaves the count and their seat"
+        }
+      }
+    },
+    "The final count locks only when every attending guest is seated": {
+      "type": "final",
+      "meta": {
+        "label": "The final count locks only when every attending guest is seated",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The final count locks only when every attending guest is seated"
+        }
+      }
+    },
+    "After the lock, a guest's change goes to the caterer": {
+      "type": "final",
+      "meta": {
+        "label": "After the lock, a guest's change goes to the caterer",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "After the lock, a guest's change goes to the caterer"
+        }
+      }
+    },
+    "Before the lock, changes need no one's approval": {
+      "type": "final",
+      "meta": {
+        "label": "Before the lock, changes need no one's approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Before the lock, changes need no one's approval"
+        }
+      }
+    },
+    "Guests are checked in once the doors open, then served": {
+      "type": "final",
+      "meta": {
+        "label": "Guests are checked in once the doors open, then served",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Guests are checked in once the doors open, then served"
+        }
+      }
+    },
+    "Each role keeps to its own work": {
+      "type": "final",
+      "meta": {
+        "label": "Each role keeps to its own work",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Each role keeps to its own work"
+        }
+      }
+    }
+  }
+}

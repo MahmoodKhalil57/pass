@@ -1,0 +1,22 @@
+{
+  "collections_events_singular": "Event",
+  "collections_events_plural": "Events",
+  "collections_events_name_label": "Name",
+  "collections_events_name_description": "What guests see on their invitation.",
+  "collections_events_name_placeholder": "e.g. Harbour Foundation Gala Dinner",
+  "collections_events_startsAt_label": "Starts",
+  "collections_events_startsAt_description": "When guests sit down.",
+  "collections_events_venue_label": "Venue",
+  "collections_events_venue_description": "Where guests should go.",
+  "collections_events_venue_placeholder": "e.g. The Glasshouse, 14 Harbour Street",
+  "collections_events_welcome_label": "Welcome",
+  "collections_events_welcome_description": "A few lines on every invitation.",
+  "collections_events_welcome_placeholder": "Tell guests what to expect",
+  "collections_events_rsvpBy_label": "Reply by",
+  "collections_events_rsvpBy_description": "The last day guests can reply.",
+  "collections_events_finalCountBy_label": "Final count by",
+  "collections_events_finalCountBy_description": "When the numbers are locked and sent to the caterer.",
+  "collections_events_status_label": "Status",
+  "collections_events_status_description": "Where the event is in its planning.",
+  "collections_events_status_placeholder": "Choose a status"
+}

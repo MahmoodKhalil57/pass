@@ -1,65 +1,44 @@
 [
   {
-    "id": "guest7",
-    "name": "Guest at table 7",
-    "role": "guest",
-    "email": "guest7@pass.test",
-    "password": "demo1234"
-  },
-  {
-    "id": "guest4",
-    "name": "Guest at table 4",
-    "role": "guest",
-    "email": "guest4@pass.test",
-    "password": "demo1234"
-  },
-  {
-    "id": "sofia",
-    "name": "Sofia Moreau",
-    "role": "guest",
-    "email": "sofia@pass.test",
-    "password": "demo1234"
-  },
-  {
-    "id": "omar",
-    "name": "Omar Aziz",
-    "role": "guest",
-    "email": "omar@pass.test",
+    "id": "nadia",
+    "name": "Nadia Rahman",
+    "role": "planner",
+    "email": "nadia@placecard.test",
     "password": "demo1234"
   },
   {
     "id": "kenji",
     "name": "Kenji Sato",
     "role": "guest",
-    "email": "kenji@pass.test",
+    "email": "kenji@placecard.test",
     "password": "demo1234"
   },
   {
-    "id": "lina",
-    "name": "Lina Haddad",
-    "role": "waiter",
-    "email": "lina@pass.test",
+    "id": "sofia",
+    "name": "Sofia Moreau",
+    "role": "guest",
+    "email": "sofia@placecard.test",
+    "password": "demo1234"
+  },
+  {
+    "id": "omar",
+    "name": "Omar Aziz",
+    "role": "guest",
+    "email": "omar@placecard.test",
     "password": "demo1234"
   },
   {
     "id": "marco",
     "name": "Marco Bellini",
-    "role": "kitchen",
-    "email": "marco@pass.test",
+    "role": "caterer",
+    "email": "marco@placecard.test",
     "password": "demo1234"
   },
   {
-    "id": "yuki",
-    "name": "Yuki Tanaka",
-    "role": "kitchen",
-    "email": "yuki@pass.test",
-    "password": "demo1234"
-  },
-  {
-    "id": "nadia",
-    "name": "Nadia Rahman",
-    "role": "manager",
-    "email": "nadia@pass.test",
+    "id": "lina",
+    "name": "Lina Haddad",
+    "role": "captain",
+    "email": "lina@placecard.test",
     "password": "demo1234"
   }
 ]

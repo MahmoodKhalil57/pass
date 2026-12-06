@@ -1,15 +1,15 @@
 {
   "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
-  "passPage": {
+  "mealPage": {
     "$use": "#lib.ds.widgets",
     "with": [
       {
         "header": {
           "heading": {
-            "$t": "pages_pass_heading"
+            "$t": "pages_meal_heading"
           },
           "subtitle": {
-            "$t": "pages_pass_subtitle"
+            "$t": "pages_meal_subtitle"
           }
         },
         "widgets": [
@@ -18,81 +18,46 @@
             "with": [
               {
                 "title": {
-                  "$t": "pages_home_my_pass"
+                  "$t": "pages_meal_needs"
                 },
                 "size": "full",
                 "visible": {
                   "$use": "#frontend.visibility.forRoles",
-                  "with": ["guest"]
+                  "with": [
+                    "guest"
+                  ]
                 },
                 "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/me"
                 },
                 "format": {
-                  "$fn": "#transformers.views.guest.passEntry"
+                  "$fn": "#transformers.views.guest.needsEntry"
                 },
-                "rows": 6
+                "rows": 4
               }
             ]
           },
-          {
-            "$use": "#lib.ds.entries",
-            "with": [
-              {
-                "title": {
-                  "$t": "pages_home_my_dish"
-                },
-                "size": "full",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["guest"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
-                },
-                "format": {
-                  "$fn": "#transformers.views.guest.dishEntries"
-                },
-                "rows": 6
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "menuPage": {
-    "$use": "#lib.ds.widgets",
-    "with": [
-      {
-        "header": {
-          "heading": {
-            "$t": "pages_menu_heading"
-          },
-          "subtitle": {
-            "$t": "pages_menu_subtitle"
-          }
-        },
-        "widgets": [
           {
             "$use": "#lib.ds.list",
             "with": [
               {
                 "title": {
-                  "$t": "pages_home_my_menu"
+                  "$t": "pages_meal_menu"
                 },
                 "size": "full",
                 "visible": {
                   "$use": "#frontend.visibility.forRoles",
-                  "with": ["guest"]
+                  "with": [
+                    "guest"
+                  ]
                 },
                 "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/me"
                 },
                 "format": {
                   "$fn": "#transformers.views.guest.menuList"
                 },
-                "rows": 9
+                "rows": 12
               }
             ]
           }

@@ -1,123 +1,33 @@
-import type { CollectionAfterChangeHook, CollectionBeforeChangeHook, PayloadRequest } from "payload";
+import type { CollectionBeforeChangeHook, PayloadRequest } from "payload";
 import { findAll } from "saastemlycrm-design-system/payload";
-import { idOf, NOW, roleOf, scalar } from "../lib/collections.ts";
-import {
-  conflictsOf,
-  judge,
-  pantryOf,
-  plateOf,
-  recipeOf,
-  strings,
-  swapsOf,
-  type Pantry,
-} from "../transformers/recipe.ts";
+import { NOW, scalar } from "../lib/collections.ts";
 
 export type Row = Record<string, unknown>;
 
-export interface PassFacts {
-  confirmed: boolean;
-  version: number;
-  allergens: string[];
-}
-
-export interface LineFacts {
-  available: boolean;
-  pass?: PassFacts;
-  conflict: boolean;
-}
-
 const factsOf = (req: PayloadRequest): Row => (req.context ??= {});
-
-export const lineFactsOf = (req: PayloadRequest) => factsOf(req).line as LineFacts | undefined;
-export const orderFactsOf = (req: PayloadRequest) => factsOf(req).lines as string[] | undefined;
-export const tableFactsOf = (req: PayloadRequest) => factsOf(req).openOrders as number | undefined;
-
 const seeding = (req: PayloadRequest) => Boolean(req.context?.seed);
 
-export async function passFor(req: PayloadRequest, order: unknown, seat: unknown): Promise<PassFacts | undefined> {
-  const [pass] = await findAll(req, "passes", {
-    and: [{ order: { equals: idOf(order) } }, { seat: { equals: seat } }, { status: { not_equals: "Expired" } }],
-  });
-  if (!pass) return undefined;
-  return {
-    confirmed: pass.status === "Confirmed",
-    version: Number(pass.version) || 0,
-    allergens: strings(pass.allergens),
-  };
-}
+export const eventReady = (req: PayloadRequest) => factsOf(req).ready === true;
+export const doorsOpen = (req: PayloadRequest) => factsOf(req).doorsOpen === true;
 
-export const pantry = async (req: PayloadRequest): Promise<Pantry> => pantryOf(await findAll(req, "ingredients"));
+export const currentEvent = async (req: PayloadRequest): Promise<Row | undefined> => (await findAll(req, "events"))[0];
 
-export const dishFor = async (req: PayloadRequest, id: unknown) =>
-  (await req.payload.findByID({ collection: "dishes", id: idOf(id), depth: 0 } as never)) as Row;
+/** A guest who is coming but has no seat yet. */
+export const unseated = (g: Row) => g.rsvp === "Attending" && (!g.table || !g.seat);
 
-const NO_CHECK = { checkedBy: null, checkedName: null, checkedAt: null, checkedVersion: null };
-
-const CLEARED = { cook: null, cookName: null, approvedBy: null, ...NO_CHECK };
-
-export const lineFacts: CollectionBeforeChangeHook = async ({ data, originalDoc, operation, req }) => {
-  if (seeding(req) || !data) return data;
-  if (operation === "create") return { ...data, ...CLEARED, swaps: [], status: "Draft" };
-  const before = (originalDoc ?? {}) as Row;
-  const from = scalar(before.status);
-  const to = scalar(data.status) || from;
-  const out: Row = { ...data };
-  const dish = await dishFor(req, before.dish);
-  const pass = await passFor(req, before.order, before.seat);
-  const stock = await pantry(req);
-  const recipe = recipeOf(dish);
-  const user = req.user as { id?: string; name?: string } | null;
-  if (to === "Fired" && from !== "Fired")
-    Object.assign(out, CLEARED, {
-      swaps: judge(recipe, stock, pass?.allergens ?? []).swaps,
-      dueAt: new Date(NOW.getTime() + Number(dish.minutes ?? 0) * 60_000).toISOString(),
-    });
-  if (to === "Cooking" && from === "Fired") Object.assign(out, { cook: user?.id, cookName: user?.name });
-  if (to === "Cooking" && from === "Ready") Object.assign(out, NO_CHECK);
-  if (to === "Void" && from !== "Void") out.approvedBy = roleOf(req) === "manager" ? user?.id : null;
-  const plate = plateOf(recipe, swapsOf("swaps" in out ? out.swaps : before.swaps));
-  const facts: LineFacts = {
-    available: dish.available !== false,
-    pass,
-    conflict: conflictsOf(plate, stock, pass?.allergens ?? []).length > 0,
-  };
-  factsOf(req).line = facts;
-  return out;
-};
-
-export const passFacts: CollectionBeforeChangeHook = ({ data, originalDoc, operation, req }) => {
-  if (seeding(req) || !data || operation !== "update") return data;
-  const before = (originalDoc ?? {}) as Row;
-  if (data.status === "Confirmed" && before.status === "Draft")
-    return { ...data, version: (Number(before.version) || 0) + 1 };
-  if (data.status === "Expired" && before.status !== "Expired")
-    return { ...data, words: "", suggested: [], allergens: [] };
-  return data;
-};
-
-export const orderFacts: CollectionBeforeChangeHook = async ({ data, originalDoc, operation, req }) => {
+/** The final count can be locked once the reply-by date has passed and every attending guest has a seat. */
+export const eventFacts: CollectionBeforeChangeHook = async ({ data, originalDoc, operation, req }) => {
   if (seeding(req) || operation !== "update") return data;
-  const lines = await findAll(req, "order-lines", { order: { equals: (originalDoc as Row).id } });
-  factsOf(req).lines = lines.map((l) => scalar(l.status));
+  const event = (originalDoc ?? {}) as Row;
+  const closed = NOW.getTime() > new Date(scalar(event.rsvpBy)).getTime();
+  const guests = await findAll(req, "guests", { rsvp: { equals: "Attending" } });
+  factsOf(req).ready = closed && !guests.some(unseated);
   return data;
 };
 
-export const tableFacts: CollectionBeforeChangeHook = async ({ data, originalDoc, operation, req }) => {
+/** Guests are checked in only once the doors are open. */
+export const guestFacts: CollectionBeforeChangeHook = async ({ data, operation, req }) => {
   if (seeding(req) || operation !== "update") return data;
-  const open = await findAll(req, "orders", {
-    and: [{ table: { equals: (originalDoc as Row).id } }, { status: { in: ["Open", "Bill requested"] } }],
-  });
-  factsOf(req).openOrders = open.length;
+  factsOf(req).doorsOpen = (await currentEvent(req))?.status === "On the night";
   return data;
-};
-
-export const eraseOnClose: CollectionAfterChangeHook = async ({ doc, req }) => {
-  const order = doc as Row;
-  if (seeding(req) || !["Paid", "Cancelled"].includes(scalar(order.status))) return order;
-  const passes = await findAll(req, "passes", {
-    and: [{ order: { equals: order.id } }, { status: { not_equals: "Expired" } }],
-  });
-  for (const p of passes)
-    await req.payload.update({ collection: "passes", id: p.id, data: { status: "Expired" }, req } as never);
-  return order;
 };

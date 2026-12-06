@@ -6,10 +6,9 @@
       "ar": "فيليه قاروص"
     },
     "allergens": ["fish"],
-    "traces": [],
     "unit": "pcs",
-    "perPlate": 1,
-    "onHand": 9
+    "perPortion": 1,
+    "onHand": 20
   },
   {
     "id": "almond-butter",
@@ -18,33 +17,19 @@
       "ar": "زبدة اللوز"
     },
     "allergens": ["tree-nuts", "milk"],
-    "traces": [],
     "unit": "g",
-    "perPlate": 20,
+    "perPortion": 20,
     "onHand": 300
-  },
-  {
-    "id": "lemon-oil",
-    "name": {
-      "en": "Lemon oil",
-      "ar": "زيت الليمون"
-    },
-    "allergens": [],
-    "traces": [],
-    "unit": "ml",
-    "perPlate": 15,
-    "onHand": 500
   },
   {
     "id": "fennel",
     "name": {
       "en": "Fennel",
-      "ar": "شمر"
+      "ar": "الشمر"
     },
     "allergens": [],
-    "traces": [],
     "unit": "g",
-    "perPlate": 60,
+    "perPortion": 60,
     "onHand": 1200
   },
   {
@@ -54,21 +39,19 @@
       "ar": "ريب آي"
     },
     "allergens": [],
-    "traces": [],
     "unit": "pcs",
-    "perPlate": 1,
-    "onHand": 6
+    "perPortion": 1,
+    "onHand": 8
   },
   {
     "id": "potato",
     "name": {
-      "en": "Potatoes",
-      "ar": "بطاطس"
+      "en": "Potato",
+      "ar": "البطاطس"
     },
     "allergens": [],
-    "traces": [],
     "unit": "g",
-    "perPlate": 150,
+    "perPortion": 150,
     "onHand": 4000
   },
   {
@@ -78,10 +61,9 @@
       "ar": "بوراتا"
     },
     "allergens": ["milk"],
-    "traces": [],
     "unit": "pcs",
-    "perPlate": 1,
-    "onHand": 5
+    "perPortion": 1,
+    "onHand": 10
   },
   {
     "id": "pistachio-pesto",
@@ -90,9 +72,8 @@
       "ar": "بيستو الفستق"
     },
     "allergens": ["tree-nuts", "milk"],
-    "traces": [],
     "unit": "g",
-    "perPlate": 25,
+    "perPortion": 25,
     "onHand": 250
   },
   {
@@ -102,10 +83,9 @@
       "ar": "أخطبوط"
     },
     "allergens": ["molluscs"],
-    "traces": [],
     "unit": "g",
-    "perPlate": 180,
-    "onHand": 1500
+    "perPortion": 180,
+    "onHand": 1200
   },
   {
     "id": "prawns",
@@ -114,58 +94,64 @@
       "ar": "روبيان"
     },
     "allergens": ["crustaceans"],
-    "traces": [],
     "unit": "pcs",
-    "perPlate": 5,
-    "onHand": 30
+    "perPortion": 5,
+    "onHand": 40
   },
   {
     "id": "romesco",
     "name": {
       "en": "Romesco",
-      "ar": "روميسكو"
+      "ar": "صلصة روميسكو"
     },
     "allergens": ["tree-nuts"],
-    "traces": [],
     "unit": "g",
-    "perPlate": 40,
-    "onHand": 500
+    "perPortion": 40,
+    "onHand": 300
   },
   {
-    "id": "salsa-verde",
+    "id": "mushrooms",
     "name": {
-      "en": "Salsa verde",
-      "ar": "صلصة خضراء"
+      "en": "Wild mushrooms",
+      "ar": "فطر بري"
     },
-    "allergens": ["mustard"],
-    "traces": [],
+    "allergens": [],
     "unit": "g",
-    "perPlate": 30,
-    "onHand": 200
+    "perPortion": 120,
+    "onHand": 600
   },
   {
-    "id": "sourdough",
+    "id": "arborio",
     "name": {
-      "en": "Sourdough",
-      "ar": "خبز العجين المخمر"
+      "en": "Arborio rice",
+      "ar": "أرز أربوريو"
     },
-    "allergens": ["gluten"],
-    "traces": ["tree-nuts", "sesame"],
-    "unit": "pcs",
-    "perPlate": 2,
-    "onHand": 40
+    "allergens": [],
+    "unit": "g",
+    "perPortion": 90,
+    "onHand": 2000
+  },
+  {
+    "id": "parmesan",
+    "name": {
+      "en": "Parmesan",
+      "ar": "بارميزان"
+    },
+    "allergens": ["milk"],
+    "unit": "g",
+    "perPortion": 20,
+    "onHand": 400
   },
   {
     "id": "almond-sponge",
     "name": {
       "en": "Almond sponge",
-      "ar": "إسفنج اللوز"
+      "ar": "كعكة اللوز"
     },
-    "allergens": ["tree-nuts", "eggs"],
-    "traces": [],
+    "allergens": ["tree-nuts", "eggs", "gluten"],
     "unit": "pcs",
-    "perPlate": 1,
-    "onHand": 6
+    "perPortion": 1,
+    "onHand": 10
   },
   {
     "id": "lemon-sorbet",
@@ -174,9 +160,52 @@
       "ar": "سوربيه الليمون"
     },
     "allergens": [],
-    "traces": [],
     "unit": "g",
-    "perPlate": 100,
+    "perPortion": 100,
     "onHand": 1500
+  },
+  {
+    "id": "grilled-vegetables",
+    "name": {
+      "en": "Grilled vegetables",
+      "ar": "خضار مشوية"
+    },
+    "allergens": [],
+    "unit": "g",
+    "perPortion": 200,
+    "onHand": 1000
+  },
+  {
+    "id": "quinoa",
+    "name": {
+      "en": "Quinoa",
+      "ar": "كينوا"
+    },
+    "allergens": [],
+    "unit": "g",
+    "perPortion": 90,
+    "onHand": 1000
+  },
+  {
+    "id": "chickpeas",
+    "name": {
+      "en": "Chickpeas",
+      "ar": "حمص"
+    },
+    "allergens": [],
+    "unit": "g",
+    "perPortion": 80,
+    "onHand": 800
+  },
+  {
+    "id": "lemon-oil",
+    "name": {
+      "en": "Lemon oil",
+      "ar": "زيت الليمون"
+    },
+    "allergens": [],
+    "unit": "ml",
+    "perPortion": 15,
+    "onHand": 500
   }
 ]

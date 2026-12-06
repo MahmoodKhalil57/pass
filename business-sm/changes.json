@@ -1,0 +1,34 @@
+{
+  "$schema": "../node_modules/.cache/test-runner/config.schema.json",
+  "changeStatus": {
+    "id": "change-status",
+    "initial": "Requested",
+    "description": {
+      "$t": "state_machines_change_status_description"
+    },
+    "meta": {
+      "events": {
+        "acceptChange": {
+          "$t": "state_machines_event_acceptChange"
+        },
+        "refuse": {
+          "$t": "state_machines_event_refuse"
+        }
+      }
+    },
+    "states": {
+      "Requested": {
+        "on": {
+          "acceptChange": "Accepted",
+          "refuse": "Refused"
+        }
+      },
+      "Accepted": {
+        "type": "final"
+      },
+      "Refused": {
+        "type": "final"
+      }
+    }
+  }
+}

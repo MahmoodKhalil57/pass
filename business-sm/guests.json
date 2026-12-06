@@ -1,0 +1,70 @@
+{
+  "$schema": "../node_modules/.cache/test-runner/config.schema.json",
+  "rsvpStatus": {
+    "id": "rsvp",
+    "initial": "No reply",
+    "description": {
+      "$t": "state_machines_rsvp_description"
+    },
+    "meta": {
+      "events": {
+        "accept": {
+          "$t": "state_machines_event_accept"
+        },
+        "decline": {
+          "$t": "state_machines_event_decline"
+        }
+      }
+    },
+    "states": {
+      "No reply": {
+        "on": {
+          "accept": "Attending",
+          "decline": "Declined"
+        }
+      },
+      "Attending": {
+        "on": {
+          "decline": "Declined"
+        }
+      },
+      "Declined": {
+        "on": {
+          "accept": "Attending"
+        }
+      }
+    }
+  },
+  "arrivalStatus": {
+    "id": "arrival",
+    "initial": "Expected",
+    "description": {
+      "$t": "state_machines_arrival_description"
+    },
+    "meta": {
+      "events": {
+        "checkIn": {
+          "$t": "state_machines_event_checkIn"
+        }
+      },
+      "guards": {
+        "doorsOpen": {
+          "$t": "state_machines_guard_doorsOpen"
+        }
+      }
+    },
+    "states": {
+      "Expected": {
+        "on": {
+          "checkIn": {
+            "target": "Checked in",
+            "guard": "doorsOpen"
+          }
+        }
+      },
+      "Checked in": {
+        "type": "final"
+      }
+    }
+  }
+}

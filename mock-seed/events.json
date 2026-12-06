@@ -1,0 +1,18 @@
+[
+  {
+    "id": "gala",
+    "name": {
+      "en": "Harbour Foundation Gala Dinner",
+      "ar": "عشاء حفل مؤسسة الميناء"
+    },
+    "startsAt": "2026-11-27T19:00:00.000Z",
+    "venue": "The Glasshouse, 14 Harbour Street",
+    "welcome": {
+      "en": "Three courses from the open kitchen, in aid of the Harbour Foundation. Tell us once what you can't eat, and your plate is planned for you.",
+      "ar": "ثلاثة أطباق من المطبخ المفتوح، دعمًا لمؤسسة الميناء. أخبرنا مرة واحدة بما لا تستطيع تناوله، ونخطط طبقك من أجلك."
+    },
+    "rsvpBy": "2026-11-18T23:59:00.000Z",
+    "finalCountBy": "2026-11-23T12:00:00.000Z",
+    "status": "Invitations sent"
+  }
+]

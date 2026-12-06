@@ -10,7 +10,7 @@
             {
               "rows": 2,
               "format": {
-                "$fn": "#transformers.views.service.homeHeader"
+                "$fn": "#transformers.views.common.homeHeader"
               }
             }
           ]
@@ -21,134 +21,70 @@
             "with": [
               {
                 "title": {
-                  "$t": "pages_home_evening"
+                  "$t": "pages_home_invitation"
+                },
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": [
+                    "guest"
+                  ]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/me"
+                },
+                "format": {
+                  "$fn": "#transformers.views.guest.invitationTiles"
+                },
+                "rows": 9
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.entries",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_reply"
+                },
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": [
+                    "guest"
+                  ]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/me"
+                },
+                "format": {
+                  "$fn": "#transformers.views.guest.replyEntry"
+                },
+                "rows": 9
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.stats",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_overview"
                 },
                 "size": "full",
                 "visible": {
                   "$use": "#frontend.visibility.forRoles",
-                  "with": ["guest"]
+                  "with": [
+                    "planner"
+                  ]
                 },
                 "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/guest"
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
                 },
                 "format": {
-                  "$fn": "#transformers.views.guest.eveningTiles"
+                  "$fn": "#transformers.views.planner.overviewStats"
                 },
-                "rows": 8
-              }
-            ]
-          },
-          {
-            "$use": "#lib.ds.list",
-            "with": [
-              {
-                "title": {
-                  "$t": "pages_home_how"
-                },
-                "size": "full",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["guest"]
-                },
-                "format": {
-                  "$fn": "#transformers.views.guest.howList"
-                },
-                "rows": 6
-              }
-            ]
-          },
-          {
-            "$use": "#lib.ds.entries.each",
-            "with": [
-              {
-                "size": "m",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["waiter", "manager"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/floor"
-                },
-                "tiles": 2,
-                "items": {
-                  "$fn": "#transformers.views.service.floorOrders"
-                },
-                "key": {
-                  "$fn": "#transformers.views.service.orderKey"
-                },
-                "title": {
-                  "$fn": "#transformers.views.service.floorTitle"
-                },
-                "format": {
-                  "$fn": "#transformers.views.service.floorEntries"
-                },
-                "empty": {
-                  "heading": {
-                    "$t": "pages_home_floor_empty"
-                  }
-                },
-                "rows": 20
-              }
-            ]
-          },
-          {
-            "$use": "#lib.ds.list",
-            "with": [
-              {
-                "title": {
-                  "$t": "pages_home_ready"
-                },
-                "size": "s",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["waiter", "manager"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/floor"
-                },
-                "format": {
-                  "$fn": "#transformers.views.service.readyList"
-                },
-                "empty": {
-                  "heading": {
-                    "$t": "pages_home_ready_empty"
-                  }
-                },
-                "rows": 4
-              }
-            ]
-          },
-          {
-            "$use": "#lib.ds.entries.each",
-            "with": [
-              {
-                "size": "m",
-                "visible": {
-                  "$use": "#frontend.visibility.forRoles",
-                  "with": ["kitchen"]
-                },
-                "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/kitchen"
-                },
-                "tiles": 2,
-                "items": {
-                  "$fn": "#transformers.views.service.kitchenTickets"
-                },
-                "key": {
-                  "$fn": "#transformers.views.service.orderKey"
-                },
-                "title": {
-                  "$fn": "#transformers.views.service.ticketTitle"
-                },
-                "format": {
-                  "$fn": "#transformers.views.service.ticketEntries"
-                },
-                "empty": {
-                  "heading": {
-                    "$t": "pages_home_tickets_empty"
-                  }
-                },
-                "rows": 18
+                "rows": 5
               }
             ]
           },
@@ -157,41 +93,175 @@
             "with": [
               {
                 "title": {
-                  "$t": "pages_home_due"
+                  "$t": "pages_home_dates"
                 },
                 "size": "s",
                 "visible": {
                   "$use": "#frontend.visibility.forRoles",
-                  "with": ["kitchen", "manager"]
+                  "with": [
+                    "planner"
+                  ]
                 },
                 "data": {
-                  "$ref": "payloadcms-config-frontend/queries/home.json#/kitchen"
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
                 },
                 "format": {
-                  "$fn": "#transformers.views.service.dueNext"
+                  "$fn": "#transformers.views.planner.keyDates"
+                },
+                "rows": 5
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_todo"
+                },
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": [
+                    "planner"
+                  ]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.planner.todoList"
+                },
+                "rows": 5
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.stats",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_counts"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": [
+                    "caterer"
+                  ]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.countStats"
                 },
                 "rows": 4
               }
             ]
           },
           {
-            "title": {
-              "$t": "pages_home_menu_86"
-            },
-            "size": "full",
-            "rows": 6,
-            "visible": {
-              "$use": "#frontend.visibility.forRoles",
-              "with": ["kitchen", "manager"]
-            },
-            "collection": {
-              "collection": "dishes",
-              "key": "dishes",
-              "layout": "list",
-              "columns": ["name", "course", "available"],
-              "sort": "course",
-              "hide": ["export", "around", "select"]
-            }
+            "$use": "#lib.ds.chart",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_plates"
+                },
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": [
+                    "caterer"
+                  ]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.countsChart"
+                },
+                "rows": 7
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_count_table"
+                },
+                "size": "s",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": [
+                    "caterer"
+                  ]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.countsTable"
+                },
+                "rows": 7
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.stats",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_home_arrivals"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": [
+                    "captain"
+                  ]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.room.arrivalStats"
+                },
+                "rows": 4
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list.each",
+            "with": [
+              {
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": [
+                    "captain"
+                  ]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.room.checkInTable"
+                },
+                "rows": 8,
+                "tiles": 8,
+                "items": {
+                  "$fn": "#transformers.views.room.serviceTables"
+                },
+                "key": {
+                  "$fn": "#transformers.views.planner.tableKey"
+                },
+                "title": {
+                  "$fn": "#transformers.views.planner.tableTitle"
+                }
+              }
+            ]
           }
         ]
       }

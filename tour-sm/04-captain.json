@@ -1,0 +1,132 @@
+{
+  "id": "04-captain",
+  "initial": "start",
+  "description": "The right plate to the right seat",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "The right plate to the right seat",
+      "description": "On the night, the floor captain checks guests in and serves each plate to its seat.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Arrivals\" and says \"Arrivals\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Arrivals\" and says \"Arrivals\"",
+            "docString": {
+              "content": "How many guests are in, and how many special meals are coming out tonight."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 1\" and says \"Check-in\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 1\" and says \"Check-in\"",
+            "docString": {
+              "content": "One card per table, seat by seat. When the planner opens the doors, each guest gets a Check in button, with their requirements on the same line."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Tables\" page": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Tables\" page"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Table 4\" and says \"Every seat's next course\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Table 4\" and says \"Every seat's next course\"",
+            "docString": {
+              "content": "Each seat shows what comes next. Sofia's special meal is marked in red, with her requirements, so the right plate reaches the right seat."
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Lina's room": {
+          "target": "Lina's room",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I sign in as \"Lina Haddad\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I sign in as \"Lina Haddad\""
+          }
+        }
+      }
+    },
+    "Lina's room": {
+      "type": "final",
+      "meta": {
+        "label": "Lina's room",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Lina's room"
+        }
+      }
+    }
+  }
+}

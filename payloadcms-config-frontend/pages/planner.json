@@ -1,0 +1,149 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "guestsPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": {
+            "$t": "pages_guests_heading"
+          },
+          "subtitle": {
+            "$t": "pages_guests_subtitle"
+          }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_guests_table"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["planner"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.planner.guestsTable"
+                },
+                "rows": 14
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "seatingPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": {
+            "$t": "pages_seating_heading"
+          },
+          "subtitle": {
+            "$t": "pages_seating_subtitle"
+          }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.list.each",
+            "with": [
+              {
+                "size": "m",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["planner"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "tiles": 8,
+                "items": {
+                  "$fn": "#transformers.views.planner.seatingTables"
+                },
+                "key": {
+                  "$fn": "#transformers.views.planner.tableKey"
+                },
+                "title": {
+                  "$fn": "#transformers.views.planner.tableTitle"
+                },
+                "format": {
+                  "$fn": "#transformers.views.planner.seatList"
+                },
+                "rows": 9
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "reportPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": {
+            "$t": "pages_report_heading"
+          },
+          "subtitle": {
+            "$t": "pages_report_subtitle"
+          }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_report_counts"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["planner"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.countsTable"
+                },
+                "rows": 8
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": {
+                  "$t": "pages_report_dietary"
+                },
+                "size": "full",
+                "visible": {
+                  "$use": "#frontend.visibility.forRoles",
+                  "with": ["planner"]
+                },
+                "data": {
+                  "$ref": "payloadcms-config-frontend/queries/home.json#/event"
+                },
+                "format": {
+                  "$fn": "#transformers.views.kitchen.dietaryTable"
+                },
+                "rows": 8
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
