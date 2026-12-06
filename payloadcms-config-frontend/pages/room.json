@@ -20,7 +20,9 @@
                 "size": "m",
                 "visible": {
                   "$use": "#frontend.visibility.forRoles",
-                  "with": ["captain"]
+                  "with": [
+                    "captain"
+                  ]
                 },
                 "data": {
                   "$ref": "payloadcms-config-frontend/queries/home.json#/event"
@@ -38,7 +40,15 @@
                 "format": {
                   "$fn": "#transformers.views.room.serviceList"
                 },
-                "rows": 9
+                "rows": 9,
+                "empty": {
+                  "heading": {
+                    "$t": "pages_tables_empty"
+                  },
+                  "description": {
+                    "$t": "pages_tables_empty_text"
+                  }
+                }
               }
             ]
           }

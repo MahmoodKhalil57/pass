@@ -7,5 +7,7 @@
   "pages_report_heading": "Catering report",
   "pages_report_subtitle": "What the caterer works from: counts per dish, and every dietary requirement by seat.",
   "pages_report_counts": "Counts",
-  "pages_report_dietary": "Dietary requirements"
+  "pages_report_dietary": "Dietary requirements",
+  "pages_tables_empty": "No tables yet",
+  "pages_tables_empty_text": "Add tables under Event, then seat the guests."
 }

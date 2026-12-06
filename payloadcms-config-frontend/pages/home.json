@@ -259,6 +259,14 @@
                 },
                 "title": {
                   "$fn": "#transformers.views.planner.tableTitle"
+                },
+                "empty": {
+                  "heading": {
+                    "$t": "pages_tables_empty"
+                  },
+                  "description": {
+                    "$t": "pages_tables_empty_text"
+                  }
                 }
               }
             ]

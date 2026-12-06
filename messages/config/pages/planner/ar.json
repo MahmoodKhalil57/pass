@@ -7,5 +7,7 @@
   "pages_report_heading": "تقرير الضيافة",
   "pages_report_subtitle": "ما يعمل به متعهد الطعام: الأعداد لكل طبق، وكل متطلب غذائي حسب المقعد.",
   "pages_report_counts": "الأعداد",
-  "pages_report_dietary": "المتطلبات الغذائية"
+  "pages_report_dietary": "المتطلبات الغذائية",
+  "pages_tables_empty": "لا توجد طاولات بعد",
+  "pages_tables_empty_text": "أضف الطاولات من قسم الفعالية، ثم أجلس الضيوف."
 }
